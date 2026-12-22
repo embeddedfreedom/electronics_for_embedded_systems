@@ -1,5 +1,21 @@
 # Embedded Lesson 18 — Relays, Low-Side Gate Drive, and Inductive Loads
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **Reference:** the MOSFET datasheet (Qg, Ciss, Coss, Crss, SOA, RdsOn, thermal); the relay/contactor coil datasheet; ON Semiconductor, *MOSFET Gate Drive* and *Understanding MOSFET Data Sheets*; IEC 61810 (relays) and IEC 60947 (contactors).
 
 **Why this lesson:** an inductive load stores energy in its magnetic field. When you interrupt the current, the inductor insists on keeping it flowing, and the voltage rises until something breaks down. A relay coil, a solenoid, a motor winding, and a contactor all do this. The low-side MOSFET is the usual switch; the gate drive, the flyback path, and the thermal design decide whether it survives. This lesson covers the coil, the gate, the clamp, and the switching loss.

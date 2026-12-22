@@ -1,5 +1,21 @@
 # Embedded Lesson 9 — Stubs, Vias, Crosstalk, and Differential Pairs
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **Reference:** Johnson & Graham, *High-Speed Digital Design*; Bogatin, *Signal and Power Integrity — Simplified*; the fab's impedance and via models; the protocol's layout guidelines.
 
 **Why this lesson:** Lesson 4 showed that a trace has a characteristic impedance and that an unmatched load reflects. That is only the beginning. A real board is full of discontinuities: a branch that looks like a stub, a via that looks like a short vertical line, a connector launch, a pair of traces that couple, a layer change with no return via. Each one reflects, couples, or radiates. This lesson teaches the geometry that keeps a 50 Ω trace 50 Ω—and the numbers that tell you when a discontinuity is small enough to ignore.

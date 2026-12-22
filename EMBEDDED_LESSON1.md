@@ -1,5 +1,21 @@
 # Embedded Lesson 1 — The Analog Reality of a Digital Pin
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **Reference:** Horowitz & Hill, *The Art of Electronics*, Chapter 1; your MCU datasheet's “Absolute Maximum Ratings” and “DC Characteristics” tables.
 
 **Why this lesson first:** before filters, gate drivers, isolation, or 50 Ω traces, you need one habit: read every “digital” pin as an analog circuit with a source, a load, a return path, and a datasheet limit. Most embedded hardware failures are not subtle. They are a pin asked to source too much current, a divider loaded by an ADC, a logic margin eaten by ground bounce, or a part run outside its absolute maximum.

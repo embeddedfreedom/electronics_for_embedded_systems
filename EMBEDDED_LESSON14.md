@@ -1,5 +1,21 @@
 # Embedded Lesson 14 — MCU Minimum System: Power, Clock, Reset, Boot, Debug
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **Reference:** the MCU datasheet and reference manual; the crystal and load-capacitor datasheet; the reset/POR and brownout specifications; the debug-probe vendor's connection guide; AN2586-style “minimum system” application notes.
 
 **Why this lesson:** firmware cannot fix a board that has no clock, a reset that never releases, a boot pin floating, or a debug port that was designed as an afterthought. The minimum system is the small set of components that must be right before the first line of code runs: power pins and decoupling, the clock, reset and brownout, boot straps, and the debug/programming interface. This lesson treats those as a contract with the silicon, not as a checklist copied from a development board.

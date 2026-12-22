@@ -1,5 +1,21 @@
 # Embedded Lesson 7 — Op-Amps and Comparators: Buffering, Gain, and Decisions
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **Reference:** Horowitz & Hill, *The Art of Electronics*, Chapter 4; the op-amp and comparator datasheets; TI's *Analog Engineer's Circuit Cookbook* and *Op Amps for Everyone*.
 
 **Why this lesson:** a sensor output is rarely ready for an ADC. It may be too small, too high-impedance, too far from the ADC's input range, or riding on a large common-mode voltage. An op-amp buffers and scales it. A comparator makes a fast decision—overcurrent, zero-crossing, limit switch—without waiting for firmware. Both are simple blocks with datasheet traps that show up as offset, oscillation, chatter, or a trip that fires too late.

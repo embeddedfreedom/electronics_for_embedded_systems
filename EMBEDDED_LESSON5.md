@@ -1,5 +1,21 @@
 # Embedded Lesson 5 — Crystals, Oscillators, and the Clock Tree
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **Reference:** the crystal vendor's application note (Epson, NDK, TXC, Abracon, or similar), your MCU's oscillator section, and Horowitz & Hill's treatment of oscillators.
 
 **Why this lesson:** the crystal is the one component that looks trivial on the schematic and fails for layout reasons. A few picofarads of stray capacitance, a long trace, a wrong load cap, or a crystal with too-high ESR turns a “digital” board into a board that sometimes boots. The clock also feeds the PLL, the ADC, the timers, the motor PWM, and every serial bus; its ppm and jitter are system specifications, not datasheet decoration.

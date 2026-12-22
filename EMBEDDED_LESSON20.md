@@ -1,5 +1,21 @@
 # Embedded Lesson 20 — Bring-Up, Debug, and Pre-Compliance
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **Reference:** the board's schematic, stackup, and assembly drawings; the MCU and regulator datasheets; IEC 61000-4-2 (ESD), IEC 61000-4-4 (EFT), IEC 61000-4-5 (surge); CISPR 32 / EN 55032 (emissions); the probe and current-probe manuals; the debug probe's connection guide.
 
 **Why this lesson:** a board that works on the bench and a board that works in the field are separated by the bring-up. Bring-up is not “apply power and see if it boots.” It is a controlled experiment: current-limited power, measured rails, verified clocks, released resets, a debug connection, one interface at a time, and a pre-compliance scan before the test house. This lesson is the checklist and the physics behind it.

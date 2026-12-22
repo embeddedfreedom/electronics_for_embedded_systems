@@ -1,5 +1,21 @@
 # Embedded Lesson 19 — Digital Interfaces, Level Translation, and Protection
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **Reference:** NXP, *UM10204 I²C-bus specification and user manual*; TI, *SPI and I²C Bus Buffers* and *Voltage-Level Translation*; the MCU's datasheet (VIH, VIL, absolute maximum, injection current); IEC 61000-4-2 (ESD) and IEC 61000-4-4 (EFT); the connector and cable datasheets.
 
 **Why this lesson:** a digital interface is a protocol on top of an analog circuit. The protocol says which edge means a one; the analog circuit decides whether the edge arrives, how much it rings, how long it takes to rise, and whether the receiver survives the trip. I²C is limited by bus capacitance and pull-up strength. SPI is limited by edge rate and termination. A 5 V driver into a 3.3 V pin is limited by the clamp diode and the injection current. This lesson treats the wire, the pull-up, the series resistor, and the clamp as first-class parts of the interface.

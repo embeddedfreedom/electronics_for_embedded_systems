@@ -1,5 +1,21 @@
 # Embedded Reference Track — Lessons 21–33
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **Status:** reference notes for a firmware/integration engineer. These are not the full seven-part design lessons used in 1–20. Each note is 3–5 pages: one real reference circuit, the datasheet contract, one hand calculation, the firmware-visible behavior, a bench where it clarifies a mechanism, a bring-up checklist, traps, and numericals.
 
 **Why this track exists.** Lessons 1–20 are the core. Lessons 21–33 are specialization: isolation, motor drive, and industrial communications. A firmware engineer needs to read, configure, and debug these blocks, not design them from scratch. The full design treatment remains in `EMBEDDED_PLAN.md` for anyone who moves into hardware design.

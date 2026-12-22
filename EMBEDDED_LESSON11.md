@@ -1,5 +1,21 @@
 # Embedded Lesson 11 — Power Input, Protection, and Hot-Plug
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **Reference:** IEC 61000-4-5 (surge), IEC 61000-4-2 (ESD), IEC 62368-1 (safety), TVS and fuse datasheets, connector ratings, and the application notes of the regulator and hot-swap controller vendors.
 
 **Why this lesson:** every board meets the outside world at its power connector. That connector sees the wrong adapter, a reversed battery, a hot-plugged cable, a motor back-EMF, a surge, and a user who plugs in the connector while the supply is live. The schematic can be correct and the board still die at the connector because the inrush current, the cable inductance, and the clamp's dynamic resistance were never budgeted. This lesson builds the input chain from the connector inward.

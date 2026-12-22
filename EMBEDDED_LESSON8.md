@@ -1,5 +1,21 @@
 # Embedded Lesson 8 — Power Delivery, Decoupling, and Target Impedance
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **Reference:** Bogatin, *Signal and Power Integrity — Simplified*; the regulator and capacitor datasheets; the PCB fab's stackup and impedance data; the IC vendor's power-delivery application note.
 
 **Why this lesson:** every fast load step—an FPGA bank, a motor gate driver, a radio burst, a microcontroller waking from sleep—draws current through a network of capacitors, vias, planes, and package inductance. If that network has too much impedance, the rail collapses, the IC resets, or the ADC sees a false signal. “Put a 100 nF cap on every pin” is a starting point, not a power-delivery design. This lesson builds the target impedance, the capacitor network, the anti-resonance, and the layout rules that make the network work.

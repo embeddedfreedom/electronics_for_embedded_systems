@@ -1,5 +1,21 @@
 # Embedded Lesson 15 — ADC Contract and Error Budget
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **Reference:** the ADC datasheet (resolution, INL, DNL, offset, gain, reference, sampling network, timing); Kester, *Data Conversion Handbook*; Ott, *Noise Reduction Techniques*; the sensor and reference datasheets.
 
 **Why this lesson:** a 12-bit ADC has 4096 codes, but a 12-bit *measurement* is a system property. The reference, the driver, the sampling network, the source impedance, the noise, the layout, and the firmware all contribute. “12-bit” on the front page means the converter resolves 1 part in 4096; it does not mean the answer is accurate to 1 part in 4096. This lesson builds the error budget from the reference to the pin.

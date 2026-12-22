@@ -1,5 +1,21 @@
 # Embedded Lesson 17 — Current Sensing and Signal Conditioning
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **Reference:** Analog Devices, *Current Sensing* and *Difference Amplifier* application notes; TI, *Current Sense Amplifiers*; shunt resistor datasheets (TCR, power rating, Kelvin layout); IEC 61800-5-1 and UL 61800-5-1 for isolation.
 
 **Why this lesson:** current is the one variable that tells you what a motor, a heater, a battery, or a power supply is actually doing. A voltage measurement can be taken almost anywhere; a current measurement requires a sense element in the current path, a differential amplifier that survives the common-mode voltage, and a layout that does not measure the wrong copper. This lesson builds the current-sense chain from the shunt to the ADC.

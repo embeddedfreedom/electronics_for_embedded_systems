@@ -1,5 +1,21 @@
 # Embedded Lesson 12 — Linear Regulators, References, and Capacitor Selection
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **Reference:** Sedra & Smith, *Microelectronic Circuits*; TI, *LDO Basics* and *Understanding the Load Transient Response of LDOs*; Analog Devices, *Linear Regulators* application notes; capacitor datasheets (X5R/X7R, voltage coefficient, ESR); voltage-reference datasheets.
 
 **Why this lesson:** the linear regulator is the simplest power converter and the easiest one to get wrong. It looks like a three-terminal part: input, output, ground. The actual contract includes dropout, power dissipation, thermal resistance, loop stability, output-capacitor ESR, PSRR, reference accuracy, and the fact that a 10 µF ceramic capacitor is not 10 µF at 3.3 V. This lesson treats the LDO as a closed-loop analog system, not a symbol.

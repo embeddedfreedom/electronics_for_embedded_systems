@@ -1,5 +1,21 @@
 # Embedded Lesson 13 — Switched-Mode Supplies: Buck, Boost, and Magnetics
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **Reference:** Erickson & Maksimović, *Fundamentals of Power Electronics*; Pressman, *Switching Power Supply Design*; inductor and capacitor datasheets; the controller's application note and loop-compensation guide.
 
 **Why this lesson:** a linear regulator burns the difference between input and output. A switcher stores energy in an inductor and moves it in pulses, so it can be 90% efficient—or it can oscillate, saturate, radiate, and destroy the load. The difference is not the schematic symbol; it is the duty cycle, the inductor ripple, the saturation current, the output capacitor's ESR, the hot loop, and the feedback. This lesson builds the buck and boost from the inductor's volt-second balance.

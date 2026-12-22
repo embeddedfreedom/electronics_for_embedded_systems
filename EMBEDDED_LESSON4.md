@@ -1,5 +1,21 @@
 # Embedded Lesson 4 — Transmission Lines, Reflections, and 50 Ω PCB Traces
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **Reference:** Johnson & Graham, *High-Speed Digital Design*; Bogatin, *Signal and Power Integrity — Simplified*; the fab's impedance-calculator application note.
 
 **Why this lesson:** a 10 cm trace is not electrically short when the edge is 1 ns. The trace has a characteristic impedance, the load reflects the wave, and the source either absorbs the reflection or rings. This is the lesson behind “series-terminate the clock,” “don't stub the bus,” and “why is my 50 Ω trace 13 mil on one stackup and 16 mil on another?”

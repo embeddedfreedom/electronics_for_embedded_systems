@@ -1,5 +1,21 @@
 # Embedded Lesson 16 — Sensor Front Ends, Buffering, and Anti-Aliasing
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **Reference:** Kester, *Sensor Signal Conditioning*; Analog Devices, *Linear Circuit Design Handbook*; the sensor datasheet; the ADC's sampling-network and anti-alias application notes; IEC 60751 (RTD) and thermocouple standards.
 
 **Why this lesson:** a sensor is not a voltage source. It has a source impedance, a common-mode voltage, an offset, a drift, a cable, and a noise spectrum. The ADC has a sampling capacitor that demands charge and an anti-alias requirement that begins before the first sample. The front end is the contract between the sensor and the converter: it must preserve the signal, reject what is not signal, and deliver a charge the ADC can settle.

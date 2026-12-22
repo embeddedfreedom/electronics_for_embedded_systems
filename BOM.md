@@ -1,5 +1,21 @@
 # BOM — Firmware-Boundary Kit
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **Scope.** The nine lessons for a firmware/integration path — 1, 2, 3, 6, 11, 12, 14, 19, 20 — plus one integration board. This is the hardware you need to read a schematic, power a board, switch a load, bring up an MCU, debug a bus, and document a bring-up.
 
 **Not in scope.** PCB design, signal integrity, EMC certification, switched-mode supply design, motor drives, isolation, and industrial networks. Those parts are listed under **Later** and should be bought only when a project requires them.

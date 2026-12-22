@@ -1,5 +1,21 @@
 # PCB & Component Math — Quick Reference
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **How to use this sheet:** this is the formula card you keep next to the schematic. The lessons derive the important ones and check them in ngspice. The numbers here are first-order design estimates; the datasheet, the fab stackup, and the bench measurement win.
 
 **Units:** $1\,\text{oz copper}=35\,\mu\text{m}$, $1\,\text{mil}=0.0254\,\text{mm}$, $1\,\text{in}=25.4\,\text{mm}$. At 27 °C, $kT/q\approx25.85\,\text{mV}$.

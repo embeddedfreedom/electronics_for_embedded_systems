@@ -1,5 +1,21 @@
 # Embedded Hardware & PCB Engineering — From Absolute Basics to Motor Drives
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **Status:** Lessons 1–20 are written and validated. The current default is **Path A** (section 11.0): the nine reference notes for 21–33 are written, and the 1–20 sourcing audit and index updates are complete. The full 21–34 map remains below as **Path B** and is not cancelled. The analog slow-burn files (`LESSON1.md`, `LESSON1-17.md`, `LESSON18-25.md`, `LESSON26-33.md`) are kept as reference but are no longer the main path.
 
 **Scope:** the electronics an embedded/firmware engineer actually touches: the pin, the component, the trace, the connector, the isolation barrier, the power stage, and the motor. The goal is not analog IC design. The goal is to make you dangerous with a schematic, a datasheet, a stackup, a multimeter, an oscilloscope, and a soldering iron.

@@ -1,5 +1,21 @@
 # Embedded Lesson 6 — Diodes, BJTs, and MOSFETs as Switches
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **Reference:** Horowitz & Hill, *The Art of Electronics*, Chapter 2; the datasheet's “Absolute Maximum Ratings,” “Electrical Characteristics,” “Safe Operating Area,” and “Thermal Characteristics” tables; the manufacturer's gate-drive and flyback application notes.
 
 **Why this lesson:** every relay, solenoid, LED string, heater, motor phase, and power converter is a switch. The schematic symbol is simple; the datasheet is not. A switch is a controlled resistor with a gate or base, a thermal path, a safe operating area, and a parasitic capacitance that turns “off” into “not quite off.” This lesson turns the datasheet into a design.

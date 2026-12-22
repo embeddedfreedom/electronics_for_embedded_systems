@@ -1,5 +1,21 @@
 # Embedded Lesson 3 — The PCB Is a Circuit: Copper, Return Paths, and Ground Bounce
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **Reference:** IPC-2221/IPC-2152 current-capacity charts; Horowitz & Hill, *The Art of Electronics*, the wiring/grounding sections; any good PCB stackup application note.
 
 **Why this lesson:** a schematic shows ground as a single symbol. The PCB does not have a single ground. Copper has resistance, every current loop has inductance, and a fast current in a shared return path creates a voltage that other circuits see as a false signal. This is the lesson that turns “ground” from a symbol into a geometry.

@@ -1,5 +1,21 @@
 # Embedded Lesson 10 — EMC, ESD, Creepage, Clearance, Stackup, and DFM
 
+Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
 **Reference:** Ott, *Electromagnetic Compatibility Engineering*; IEC 61000-4-2 (ESD), IEC 61000-4-4 (EFT), IEC 61000-4-5 (surge); IEC 60664-1 and IEC 62368-1 (insulation coordination); IPC-2221/2222 (PCB design), IPC-7351 (land patterns), and the fab's DFM/stackup data.
 
 **Why this lesson:** a board can pass every DC calculation and still fail at the connector. The ESD gun, the motor cable, the mains barrier, and the assembly house do not care that the schematic was correct. This lesson closes the PCB foundation: how to keep transient current out of the IC, how to keep switching current from becoming radiation, how to space high voltage so it does not arc, and how to give the fab a board it can actually build.
