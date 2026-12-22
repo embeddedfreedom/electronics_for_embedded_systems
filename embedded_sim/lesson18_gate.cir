@@ -1,0 +1,19 @@
+* Lesson 18: low-side MOSFET, 24 V / 1 A / 10 mH inductive load, 10 ohm gate
+Vdd vdd 0 DC 24
+Vg in 0 PULSE(0 10 1u 10n 10n 2m 4m)
+Rg in g 10
+Cgs g 0 1n
+Cgd g d 100p
+Lcoil vdd n1 10m
+Rcoil n1 d 24
+Dfw d vdd DFW
+.model DFW D(Is=1e-8 N=0.5 Rs=0.02 Cjo=100p)
+M1 d g 0 0 POWER
+.model POWER NMOS(Level=1 Vto=2.5 Kp=20 RD=0.05 RS=0.01)
+
+.control
+tran 50n 4m
+setplot tran1
+wrdata lesson18_gate.txt v(g) v(d) i(Lcoil)
+.endc
+.end

@@ -1,0 +1,18 @@
+* Lesson 11: hot-plug with a 27 V TVS at the input capacitor
+Vplug plug 0 PULSE(0 24 1u 200n 200n 50m 100m)
+Lcable plug n1 2u
+Rcable n1 n2 0.05
+C1 n2 n3 100u ic=0
+Resr n3 0 0.02
+Rload n2 0 10k
+* 0 V sense source in series with the TVS
+Vtvs n2 nt 0
+Dz 0 nt DTVS
+.model DTVS D(Is=1e-12 N=1.5 Bv=27 Ibv=1m Rs=0.5 Cjo=500p)
+
+.control
+tran 100n 2m
+setplot tran1
+wrdata lesson11_hotplug_tvs.txt v(n2) i(Lcable) i(Vtvs)
+.endc
+.end

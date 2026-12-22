@@ -1,0 +1,12 @@
+* Lesson 3: 50 mil, 1 oz, 2 in trace at 2 A
+I1 0 out DC 2
+Rtrace out 0 19.66m
+
+.control
+op
+print all
+dc I1 0 10 0.1
+setplot dc1
+wrdata lesson03_trace_dc.txt v(out)
+.endc
+.end

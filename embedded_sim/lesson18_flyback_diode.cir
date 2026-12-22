@@ -1,0 +1,16 @@
+* Lesson 18: 24 V, 1 A, 10 mH coil with a flyback diode
+Vcc vcc 0 DC 24
+Vg gate 0 PULSE(0 10 1u 10n 10n 2m 10m)
+S1 d 0 gate 0 SW
+.model SW SW(Ron=0.05 Roff=1e6 Vt=5 Vh=1)
+Lcoil vcc n1 10m
+Rcoil n1 d 24
+Dfw d vcc DFW
+.model DFW D(Is=1e-8 N=0.5 Rs=0.02)
+
+.control
+tran 100n 5m
+setplot tran1
+wrdata lesson18_flyback_diode.txt v(d) i(Lcoil) v(gate)
+.endc
+.end

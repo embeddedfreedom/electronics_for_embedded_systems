@@ -1,0 +1,14 @@
+* Lesson 21: ISO7741 timing model, 100 Mbps, tPLH 10.7 ns, tPHL 11.2 ns
+Vin src 0 PULSE(0 3.3 0.1u 1n 1n 5n 10n)
+Rsrc src n1 50
+T1 n1 0 r1 0 Z0=50 TD=10.7n
+T2 n1 0 f1 0 Z0=50 TD=11.2n
+Rr r1 0 50
+Rf f1 0 50
+Bout out 0 V = 3.3*(u(v(src)-1.65)*u(v(r1)-0.825) + (1-u(v(src)-1.65))*u(v(f1)-0.825))
+.control
+tran 0.02n 0.3u
+setplot tran1
+wrdata lesson21_isolator_100m.txt v(src) v(out)
+.endc
+.end

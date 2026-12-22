@@ -1,0 +1,13 @@
+* Lesson 14: VCAP 2.2 uF with a 50 mA, 1 us load step
+Vreg n 0 DC 1.2
+Rreg n vcap 1
+C1 vcap nc 2.2u
+Resr nc 0 0.05
+Iload vcap 0 PULSE(0 100m 10u 100n 100n 1u 20u)
+
+.control
+tran 10n 40u
+setplot tran1
+wrdata lesson14_vcap.txt v(vcap)
+.endc
+.end

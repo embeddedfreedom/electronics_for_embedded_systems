@@ -1,0 +1,15 @@
+* Lesson 1: 12 V divider with ADC leakage
+V1 in 0 DC 12
+R1 in out 10k
+R2 out 0 3.6k
+* 3.3 MΩ draws about 1 µA at 3.3 V
+Rleak out 0 3.3Meg
+
+.control
+op
+print all
+dc V1 10 15 0.1
+setplot dc1
+wrdata lesson01_divider_dc.txt v(out)
+.endc
+.end

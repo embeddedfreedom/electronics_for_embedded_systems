@@ -1,0 +1,15 @@
+* Lesson 21: behavioral digital isolator, 25 MHz, asymmetric delay
+Vin src 0 PULSE(0 3.3 0.1u 1n 1n 20n 40n)
+R1 src n1 30k
+D1 n1 n2 DISO
+R2 n2 src 10k
+C1 n1 0 1p
+Rbleed n1 0 1G
+.model DISO D(Is=1e-14 N=1 Rs=0.1 Cjo=2p)
+Bout out 0 V = 3.3/(1+exp(-(v(n1)-1.65)/0.02))
+.control
+tran 0.1n 0.5u
+setplot tran1
+wrdata lesson21_isolator_25m.txt v(src) v(n1) v(out)
+.endc
+.end

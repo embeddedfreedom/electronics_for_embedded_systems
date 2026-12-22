@@ -1,0 +1,25 @@
+* Lesson 30: RS-485 fail-safe bias, one versus two terminations
+* Receiver differential load 12 k ohm; bias 680 or 390 ohm
+Vcc vcc 0 DC 5
+Rb1 vcc a1 680
+Rb2 b1 0 680
+Rt1 a1 b1 120
+Rrx1 a1 b1 12k
+Rb3 vcc a2 680
+Rb4 b2 0 680
+Rt2 a2 b2 60
+Rrx2 a2 b2 12k
+Rb5 vcc a3 390
+Rb6 b3 0 390
+Rt3 a3 b3 120
+Rrx3 a3 b3 12k
+Rb7 vcc a4 390
+Rb8 b4 0 390
+Rt4 a4 b4 60
+Rrx4 a4 b4 12k
+.control
+op
+setplot op1
+wrdata ref30_rs485_bias.txt v(a1) v(b1) v(a2) v(b2) v(a3) v(b3) v(a4) v(b4)
+.endc
+.end

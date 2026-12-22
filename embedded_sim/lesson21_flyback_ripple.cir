@@ -1,0 +1,24 @@
+* Lesson 21: switched flyback, 24 V to 5 V / 1 A, fixed duty
+* Lp = 47 uH, Ns/Np = 0.25, fsw = 300 kHz, D = 0.45
+Vin vin 0 DC 24
+Lp vin sw 47u
+Ls 0 sec 2.94u
+K1 Lp Ls 0.98
+S1 sw 0 gate 0 SWP
+.model SWP SW(Ron=0.05 Roff=1Meg Vt=5 Vh=1)
+Vsd sec nsec 0
+D1 nsec out DFW
+.model DFW D(Is=1e-8 N=0.5 Rs=0.02 Cjo=100p)
+Cout out nc 1000u ic=5
+Resr nc 0 0.02
+Rload out 0 5
+Vgate gate 0 PULSE(0 10 0 10n 10n 1.5u 3.333u)
+Dz inz sw DZ
+Rz inz vin 10
+.model DZ D(Is=1e-12 N=0.5 BV=60 IBV=1m Rs=1)
+.control
+tran 100n 2m uic
+setplot tran1
+wrdata lesson21_flyback_ripple.txt v(out) i(Lp) i(Vsd)
+.endc
+.end

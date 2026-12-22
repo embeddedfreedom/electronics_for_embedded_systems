@@ -1,0 +1,14 @@
+* Lesson 11: hot-plug into an undamped input LC, no TVS
+Vplug plug 0 PULSE(0 24 1u 200n 200n 50m 100m)
+Lcable plug n1 2u
+Rcable n1 n2 0.05
+C1 n2 n3 100u ic=0
+Resr n3 0 0.02
+Rload n2 0 10k
+
+.control
+tran 100n 2m
+setplot tran1
+wrdata lesson11_hotplug.txt v(n2) i(Lcable)
+.endc
+.end

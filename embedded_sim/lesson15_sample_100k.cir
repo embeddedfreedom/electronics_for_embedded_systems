@@ -1,0 +1,14 @@
+* Lesson 15: SAR sampling, Rs=100k, Cs=12p, 1 us acquisition
+Vin in 0 DC 3.3
+Rs in s 100k
+S1 s cs acq 0 SW
+.model SW SW(Ron=50 Roff=1e9 Vt=1.5 Vh=0.2)
+Ccs cs 0 12p ic=0
+Vacq acq 0 PULSE(0 3.3 0 1n 1n 1u 2u)
+
+.control
+tran 1n 1.1u uic
+setplot tran1
+wrdata lesson15_sample_100k.txt v(cs) v(s) v(acq)
+.endc
+.end

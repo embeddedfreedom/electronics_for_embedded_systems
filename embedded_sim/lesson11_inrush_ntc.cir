@@ -1,0 +1,14 @@
+* Lesson 11: inrush with a 5 ohm NTC/limiter in series
+Vbat bat 0 PULSE(0 24 1u 100n 100n 50m 100m)
+Lcable bat n1 1u
+Rcable n1 n2 5
+C1 n2 n3 100u ic=0
+Resr n3 0 0.05
+Rload n2 0 10k
+
+.control
+tran 100n 5m
+setplot tran1
+wrdata lesson11_inrush_ntc.txt v(n2) i(Lcable)
+.endc
+.end

@@ -1,0 +1,14 @@
+* Lesson 7: non-inverting op-amp step response, gain 10
+Vin in 0 PULSE(0 0.1 10u 10n 10n 40u 80u)
+Rf out inv 9k
+Rg inv 0 1k
+B1 raw 0 V = 1e5*V(in,inv)
+R1 raw out 1k
+C1 out 0 15.915u
+
+.control
+tran 10n 80u
+setplot tran1
+wrdata lesson07_opamp_tran.txt v(out) v(in)
+.endc
+.end

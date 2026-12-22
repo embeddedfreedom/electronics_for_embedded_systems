@@ -1,0 +1,15 @@
+* Lesson 9: quarter-wave stub notch on a 50 ohm line
+V1 in 0 AC 1
+R1 in line 50
+T1 line 0 mid 0 Z0=50 TD=1n
+T2 mid 0 stub 0 Z0=50 TD=0.1n
+Rstub stub 0 1Meg
+T3 mid 0 out 0 Z0=50 TD=1n
+R2 out 0 50
+
+.control
+ac dec 400 1Meg 5G
+setplot ac1
+wrdata lesson09_stub.txt v(out) v(mid)
+.endc
+.end

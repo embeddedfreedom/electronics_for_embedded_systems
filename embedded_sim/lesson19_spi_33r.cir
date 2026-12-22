@@ -1,0 +1,14 @@
+* Lesson 19: fast 3.3 V driver into a 50 ohm trace, 33 ohm series damping
+Vdrv in 0 PULSE(0 3.3 0 0.5n 0.5n 50n 100n)
+Rs in line 10
+Rd line n2 33
+T1 n2 0 out 0 Z0=50 TD=2n
+Cload out 0 10p
+Rterm out 0 1Meg
+
+.control
+tran 0.05n 500n
+setplot tran1
+wrdata lesson19_spi_33r.txt v(out) v(n2)
+.endc
+.end

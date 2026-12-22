@@ -1,0 +1,17 @@
+* Lesson 6: 12 V relay driver, 2N3904 low-side, flyback diode
+Vcc vcc 0 DC 12
+Vdrive in 0 PULSE(0 3.3 10u 10n 10n 1m 2m)
+Rb in b 220
+Q1 c b 0 2N3904
+Rcoil vcc n1 100
+Lcoil n1 c 10m
+*D1 c vcc 1N4148
+.model 2N3904 NPN(Is=6.734f Xti=3 Eg=1.11 Vaf=74.03 Bf=416.4 Ne=1.259 Ise=6.734f Ikf=66.78m Xtb=1.5 Br=.7371 Nc=2 Isc=0 Ikr=0 Rc=1 Cjc=3.638p Mjc=.3085 Vjc=.75 Fc=.5 Cje=4.493p Mje=.2593 Vje=.75 Tr=239.5n Tf=301.2p Itf=.4 Vtf=4 Xtf=2 Rb=10)
+.model 1N4148 D(Is=2.682n N=1.836 Rs=.566 Ikf=44.17m Xti=3 Eg=1.11 Cjo=4p M=.3333 Vj=.5 Fc=.5 Bv=100 Ibv=100u Tt=11.54n)
+
+.control
+tran 10n 2m
+setplot tran1
+wrdata lesson06_relay_nodiode.txt v(c) v(b) i(Vcc) i(Lcoil)
+.endc
+.end

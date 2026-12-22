@@ -1,0 +1,19 @@
+* Lesson 13: open-loop 24 V to 5 V buck, 500 kHz, 2 A
+.param D=0.22 T=2u
+Vin vin 0 DC 24
+Vpwm gate 0 PULSE(0 10 0 1n 1n {D*T} {T})
+S1 vin sw gate 0 SWB
+.model SWB SW(Ron=0.01 Roff=1e6 Vt=5 Vh=1)
+D1 0 sw DFW
+.model DFW D(Is=1e-8 N=0.5 Rs=0.01 Cjo=100p)
+L1 sw out 10u ic=2
+Cout out nc 47u ic=5
+Resr nc 0 0.02
+Rload out 0 2.5
+
+.control
+tran 10n 1m
+setplot tran1
+wrdata lesson13_buck.txt v(out) i(L1) v(sw) i(Vin)
+.endc
+.end

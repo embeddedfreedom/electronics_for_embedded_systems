@@ -1,0 +1,14 @@
+* Lesson 16: 1 kHz, 2nd-order Butterworth Sallen-Key anti-alias filter
+Vin in 0 DC 0 AC 1
+R1 in a 15.9k
+R2 a b 15.9k
+C1 a out 10n
+C2 b 0 10n
+Eop out 0 b 0 1.586
+
+.control
+ac dec 50 10 100k
+setplot ac1
+wrdata lesson16_antialias.txt vdb(out) vp(out)
+.endc
+.end

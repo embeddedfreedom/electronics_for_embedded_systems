@@ -1,0 +1,23 @@
+* Lesson 24: low-side shunt window, center-aligned PWM, D = 0.95
+* 20 kHz, 300 ns dead time, 1 m ohm shunt, 1 mH / 5 ohm load
+Vbus bus 0 DC 24
+Cbus bus 0 100u
+Vtri tri 0 PWL(0 0 25u 1 50u 0 75u 1 100u 0)
+Vd d 0 DC 0.95
+Bhs g1 0 V = 10*u(v(tri)-(1-v(d))-0.006)
+Bls g2 0 V = 10*u((1-v(d))-0.006-v(tri))
+S1 bus phase g1 0 SW
+S2 phase ls g2 0 SW
+Rsh ls 0 1m
+Lload phase load 1m
+Rload load 0 5
+D1 0 phase DF
+D2 phase bus DF
+.model SW SW(Ron=0.01 Roff=1Meg Vt=2.5 Vh=0)
+.model DF D(Is=1e-9 N=0.5 Rs=0.01)
+.control
+tran 10n 100u
+setplot tran1
+wrdata ref24_shunt_95.txt v(phase) v(ls) v(g2) v(tri)
+.endc
+.end

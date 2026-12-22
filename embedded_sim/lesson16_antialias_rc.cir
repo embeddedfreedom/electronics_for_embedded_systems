@@ -1,0 +1,11 @@
+* Lesson 16: first-order RC anti-alias filter, 1 kHz
+Vin in 0 DC 0 AC 1
+R1 in out 15.9k
+C1 out 0 10n
+
+.control
+ac dec 50 10 100k
+setplot ac1
+wrdata lesson16_antialias_rc.txt vdb(out) vp(out)
+.endc
+.end

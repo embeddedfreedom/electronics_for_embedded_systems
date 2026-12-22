@@ -1,0 +1,12 @@
+* Lesson 4: 50 ohm line, 10 ohm source, 50 ohm load
+V1 in 0 PULSE(0 1 1n 100p 100p 100n 200n)
+R1 in line 10
+T1 line 0 out 0 Z0=50 TD=1n
+R2 out 0 50
+
+.control
+tran 5p 20n
+setplot tran1
+wrdata lesson04_tline_10_50.txt v(out) v(line)
+.endc
+.end

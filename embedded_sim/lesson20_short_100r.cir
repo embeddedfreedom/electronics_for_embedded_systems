@@ -1,0 +1,16 @@
+* Lesson 20: same pin with 100 ohm series protection
+Vcc vcc 0 DC 3.3
+Rout vcc out 25
+Rser out pin 100
+Sshort pin n fault 0 SW
+Vsns n 0 DC 0
+.model SW SW(Ron=0.01 Roff=1e9 Vt=1.5 Vh=0.2)
+Vfault fault 0 PULSE(0 3.3 0.5m 1n 1n 1m 2m)
+Rleak pin 0 1Meg
+
+.control
+tran 10n 2m
+setplot tran1
+wrdata lesson20_short_100r.txt v(pin) i(Vsns) v(fault)
+.endc
+.end

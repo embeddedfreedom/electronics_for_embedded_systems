@@ -1,0 +1,16 @@
+* Lesson 18: same coil with a 60 V Zener clamp
+Vcc vcc 0 DC 24
+Vg gate 0 PULSE(0 10 1u 10n 10n 2m 10m)
+S1 d 0 gate 0 SW
+.model SW SW(Ron=0.05 Roff=1e6 Vt=5 Vh=1)
+Lcoil vcc n1 10m
+Rcoil n1 d 24
+Dz 0 d DZ
+.model DZ D(Is=1e-12 N=1.5 Bv=60 Ibv=1m Rs=0.5)
+
+.control
+tran 100n 5m
+setplot tran1
+wrdata lesson18_flyback_zener.txt v(d) i(Lcoil) v(gate)
+.endc
+.end

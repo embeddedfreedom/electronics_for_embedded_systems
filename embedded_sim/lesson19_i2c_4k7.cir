@@ -1,0 +1,14 @@
+* Lesson 19: I2C open-drain rise time, Rp=4.7k, Cb=100p
+Vcc vcc 0 DC 3.3
+Rp vcc sda 4.7k
+Cb sda 0 100p
+S1 sda 0 drive 0 SW
+.model SW SW(Ron=20 Roff=1e9 Vt=1.5 Vh=0.2)
+Vdrive drive 0 PULSE(0 3.3 0 1n 1n 5u 10u)
+
+.control
+tran 1n 12u
+setplot tran1
+wrdata lesson19_i2c_4k7.txt v(sda) v(drive)
+.endc
+.end

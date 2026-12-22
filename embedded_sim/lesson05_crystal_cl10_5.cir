@@ -1,0 +1,14 @@
+* Lesson 5: 8 MHz crystal with 10.5 pF effective load capacitance
+I1 0 a AC 1m
+Lm a n1 10m
+Cm n1 n2 39.6f
+Rm n2 0 200
+C0 a 0 5p
+CL a 0 10.5p
+
+.control
+ac lin 4001 7.99Meg 8.04Meg
+setplot ac1
+wrdata lesson05_crystal_cl10_5.txt v(a)
+.endc
+.end

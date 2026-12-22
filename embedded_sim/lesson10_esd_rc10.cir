@@ -1,0 +1,16 @@
+* Lesson 10: ESD clamp plus 10 ohm series resistor and 100 pF IC input
+Iesd 0 in PULSE(0 30 1n 1n 1n 60n 1u)
+Ltrace in tvsv 1n
+D1 gnd_tvs tvsv TVS
+Lgnd gnd_tvs 0 0.5n
+Rseries in ic 10
+Cic ic 0 100p
+Ric ic 0 1Meg
+.model TVS D(Is=1e-12 N=1.5 Bv=6.2 Ibv=1m Rs=0.05 Cjo=100p)
+
+.control
+tran 0.01n 100n
+setplot tran1
+wrdata lesson10_esd_rc10.txt v(in) v(ic)
+.endc
+.end

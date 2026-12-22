@@ -1,0 +1,12 @@
+* Lesson 3: ground bounce, 1 A in 10 ns through 0.5 nH
+V1 vdd 0 DC 3.3
+Iload vdd local PULSE(0 1 10n 10n 10n 100n 200n)
+Lg local 0 0.5n
+Rg local 0 50
+
+.control
+tran 0.05n 60n
+setplot tran1
+wrdata lesson03_gb_05n.txt v(local) i(Lg)
+.endc
+.end

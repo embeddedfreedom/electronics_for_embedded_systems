@@ -1,0 +1,16 @@
+* Lesson 6: MOSFET switching with gate resistance and Miller capacitance
+Vdd vdd 0 DC 24
+Vg in 0 PULSE(0 10 1u 10n 10n 2u 4u)
+Rg in g 10
+Cgs g 0 1n
+Cgd g d 100p
+Rload vdd d 4.8
+M1 d g 0 0 POWER
+.model POWER NMOS(Level=1 Vto=2.5 Kp=20 RD=0.05 RS=0.01)
+
+.control
+tran 0.1n 4u
+setplot tran1
+wrdata lesson06_mosfet_sw.txt v(g) v(d) i(Vdd)
+.endc
+.end

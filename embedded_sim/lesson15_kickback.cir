@@ -1,0 +1,15 @@
+* Lesson 15: charge kickback into a 100 nF source capacitor, 10k source
+Vsrc src 0 DC 3.3
+Rsrc src n 10k
+Cs n 0 100n ic=3.3
+S1 n cs kick 0 SW
+.model SW SW(Ron=50 Roff=1e9 Vt=1.5 Vh=0.2)
+Ccs cs 0 12p ic=0
+Vkick kick 0 PULSE(0 3.3 0 1n 1n 1u 2u)
+
+.control
+tran 0.1n 5u uic
+setplot tran1
+wrdata lesson15_kickback.txt v(cs) v(n) v(src)
+.endc
+.end

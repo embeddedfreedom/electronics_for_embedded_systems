@@ -1,0 +1,21 @@
+* Lesson 13: open-loop 5 V to 12 V boost, 500 kHz, 0.5 A
+.param D=0.59 T=2u
+Vin vin 0 DC 5
+Vpwm gate 0 PULSE(0 10 0 1n 1n {D*T} {T})
+L1 vin sw 47u ic=1.2
+S1 sw 0 gate 0 SWB
+.model SWB SW(Ron=0.01 Roff=1e6 Vt=5 Vh=1)
+D1 sw out DFW
+.model DFW D(Is=1e-8 N=0.5 Rs=0.01)
+Cout out nc 22u ic=12
+Resr nc 0 0.02
+Rload out 0 24
+Rdamp out dmp 2
+Cdamp dmp 0 100u
+
+.control
+tran 5n 2m uic
+setplot tran1
+wrdata lesson13_boost.txt v(out) i(L1) v(sw) v(gate)
+.endc
+.end

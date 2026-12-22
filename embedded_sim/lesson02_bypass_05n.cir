@@ -1,0 +1,14 @@
+* Lesson 2: decoupling loop with 0.5 nH ESL
+V1 vdd 0 DC 3.3
+Ltrace vdd vdd_ic 1u
+C1 vdd_ic c1 100n
+Resr c1 c2 10m
+Lesl c2 0 0.5n
+Iload vdd_ic 0 PULSE(0 1 10n 10n 10n 20n 100n)
+
+.control
+tran 0.05n 40n
+setplot tran1
+wrdata lesson02_bypass_05n.txt v(vdd_ic) i(Lesl)
+.endc
+.end

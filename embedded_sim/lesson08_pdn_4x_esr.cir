@@ -1,0 +1,25 @@
+* Lesson 8: PDN impedance, 10 uF with 100 mOhm ESR + 4x 100 nF
+I1 0 p AC 1
+Rdc p 0 1G
+Cb p nb 10u
+Rb nb nb2 100m
+Lb nb2 0 2n
+Cc1 p nc1 100n
+Rc1 nc1 nc1b 10m
+Lc1 nc1b 0 0.5n
+Cc2 p nc2 100n
+Rc2 nc2 nc2b 10m
+Lc2 nc2b 0 0.5n
+Cc3 p nc3 100n
+Rc3 nc3 nc3b 10m
+Lc3 nc3b 0 0.5n
+Cc4 p nc4 100n
+Rc4 nc4 nc4b 10m
+Lc4 nc4b 0 0.5n
+
+.control
+ac dec 200 1k 100Meg
+setplot ac1
+wrdata lesson08_pdn_4x_esr.txt v(p)
+.endc
+.end

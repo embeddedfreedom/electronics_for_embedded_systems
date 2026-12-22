@@ -1,0 +1,14 @@
+* Lesson 7: non-inverting op-amp, gain 10, 1 MHz GBW model
+Vin in 0 DC 0 AC 1
+Rf out inv 9k
+Rg inv 0 1k
+B1 raw 0 V = 1e5*V(in,inv)
+R1 raw out 1k
+C1 out 0 15.915u
+
+.control
+ac dec 200 1 10Meg
+setplot ac1
+wrdata lesson07_opamp_ac.txt v(out)
+.endc
+.end

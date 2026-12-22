@@ -1,0 +1,18 @@
+* Lesson 17: Kelvin sense versus sense after a 10 mOhm lead
+Vcm cm 0 DC 48
+Rshunt cm n1 0.01
+Rlead n1 load 0.01
+Iload load 0 DC 10
+* Correct sense: across the shunt only
+Egood good 0 cm n1 50
+* Wrong sense: across shunt plus lead
+Ebad bad 0 cm load 50
+Rg good 0 10k
+Rb bad 0 10k
+
+.control
+dc Iload 0 10 0.1
+setplot dc1
+wrdata lesson17_kelvin.txt v(good) v(bad) v(cm) v(load)
+.endc
+.end

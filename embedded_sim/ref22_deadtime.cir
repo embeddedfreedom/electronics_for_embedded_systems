@@ -1,0 +1,22 @@
+* Lesson 22: half-bridge, no dead time, 100 ns gate edges
+* 24 V bus, 1 mH / 5 ohm load, 20 kHz, 20 nH bus inductance
+Vbus src 0 DC 24
+Vsense src bus 0
+Lbus bus swbus 20n
+Cbus swbus 0 100u
+S1 swbus phase g1 0 SW
+S2 phase 0 g2 0 SW
+D1 0 phase DF
+D2 phase swbus DF
+Lload phase load 1m
+Rload load 0 5
+Vg1 g1 0 PULSE(0 10 0 100n 100n 24.9u 50u)
+Vg2 g2 0 PULSE(0 10 25u 100n 100n 24.9u 50u)
+.model SW SW(Ron=0.01 Roff=1Meg Vt=2.5 Vh=0)
+.model DF D(Is=1e-9 N=0.5 Rs=0.01)
+.control
+tran 5n 100u
+setplot tran1
+wrdata ref22_deadtime.txt v(phase) i(Vsense) v(g1) v(g2)
+.endc
+.end

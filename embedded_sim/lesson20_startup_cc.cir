@@ -1,0 +1,13 @@
+* Lesson 20: 5 V / 1 A current-limited bench supply charging 100 uF
+Vsen 0 n 0
+B1 n out I = min(1, max(0, (5-v(out))*10))
+Cout out nc 100u ic=0
+Resr nc 0 0.05
+Rload out 0 10
+
+.control
+tran 1u 2m uic
+setplot tran1
+wrdata lesson20_startup_cc.txt v(out) i(Vsen)
+.endc
+.end

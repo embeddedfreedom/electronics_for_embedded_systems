@@ -1,0 +1,16 @@
+* Lesson 14: 3.3 V rail ramp with a brownout dip and POR comparator
+Vcc vcc 0 PWL(0 0 100u 3.3 1.9m 3.3 2m 2.0 2.1m 2.0 2.2m 3.3 5m 3.3)
+* Active-low reset: pull-down, switch pulls high only when the rail is good
+Rpd por 0 10k
+S1 vcc por vcc 0 SWPOR
+.model SWPOR SW(Ron=100 Roff=1e9 Vt=2.4 Vh=0.2)
+* 10 us noise filter on the reset output
+Rf por nrst 10k
+Cf nrst 0 1n
+
+.control
+tran 1u 5m
+setplot tran1
+wrdata lesson14_por.txt v(vcc) v(por) v(nrst)
+.endc
+.end

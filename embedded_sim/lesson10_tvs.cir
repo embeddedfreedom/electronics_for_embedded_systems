@@ -1,0 +1,11 @@
+* Lesson 10: TVS reverse clamp voltage vs surge current
+I1 0 a DC 0
+D1 0 a TVS
+.model TVS D(Is=1e-12 N=1.5 Bv=6.2 Ibv=1m Rs=0.05 Cjo=100p)
+
+.control
+dc I1 0 40 0.05
+setplot dc1
+wrdata lesson10_tvs.txt v(a)
+.endc
+.end

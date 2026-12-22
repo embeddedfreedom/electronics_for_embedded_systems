@@ -1,0 +1,13 @@
+* Lesson 20: ideal 5 V source charging 100 uF, no current limit
+V5 5v 0 DC 5
+Rsrc 5v out 0.1
+Cout out nc 100u ic=0
+Resr nc 0 0.05
+Rload out 0 10
+
+.control
+tran 1u 2m uic
+setplot tran1
+wrdata lesson20_startup_ideal.txt v(out) i(V5)
+.endc
+.end

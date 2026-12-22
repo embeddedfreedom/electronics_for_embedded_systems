@@ -1,0 +1,26 @@
+* Lesson 12: discrete PNP LDO, DC load sweep
+Vcc vin 0 DC 5
+Vref vref 0 DC 1.2
+* Error amplifier: gm stage into an RC dominant pole, then a buffer
+G1 0 ea fb vref 10m
+R1 ea 0 100k
+C1 ea 0 1n
+E2 eb 0 ea 0 1
+Rb eb base 100
+* PNP pass transistor: collector=out, base=base, emitter=vin
+Q1 out base vin 2N3906
+.model 2N3906 PNP(Is=1.1f Xti=3 Eg=1.11 Vaf=75 Bf=180 Ne=1.5 Ise=1.1f Ikf=80m Xtb=1.5 Br=4 Nc=2 Isc=0 Ikr=0 Rc=0.5 Cjc=9p Mjc=0.4 Vjc=0.75 Fc=0.5 Cje=25p Mje=0.4 Vje=0.75 Tr=100n Tf=500p Itf=0.5 Vtf=4 Xtf=2 Rb=10)
+* Feedback divider: 3.3 V -> 1.2 V
+R2 out fb 10k
+R3 fb 0 5.7k
+* Output capacitor with ESR
+Cout out nc 10u
+Resr nc 0 0.1
+Iload out 0 DC 0.1
+
+.control
+dc Iload 0 0.2 0.001
+setplot dc1
+wrdata lesson12_ldo_dc.txt v(out) v(base) i(Vcc)
+.endc
+.end

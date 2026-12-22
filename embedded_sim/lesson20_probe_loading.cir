@@ -1,0 +1,13 @@
+* Lesson 20: 10:1 probe loading a 100k source, 10 pF tip capacitance
+Vin in 0 DC 0 AC 1
+Rsrc in tip 100k
+Cprobe tip 0 10p
+Rprobe tip 0 10Meg
+Rload tip 0 1Meg
+
+.control
+ac dec 50 10 10Meg
+setplot ac1
+wrdata lesson20_probe_loading.txt vdb(tip) vp(tip)
+.endc
+.end
