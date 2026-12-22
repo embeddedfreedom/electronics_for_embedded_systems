@@ -1,0 +1,14 @@
+* Lesson 2: RC step and AC response
+V1 in 0 PULSE(0 3.3 10n 100p 100p 1u 2u) AC 1
+R1 in out 1k
+C1 out 0 100p
+
+.control
+tran 1n 1u
+setplot tran1
+wrdata lesson02_rc_tran.txt v(out) v(in)
+ac dec 100 1k 100Meg
+setplot ac1
+wrdata lesson02_rc_ac.txt v(out)
+.endc
+.end

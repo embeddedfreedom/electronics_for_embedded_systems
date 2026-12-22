@@ -1,0 +1,17 @@
+* Lesson 16: 350 ohm Wheatstone bridge, one active gauge, gain 200
+Vex vex 0 DC 5
+R1 vex l 350
+R2 l 0 350
+R3 vex r 350
+R4 r 0 350.7
+Eamp out 0 r l 200
+Rload out 0 10k
+
+.control
+op
+print v(l) v(r) v(out)
+dc Vex 0 5 0.1
+setplot dc1
+wrdata lesson16_bridge.txt v(out) v(r) v(l)
+.endc
+.end

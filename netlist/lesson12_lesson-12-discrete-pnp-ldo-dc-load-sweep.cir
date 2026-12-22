@@ -1,0 +1,22 @@
+* Lesson 12: discrete PNP LDO, DC load sweep
+Vcc vin 0 DC 5
+Vref vref 0 DC 1.2
+G1 0 ea fb vref 10m
+R1 ea 0 100k
+C1 ea 0 1n
+E2 eb 0 ea 0 1
+Rb eb base 100
+Q1 out base vin 2N3906
+.model 2N3906 PNP(...)
+R2 out fb 10k
+R3 fb 0 5.7k
+Cout out nc 10u
+Resr nc 0 0.1
+Iload out 0 DC 0.1
+
+.control
+dc Iload 0 0.2 0.001
+setplot dc1
+wrdata lesson12_ldo_dc.txt v(out) v(base) i(Vcc)
+.endc
+.end

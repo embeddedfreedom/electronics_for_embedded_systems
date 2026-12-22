@@ -1,0 +1,14 @@
+* Lesson 10: ESD clamp with 15 nH TVS loop inductance
+Iesd 0 in PULSE(0 30 1n 1n 1n 60n 1u)
+Ltrace in tvsv 10n
+D1 gnd_tvs tvsv TVS
+Lgnd gnd_tvs 0 5n
+Rload in 0 1k
+.model TVS D(Is=1e-12 N=1.5 Bv=6.2 Ibv=1m Rs=0.05 Cjo=100p)
+
+.control
+tran 0.01n 100n
+setplot tran1
+wrdata lesson10_esd_15n.txt v(in) v(tvsv) v(gnd_tvs) i(Ltrace)
+.endc
+.end

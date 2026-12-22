@@ -1,0 +1,16 @@
+* Lesson 8: PDN impedance, 10 uF bulk + 100 nF ceramic
+I1 0 p AC 1
+Rdc p 0 1G
+Cb p nb 10u
+Rb nb nb2 5m
+Lb nb2 0 2n
+Cc p nc 100n
+Rc nc nc2 10m
+Lc nc2 0 0.5n
+
+.control
+ac dec 200 1k 100Meg
+setplot ac1
+wrdata lesson08_pdn.txt v(p)
+.endc
+.end

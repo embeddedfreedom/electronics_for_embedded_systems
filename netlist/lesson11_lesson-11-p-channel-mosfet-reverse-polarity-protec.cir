@@ -1,0 +1,18 @@
+* Lesson 11: P-channel MOSFET reverse-polarity protection, DC sweep
+Vbat bat 0 DC 24
+Rload load 0 10
+M1 bat gate load load PMOS W=4u L=1u
+.model PMOS PMOS(Vto=-2 Kp=1 RD=0.005 RS=0.005)
+Dbody bat load DBODY
+.model DBODY D(Is=1e-9 N=1.2 Rs=0.005)
+Rg gate 0 100k
+Dz gate load DZ
+.model DZ D(Is=1e-12 N=1.5 Bv=15 Ibv=1m Rs=1)
+Cload load 0 1u
+
+.control
+dc Vbat -30 30 0.1
+setplot dc1
+wrdata lesson11_reverse.txt v(load) i(Vbat) v(gate) @m1[id]
+.endc
+.end

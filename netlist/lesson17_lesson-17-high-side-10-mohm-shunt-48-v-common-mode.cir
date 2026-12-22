@@ -1,0 +1,17 @@
+* Lesson 17: high-side 10 mOhm shunt, 48 V common mode, gain 49.9
+Vcm cm 0 DC 48
+Rshunt cm load 0.01
+Iload load 0 DC 10
+R1 load n1 1k
+R2 n1 out 49.9k
+R3 cm p 1k
+R4 p 0 49.9k
+Eop out 0 p n1 1e5
+Rload out 0 10k
+
+.control
+dc Iload 0 10 0.1
+setplot dc1
+wrdata lesson17_shunt.txt v(out) v(load) v(cm)
+.endc
+.end

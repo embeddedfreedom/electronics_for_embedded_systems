@@ -1,0 +1,14 @@
+* Lesson 1: 3.3 V GPIO driving a red LED
+V1 vcc 0 DC 3.3
+R1 vcc a 220
+D1 a 0 LED
+.model LED D(Is=1e-20 N=1.8 Rs=5)
+
+.control
+op
+print all
+dc V1 0 3.3 0.01
+setplot dc1
+wrdata lesson01_led_dc.txt v(a) i(V1)
+.endc
+.end

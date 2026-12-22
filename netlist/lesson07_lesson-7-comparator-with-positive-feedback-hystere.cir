@@ -1,0 +1,13 @@
+* Lesson 7: comparator with positive feedback hysteresis
+Vin in 0 SIN(1.65 1.65 1k)
+R1 in p 1k
+R2 out p 10k
+Vref n 0 DC 1.65
+B1 out 0 V = 1.65 + 1.65*tanh(1e4*(V(p)-V(n)))
+
+.control
+tran 0.05u 2m
+setplot tran1
+wrdata lesson07_comparator.txt v(in) v(out) v(p)
+.endc
+.end

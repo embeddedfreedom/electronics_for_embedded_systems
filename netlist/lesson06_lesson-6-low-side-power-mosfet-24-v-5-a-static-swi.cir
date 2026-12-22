@@ -1,0 +1,15 @@
+* Lesson 6: low-side power MOSFET, 24 V / 5 A static switch
+Vdd vdd 0 DC 24
+Vg g 0 DC 10
+Rload vdd d 4.8
+M1 d g 0 0 POWER
+.model POWER NMOS(Level=1 Vto=2.5 Kp=20 RD=0.05 RS=0.01)
+
+.control
+op
+print all
+dc Vg 0 10 0.1
+setplot dc1
+wrdata lesson06_mosfet_dc.txt v(d) i(Vdd)
+.endc
+.end

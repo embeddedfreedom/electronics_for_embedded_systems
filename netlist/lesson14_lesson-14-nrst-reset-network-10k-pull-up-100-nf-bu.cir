@@ -1,0 +1,16 @@
+* Lesson 14: NRST reset network, 10k pull-up, 100 nF, button and series R
+Vcc vcc 0 DC 3.3
+Rpu vcc nrst 10k
+Cnr nrst 0 100n ic=0
+Rser nrst pin 100
+Cpin pin 0 10p
+Sbtn nrst 0 btn 0 SWB
+.model SWB SW(Ron=10 Roff=1e9 Vt=1.5 Vh=0.5)
+Vbtn btn 0 PULSE(0 3.3 2m 1u 1u 100u 10m)
+
+.control
+tran 100n 5m uic
+setplot tran1
+wrdata lesson14_reset.txt v(nrst) v(pin) v(btn)
+.endc
+.end
