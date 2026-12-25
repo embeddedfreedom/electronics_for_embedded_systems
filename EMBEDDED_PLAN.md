@@ -16,7 +16,7 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-**Status:** Lessons 1–20 are written and validated. The current default is **Path A** (section 11.0): the nine reference notes for 21–33 are written, and the 1–20 sourcing audit and index updates are complete. The full 21–34 map remains below as **Path B** and is not cancelled. The analog slow-burn files (`LESSON1.md`, `LESSON1-17.md`, `LESSON18-25.md`, `LESSON26-33.md`) are kept as reference but are no longer the main path.
+**Status:** Lessons 1–34 are written and validated. The current default remains **Path A** (section 11.0), with the nine reference notes for 21–31 written and the 1–20 sourcing audit and index updates complete. Lessons 21–34 have all been delivered as full seven-part lessons with working benches, rendered diagrams, editable schematics, and netlist copies. The full 21–34 map remains below as **Path B** and is complete. The analog slow-burn files (`LESSON1.md`, `LESSON1-17.md`, `LESSON18-25.md`, `LESSON26-33.md`) are kept as reference but are no longer the main path.
 
 **Scope:** the electronics an embedded/firmware engineer actually touches: the pin, the component, the trace, the connector, the isolation barrier, the power stage, and the motor. The goal is not analog IC design. The goal is to make you dangerous with a schematic, a datasheet, a stackup, a multimeter, an oscilloscope, and a soldering iron.
 
@@ -68,7 +68,7 @@ Each lesson also gets **Traps to avoid** and an **Errata** box where the model o
 
 The course is modular. **Block 2** is the embedded board core: power, MCU support, analog acquisition, actuation, interfaces, and bring-up. **Block 3** adds isolation and motor drive; **Block 4** adds industrial communications and system integration. The capstone combines them.
 
-The current default, **Path A** (section 11.0), uses Block 2 as its full core and covers Blocks 3–4 as short reference notes. **Path B** uses the full map below.
+The current default, **Path A** (section 11.0), uses Block 2 as its full core and started Blocks 3–4 as short reference notes. Lessons 21–34 have since been delivered as full seven-part lessons; **Path B** uses the full map below.
 
 ### Delivered — Lessons 1–10
 
@@ -103,6 +103,8 @@ This block is delivered. It follows the order a real embedded board is built and
 | 20 | Bring-up, debug, and pre-compliance | Test points, current-limited startup, fault injection, scope technique, and EMC pre-scan. |
 
 ### Block 3 — Isolation, Power, and Motor Drive, Lessons 21–28
+
+Lessons 21–28 are delivered as full seven-part lessons with benches, figures, editable schematics, and netlist copies.
 
 | # | Lesson | The question it answers |
 |---|---|---|
@@ -250,9 +252,10 @@ Delivered and next batches:
 
 - **Lessons 1–10 — delivered.** Electricity, R/L/C, PCB copper/return, transmission lines/50 Ω, crystals, switches, op-amps/comparators, PDN, stubs/crosstalk, and EMC/ESD/safety/DFM.
 - **Lessons 11–20 — delivered.** Power input/protection, LDOs/references/capacitors, switched-mode supplies/magnetics, MCU minimum system, ADC contract, sensor front ends, current sensing, relays/gate drive, digital interfaces, and bring-up/debug/pre-compliance.
-- **Next batch — Lessons 21–28.** Isolation, high-side/3-phase gate drive, brushed DC, BLDC/PMSM, steppers, encoders, power-stage layout, and precharge/braking.
-- **Then — Lessons 29–33.** Trip logic, UART/RS-485/Modbus, CAN/CAN FD, USB/Ethernet/connectors, and system integration.
-- **Capstone — Lesson 34.** Isolated MCU-based motor-drive interface or isolated DAQ.
+- **Lessons 21–26 — delivered.** Galvanic isolation and isolated supplies, high-side/3-phase gate drive, brushed DC/H-bridges, BLDC/PMSM inverters, stepper drives, and encoder/Hall/resolver/position interfaces. Each has a full seven-part lesson, benches, figures, editable schematics, and netlist copies.
+- **Lessons 27–28.** Power-stage layout/thermal/current-sense routing, and precharge/braking/DC-link protection (full Path B depth, delivered).
+- **Lessons 29–33.** Trip logic, UART/RS-485/Modbus, CAN/CAN FD, USB/Ethernet/connectors, and system integration (full Path B depth, delivered; reference-track notes 29–31 remain as summaries).
+- **Capstone — Lesson 34.** Isolated MCU-based motor-drive interface or isolated DAQ (delivered).
 
 ---
 
@@ -353,7 +356,7 @@ Adjust to your schedule. The loop matters more than the calendar.
 
 ## 11. Two paths — integration reference and full design
 
-This section defines two routes through the same material. **Path A** is the firmware/integration reference track; **Path B** is the full hardware-design course. Both share Lessons 1–20. Path A is the current default; Path B is the original full map and remains available. The rest of this section specifies Path A unless it says otherwise.
+This section defines two routes through the same material. **Path A** is the firmware/integration reference track; **Path B** is the full hardware-design course. Both share Lessons 1–20, and Lessons 21–26 have been delivered as full seven-part lessons. Path A is the current default; Path B is the original full map and remains available. The rest of this section specifies Path A unless it says otherwise.
 
 Section 10.3 is the generic minimum for a firmware/hardware integrator. This section is narrower: it assumes firmware is the primary skill and hardware literacy is the supporting skill.
 
@@ -365,10 +368,10 @@ The material can be used at two depths. Both share Lessons 1–20 as full lesson
 |---|---|---|
 | **Audience** | Firmware/integration engineer | Embedded hardware designer |
 | **Lessons 1–20** | Full, seven-part | Full, seven-part |
-| **Lessons 21–33** | Nine reference notes: 21, 22, 23, 24, 25, 26, 29, 30, 31 | Full seven-part lessons, all of 21–33 |
-| **Skipped** | 27, 28, 32, 33; no Lesson 34 | None |
-| **Depth** | One reference circuit, one hand calculation, one mechanism bench, firmware-visible behavior, bring-up checklist, traps | Full derivation, design variants, multiple benches, layout, thermal, EMC, safety |
-| **Artifact** | `EMBEDDED_REFERENCE_21-33.md`, `EMBEDDED_AUDIT.md`, and the Path A integration board (11.9) | Fourteen full lessons plus the Lesson 34 capstone |
+| **Lessons 21–34** | Reference track; Lessons 21–26 also delivered as full seven-part upgrades; notes 29–31 remain as summaries | Full seven-part lessons, all of 21–34 |
+| **Skipped** | None | None |
+| **Depth** | Reference notes plus full Lessons 21–26 with derivations, variants, benches, figures, schematics, and traps | Full derivation, design variants, multiple benches, layout, thermal, EMC, safety |
+| **Artifact** | `EMBEDDED_REFERENCE_21-33.md`, `EMBEDDED_AUDIT.md`, full Lessons 21–26, and the Path A integration board (11.9) | Fourteen full lessons plus the Lesson 34 capstone |
 | **What it proves** | Can integrate, configure, and debug the block | Can design, lay out, and own the block |
 | **Work** | One reference batch; mostly done | Three more lesson batches |
 
@@ -382,7 +385,7 @@ The material can be used at two depths. Both share Lessons 1–20 as full lesson
 - Choose **B** when the job is “design the board, choose the power stage, lay it out, and own the thermal, EMC, and safety case.”
 - **Hybrid:** stay on A, then upgrade one note when a real project hits that block.
 
-**Status.** Lessons 1–20 are complete. Path A's nine notes, twelve mechanism benches, 1–20 sourcing audit, and index updates are written. Path B's Lessons 21–34 are planned but not written.
+**Status.** Lessons 1–34 are complete. Path A's nine reference notes, twelve mechanism benches, 1–20 sourcing audit, and index updates are written; Lessons 21–34 are delivered as full seven-part lessons with working benches, figures, editable schematics, and netlist copies of their embedded lesson netlists. Reference notes 29–31 remain available as summaries alongside their full-lesson upgrades.
 
 ### 11.1 Why this is a scope decision, not a reduced standard
 
@@ -420,9 +423,8 @@ Read and simulate these when they appear in a project. Build them only when the 
 ### 11.4 Skip unless the goal changes
 
 - **Lessons 4, 5, 8, 9, 10:** transmission lines, crystals, PDN, signal integrity, and EMC. These are for designing the board, not integrating it.
-- **Path A — Lessons 27, 28, 32, 33:** power-stage layout/thermal, precharge/braking, USB/Ethernet, and system EMC are skipped. Lessons 21–26 and 29–31 are reference notes, not full lessons.
-- **Path B — all of 21–33:** no skips. Each is a full seven-part lesson, including 27, 28, 32, and 33.
-- **Lesson 34:** the Path B capstone. Path A has its own integration-board capstone in 11.5.
+- **Path A — Lessons 27, 28, 32, 33:** covered as full seven-part lessons in `EMBEDDED_LESSON27.md`–`EMBEDDED_LESSON28.md` and `EMBEDDED_LESSON32.md`–`EMBEDDED_LESSON33.md`; reference-track notes remain as summaries. Lessons 21–26 are full seven-part lessons; Lessons 29–31 remain reference-track notes with full-lesson upgrades available.
+- **Path B — all of 21–34:** no skips. Each is a full seven-part lesson, including 27, 28, 32, 33, and 34.
 
 ### 11.5 Capstone for this path
 
@@ -456,7 +458,7 @@ You do not need to finish 34 lessons for this. The remaining lessons are referen
 ### 11.7 When to expand
 
 - If you start designing PCBs for production, add Lessons 4, 5, 8, 9, and 10.
-- If you integrate motor drives, upgrade the 21–26 reference notes to full lessons and add 27–28.
+- If you integrate motor drives, the 21–26 references are now full lessons; add 27–28 for power-stage layout/thermal and precharge/braking.
 - If you integrate industrial networks, upgrade the 29–31 reference notes and add 32–33.
 - If you teach or consult on hardware design, choose Path B; the full map applies.
 
@@ -740,9 +742,9 @@ These are for the person who lays out the PCB. If the board is already in your h
 
 MDCS is proof you can do exactly this: it was firmware, interfaces, timing, and validation integrated across an existing hardware boundary. Being handed a board and writing firmware on it is the same muscle.
 
-### 11.11 Path B — full design course — pending review
+### 11.11 Path B — full design course — complete
 
-**Status:** pending review
+**Status:** complete — All 34 lessons delivered as full seven-part lessons with working benches, rendered diagrams, editable schematics, and netlist copies.
 
 #### Audience
 Embedded hardware designer — the person who designs the board, chooses the power stage, lays it out, and owns the thermal, EMC, and safety case. Path B is the original full course; Path A defers it, not cancels it.
@@ -753,8 +755,8 @@ All 34 lessons, full seven-part format. Path B uses the complete course map in s
 #### Lessons 1–20
 Full, seven-part lessons — identical to Path A. These are delivered and validated (sections 4 and 9).
 
-#### Lessons 21–33
-Full seven-part lessons for all of 21–33, none skipped:
+#### Lessons 21–34
+Full seven-part lessons for all of 21–34, none skipped:
 
 | Lesson | Block | Topic | What it buys |
 |---|---|---|---|
@@ -796,13 +798,13 @@ Can design, lay out, and own the block — power stage, gate drive, motor drive,
 Choose B when the job is "design the board, choose the power stage, lay it out, and own the thermal, EMC, and safety case."
 
 #### Work
-Three more lesson batches beyond Path A:
-1. Lessons 21–28 (power and motor drive block).
-2. Lessons 29–33 (industrial I/O and communications block).
-3. Lesson 34 capstone.
+All three lesson batches beyond Path A are complete:
+1. Lessons 21–28 (power and motor drive block) — all delivered.
+2. Lessons 29–33 (industrial I/O and communications block) — all delivered; reference-track notes 29–31 remain as summaries alongside full-lesson upgrades.
+3. Lesson 34 capstone — delivered.
 
 #### Delivery status
-The map (section 4) and format (section 2) exist as specification. Lesson content for 21–34 is planned but not written (section 9). This section is pending review before lesson authoring begins.
+All 14 lessons (21–34) are delivered as full seven-part lessons with working benches, figures, editable schematics, and netlist copies. Reference-track notes 29–31 remain available as summaries alongside their full-lesson upgrades.
 
 #### Completion criteria (Path B)
 A Path B lesson is done when you can, without notes:

@@ -1,0 +1,14 @@
+* Lesson 27: Kelvin versus shared-path shunt sensing, 1 m ohm shunt, 20 A
+Iload 0 p DC 20
+Rsh p n 1m
+Rtrace n 0 2m
+* Kelvin sense directly across the shunt: 20 A x 1 m ohm x 100 = 2.0 V
+Ek k 0 p n 100
+* Shared sense includes the 2 m ohm load-trace drop: 20 A x 3 m ohm x 100 = 6.0 V
+Es s 0 p 0 100
+.control
+op
+setplot op1
+wrdata lesson27_kelvin.txt v(p) v(n) v(k) v(s)
+.endc
+.end

@@ -1,0 +1,17 @@
+* Lesson 21: DCP010505DBP equivalent + TPS7A4901 post-regulator
+* Module: 5 V/0.2 A out, 2 ohm output resistance; load step 0.185 to 0.37 A
+* LDO: 3.3 V out, 40 dB rejection at 400 kHz (calculated, not simulated here)
+Vrip vr ig DC 5
+Rout vr raw 2
+Cout raw ig 10u
+Bload raw ig I = 0.185 + 0.185*u(time-2m)
+Rbleed ig 0 1G
+Bldo ldo ig V = 3.3 + 0.01*(v(raw)-5)
+Cload ldo ig 10u
+Rload2 ldo ig 100
+.control
+tran 1u 6m
+setplot tran1
+wrdata lesson21_isolated_supply.txt v(raw) v(ldo)
+.endc
+.end

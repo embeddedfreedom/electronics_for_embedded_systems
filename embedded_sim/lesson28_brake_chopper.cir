@@ -1,0 +1,13 @@
+* Lesson 28: 48 V regen clamp, 10 A into 1000 uF, 2 ohm brake chopper at 54 V
+Iregen 0 bus PWL(0 0 0.1m 10 5m 10)
+Cbus bus 0 1000u IC=48
+Vbrk bus bk 0
+* Smooth behavioral brake chopper: off below 54 V, about 2 ohm above 54 V
+Bbrake bk 0 I = v(bus)/2 * 0.5*(1+tanh((v(bus)-54)/0.05))
+Rbleed bus 0 10k
+.control
+tran 1u 2m uic
+setplot tran1
+wrdata lesson28_brake_chopper.txt v(bus) i(Vbrk)
+.endc
+.end

@@ -1,0 +1,18 @@
+* Lesson 33: common-mode filter, choke and Y capacitors, CM versus DM
+* CM: 25 ohm source, 1 mH choke, 25 ohm load, 2 x 1 nF Y capacitors to chassis
+Vac_cm cm 0 AC 1
+Rcm_s cm cm1 25
+Lcm cm1 cm2 1m
+Cy cm2 0 2n
+Rcm_l cm2 0 25
+* DM: 50 ohm source, 2 uH leakage inductance, 100 ohm load
+Vac_dm dm 0 AC 1
+Rdm_s dm dm1 50
+Lleak dm1 dm2 2u
+Rdm_l dm2 0 100
+.control
+ac dec 20 100k 100Meg
+setplot ac1
+wrdata lesson33_cm_filter.txt v(cm2) v(dm2)
+.endc
+.end

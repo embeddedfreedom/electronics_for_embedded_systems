@@ -1,0 +1,12 @@
+* Lesson 26: RS-422 encoder line, 100 ohm, 5 ns delay, unterminated receiver
+Vsrc src 0 PULSE(0 5 10n 1n 1n 200n 400n)
+Rsrc src in 10
+T1 in 0 out 0 Z0=100 TD=5n
+Rterm out 0 1Meg
+Crecv out 0 10p
+.control
+tran 0.05n 120n
+setplot tran1
+wrdata lesson26_encoder_open.txt v(in) v(out)
+.endc
+.end

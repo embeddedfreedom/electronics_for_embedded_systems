@@ -1,0 +1,14 @@
+* Lesson 25: stepper winding current rise, 24 V, 2 mH, 1.5 ohm
+Vbus bus 0 DC 24
+S1 bus a gate 0 SW
+Vsense a a1 0
+Lw a1 b 2m
+Rw b 0 1.5
+Vgate gate 0 PULSE(0 10 0 10n 10n 2m 4m)
+.model SW SW(Ron=20m Roff=1Meg Vt=2.5 Vh=0)
+.control
+tran 1u 1m
+setplot tran1
+wrdata lesson25_current_rise.txt v(a) i(Vsense)
+.endc
+.end

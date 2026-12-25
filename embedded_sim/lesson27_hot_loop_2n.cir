@@ -1,0 +1,11 @@
+* Lesson 27: reduced hot-loop inductance, 48 V 10 A pulsed load, 2 nH bus loop
+Vbus src 0 DC 48
+Cbus src 0 1000u
+Lloop src bus 2n
+Iload bus 0 PULSE(0 10 20u 50n 50n 20u 50u)
+.control
+tran 2n 140u
+setplot tran1
+wrdata lesson27_hot_loop_2n.txt v(bus) i(Vbus) v(src)
+.endc
+.end

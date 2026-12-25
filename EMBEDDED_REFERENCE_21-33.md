@@ -16,7 +16,7 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-**Status:** reference notes for a firmware/integration engineer. These are not the full seven-part design lessons used in 1–20. Each note is 3–5 pages: one real reference circuit, the datasheet contract, one hand calculation, the firmware-visible behavior, a bench where it clarifies a mechanism, a bring-up checklist, traps, and numericals.
+**Status:** reference notes for a firmware/integration engineer. These are compact summaries for lessons 21–31; the full seven-part design lessons are in `EMBEDDED_LESSON21.md`–`EMBEDDED_LESSON34.md`. Each note is 3–5 pages: one real reference circuit, the datasheet contract, one hand calculation, the firmware-visible behavior, a bench where it clarifies a mechanism, a bring-up checklist, traps, and numericals.
 
 **Why this track exists.** Lessons 1–20 are the core. Lessons 21–33 are specialization: isolation, motor drive, and industrial communications. A firmware engineer needs to read, configure, and debug these blocks, not design them from scratch. The full design treatment remains in `EMBEDDED_PLAN.md` for anyone who moves into hardware design.
 
@@ -180,6 +180,8 @@ The 1 GΩ label is a DC specification. At 1 MHz the 10 pF barrier is 15.9 kΩ; t
 
 The LDO output moves by 4 mV for a 370 mV module drop. That is the LDO doing its job. The module's 2 Ω output resistance is the number that sets the minimum input voltage and the thermal budget.
 
+**Full lesson:** `EMBEDDED_LESSON21.md` expands these benches with 1/3/10 pF CMTI and 5/10 kV/µs edge-rate variants, the 10 MΩ failed-insulation sweep, isolator timing at 1/10/100 Mbps (plus an asymmetric 25 Mbps model), and a switched-flyback output-ripple bench.
+
 ### 21.7 Bring-up checklist
 
 1. With power off, measure resistance from field ground to isolated ground. It should be high; if it is low, find the accidental bridge before power.
@@ -275,7 +277,7 @@ $\Delta V = 24 \times \frac{300\times10^{-9}}{50\times10^{-6}} = 0.144$ V.
 
 The loss is independent of duty, so the relative error is worst at low duty. At 5% duty, the ideal phase voltage is 1.2 V; a 0.144 V loss is 12%. At 50% duty, it is 1.2%. This is why a motor driven at low modulation needs dead-time compensation in firmware, and why the current waveform distorts near zero crossing.
 
-The bench confirms it: at D=0.95, the ideal phase average is 22.8 V; the measured value is 22.639 V, a 0.161 V loss including the switch and diode drops. At D=0.10, the ideal is 2.4 V; the measured value is 2.252 V, a 0.148 V loss. The estimate is 0.144 V.
+The bench confirms it: at D=0.95, the ideal phase average is 22.8 V; the measured value is 22.641 V, a 0.159 V loss including the switch and diode drops. At D=0.10, the ideal is 2.4 V; the measured value is 2.252 V, a 0.148 V loss. The estimate is 0.144 V.
 
 **Bootstrap capacitor.** The high-side gate charge and the driver's quiescent current must be supplied between refresh cycles:
 
@@ -312,15 +314,16 @@ With 20 nC, 10 V, and 20 kHz, $P_g=4$ mW per FET. Six FETs consume 24 mW. The ga
 
 **`ref22_deadtime.cir`** — 24 V half-bridge, 1 mH/5 Ω load, 20 kHz, 20 nH bus inductance, 100 ns gate edges, no dead time. The two gates cross at the same time; both switches are on during the transition. Expected:
 
-| Case | Peak bus current |
+| Case | Full-waveform peak bus current |
 |---|---:|
-| No dead time, first edge | 10.8 A |
-| No dead time, second edge | 67.6 A |
-| 300 ns dead time | 0.59 A |
+| No dead time, first edge | 26.48 A |
+| No dead time, later LC peak | 73.72 A |
+| 300 ns dead time, first edge | 0.594 A |
+| 300 ns dead time, later LC peak | 1.463 A |
 
-The 67.6 A is a model artifact of ideal 0.01 Ω switches and a 20 nH bus; a real bridge has more loop inductance and gate resistance, so the spike is lower. The mechanism is the point: a 100 ns overlap is enough to create a destructive current spike. The 300 ns dead-time case is clean.
+The 73.72 A is a model artifact of ideal 0.01 Ω switches and a 20 nH bus; a real bridge has more loop inductance and gate resistance, so the spike is lower. The mechanism is the point: a 100 ns overlap is enough to create a destructive current spike. The 300 ns dead-time case is clean. The earlier sampled values 10.77/67.59 A came from a coarser sample window; the full-waveform extrema are larger. **Full lesson:** `EMBEDDED_LESSON22.md` adds bootstrap-droop and gate-drive benches and the dead-time phase-average check.
 
-**`ref24_shunt_95.cir` / `ref24_shunt_10.cir`** — the same half-bridge with a 1 mΩ low-side shunt and center-aligned PWM. At D=0.95, the low-side on-time is 2.20 µs; at D=0.10, it is 44.7 µs. The phase average is 22.639 V at D=0.95 and 2.252 V at D=0.10, confirming the dead-time loss. The full sampling discussion is in Lesson 24.
+**`ref24_shunt_95.cir` / `ref24_shunt_10.cir`** — the same half-bridge with a 1 mΩ low-side shunt and center-aligned PWM. At D=0.95, the low-side on-time is 2.20 µs; at D=0.10, it is 44.7 µs. The phase average is 22.641 V at D=0.95 and 2.252 V at D=0.10, confirming the dead-time loss. The full sampling discussion is in Lesson 24.
 
 ### 22.7 Bring-up checklist
 
@@ -455,7 +458,7 @@ $\frac{0.806\text{ mV}}{50\times1\text{ m}\Omega} = 16.1\text{ mA}.$
 
 The full-scale current at 3.3 V is 66 A. That is a reasonable range for a 20–30 A drive; a smaller shunt or a lower gain gives more range at less resolution.
 
-**Dead-time loss.** The same calculation as Lesson 22: at 24 V, 20 kHz, 300 ns, the average loss is 0.144 V. The bench's phase average at D=0.95 is 22.639 V instead of 22.8 V; at D=0.10 it is 2.252 V instead of 2.4 V. The loss is visible in the current waveform near zero crossing.
+**Dead-time loss.** The same calculation as Lesson 22: at 24 V, 20 kHz, 300 ns, the average loss is 0.144 V. The bench's phase average at D=0.95 is 22.641 V instead of 22.8 V; at D=0.10 it is 2.252 V instead of 2.4 V. The loss is visible in the current waveform near zero crossing.
 
 ### 24.5 Firmware-visible behavior
 
@@ -492,12 +495,12 @@ At low current, the sign is noisy; use a dead zone or a current observer. Withou
 
 | Duty | Low-side on-time | Phase average | Shunt at valley |
 |---|---:|---:|---:|
-| 0.95 | 2.203 µs | 22.639 V | 1.0 mV (1.0 A) |
-| 0.10 | 44.703 µs | 2.252 V | 0.1 mV (0.1 A) |
+| 0.95 | 2.200 µs | 22.641 V | 1.0 mV (1.0 A) |
+| 0.10 | 44.7 µs | 2.252 V | 0.1 mV (0.1 A) |
 
 The window is the point: at 95% duty, the low side is on for only 2.2 µs, and a 1 µs blanking leaves 1.2 µs. At 10% duty, the window is 44.7 µs. The shunt voltage at the first valley is low because the current has not reached steady state; the phase average and the window are the robust results.
 
-The bench uses ideal switches and a 1 mΩ shunt. It does not model the current-sense amplifier's settling, offset, or common-mode range. Those are datasheet and bench measurements, not SPICE results.
+The bench uses ideal switches and a 1 mΩ shunt. It does not model the current-sense amplifier's settling, offset, or common-mode range. Those are datasheet and bench measurements, not SPICE results. **Full lesson:** `EMBEDDED_LESSON24.md` covers six-step and FOC hardware, the sampling window, and shunt scaling in full.
 
 ### 24.7 Bring-up checklist
 
@@ -994,15 +997,15 @@ The bridge's $R_{DS(on)}$ is the dominant loss at low speed and high current. At
 
 ### 23.4 Hand calculation
 
-**PWM current ripple.** In a brushed motor driven by a half-bridge, the current ripple in continuous conduction is approximately
+**PWM current ripple.** In a brushed motor driven by an H-bridge, the current ripple in continuous conduction is approximately
 
-$\Delta I = \frac{V_M D}{L f_{sw}},$
+$\Delta I = \frac{V_M D(1-D)}{L f_{sw}},$
 
 where $V_M$ is the motor supply, $D$ is the duty, $L$ is the motor inductance, and $f_{sw}$ is the PWM frequency. At 24 V, 1 mH, 20 kHz, and D=0.5:
 
-$\Delta I = \frac{24\times0.5}{1\times10^{-3}\times20\times10^{3}} = 0.6$ A.
+$\Delta I = \frac{24(0.5)(0.5)}{1\times10^{-3}\times20\times10^{3}} = 0.30$ A.
 
-The average current at 50% duty with a 5 Ω winding is $12/5=2.4$ A, so the ripple is 25% of the average. At 10 kHz, the ripple doubles to 1.2 A; at 50 kHz, it falls to 0.24 A. The PWM frequency is a trade between ripple, switching loss, and audible noise. Above about 20 kHz, the motor is quiet; below 10 kHz, the ripple and the whine are obvious.
+The average current at 50% duty with a 5 Ω winding is $12/5=2.4$ A; the Lesson 23 bench gives 2.363 A mean and 0.303 A pp. The rough $V_MD/(Lf)$ formula ignores the off-time and is twice too high at 50% duty. At 10 kHz, the ripple doubles to 0.60 A; at 50 kHz, it falls to 0.12 A. The PWM frequency is a trade between ripple, switching loss, and audible noise. Above about 20 kHz, the motor is quiet; below 10 kHz, the ripple and the whine are obvious.
 
 **Stall current.** At 12 V and a 2 Ω winding, the stall current is
 
@@ -1010,19 +1013,17 @@ $I_{stall} = \frac{12}{2} = 6$ A.
 
 Set the current limit to 3 A for a 2 A continuous motor. The limit must be above the startup current but below the bridge's peak rating. The startup current is close to the stall current until the motor accelerates; a 3 A limit gives torque while protecting the bridge.
 
-**Coast versus brake.** In coast, the motor current freewheels through the diodes. The decay is approximately
+**Coast versus brake.** In a full H-bridge with all switches off, the current does not freewheel at a fixed 1.4 V diode drop. Two body diodes clamp the motor terminals to opposite bus rails, so the winding sees approximately $-(V_M+2V_f)$ plus its own $RI$ drop and returns energy to the bus. At 24 V, 1 mH, and 2.4 A:
 
-$t_{coast} \approx \frac{L I}{V_f},$
+$t_{coast} \approx \frac{L I}{V_M+2V_f} = \frac{1\times10^{-3}\times2.4}{24+1.4} = 94\ \mu\text{s}$
 
-where $V_f$ is the total diode drop, about 1.4 V. At 1 mH and 2.4 A:
+as a linear estimate. The full Lesson 23 bench gives a zero crossing at 80.5 µs (including winding resistance and diode behavior). A supply that cannot sink current will see the bus rise as the energy returns.
 
-$t_{coast} = \frac{1\times10^{-3}\times2.4}{1.4} = 1.7$ ms.
+In brake, both low-side switches are on and the motor is shorted through the bridge. The decay is
 
-In brake, both low-side switches are on and the motor is shorted through the bridge. The decay is $L/R$:
+$t_{brake} = \frac{L}{R+2R_{DS(on)}} = \frac{1\times10^{-3}}{5+0.04} = 198.4\ \mu\text{s},$
 
-$t_{brake} = \frac{1\times10^{-3}}{5+0.02} = 0.2$ ms.
-
-Brake stops the motor about eight times faster than coast. The energy is dissipated in the winding and the low-side switches; the bridge must handle the current.
+with the bench at 0.876 A at 200 µs and 0.193 A at 500 µs. Brake dissipates the winding energy in the winding and low-side switches. The old claim that brake stops the motor eight times faster than coast confuses current decay with mechanical stopping: at high bus voltage, all-off coast current decays faster, but once it reaches zero the motor coasts mechanically; brake keeps current/torque flowing through the shorted winding. Measure stopping time on the real mechanism with back-EMF and inertia.
 
 **Conduction loss.** At 2 A and 565 mΩ:
 
@@ -1036,12 +1037,12 @@ The package's thermal resistance and the copper area set the temperature rise. A
 - **PWM on which pin.** Some bridges accept PWM on one input and a direction on the other; others need PWM on both or a separate PWM pin. A wrong combination can produce brake instead of coast.
 - **Current limit.** The DRV8871's ILIM resistor sets the trip; the bridge regulates the current by chopping. The fault may not be reported; the firmware sees a lower current, not a flag. Measure the current and the temperature.
 - **Startup.** A brushed motor draws the stall current at zero speed. Start with a low duty and ramp up, or use the current limit. A 100% duty step can trip the supply or the bridge.
-- **Braking.** Coast is gentle; brake is fast but dissipates the kinetic energy in the bridge. For a mechanism with a heavy load, brake can overvoltage the supply if the energy returns; add a clamp or a brake resistor.
+- **Coasting and braking.** All-off coast lets current return to the bus through the body diodes; a supply that cannot sink current can be overvoltaged, especially with a high-inertia load. Low-side brake shorts the winding and dissipates the energy in the bridge. Add a clamp or brake resistor if the mechanism can back-drive the bus.
 - **Direction changes.** Do not reverse the bridge while the motor is spinning at full speed; the current can exceed the limit and the bridge's SOA. Ramp down, brake, then reverse.
 
 ### 23.6 Bench
 
-There is no dedicated SPICE bench for this note. The mechanism is simple enough to calculate: the ripple, the stall current, and the coast/brake decay are first-order. If you build the circuit, measure the motor current with a current probe or a shunt and compare the ripple at 10, 20, and 50 kHz.
+**`lesson23_hbridge_pwm.cir`**, **`lesson23_brake.cir`**, and **`lesson23_coast.cir`** — the full Lesson 23 benches. The PWM bench gives 2.3633 A mean and 0.303 A pp at D=0.5, matching the corrected volt-second ripple formula; the brake bench matches $\tau=198.4\,\mu$s; the all-off coast bench reaches zero at 80.5 µs and returns energy to the 24 V bus. See `EMBEDDED_LESSON23.md` for the netlists and analysis.
 
 ### 23.7 Bring-up checklist
 
@@ -1059,10 +1060,11 @@ There is no dedicated SPICE bench for this note. The mechanism is simple enough 
 ### 23.8 Traps
 
 - **Shoot-through is not a firmware delay.** If both switches in a leg are on, the current is limited only by the bridge and the supply. Use a driver with shoot-through protection and a dead time.
-- **Coast is not brake.** Coast lets the motor freewheel; brake shorts the winding. The stopping time and the energy path are different.
+- **Coast is not brake.** All-off coast lets current return to the bus through two body diodes; brake shorts the winding through the low sides. Current decay and mechanical stopping time are different questions; the energy path differs.
+- **All-off coast can overvoltage the bus.** The winding energy returns to the DC link. A battery absorbs it; a bench supply may not. Add a clamp or brake resistor if the mechanism can back-drive the bus.
 - **The current limit is not a thermal limit.** A bridge can regulate at 3 A and still overheat if the copper is inadequate. Check the thermal resistance.
 - **The stall current is the startup current.** A brushed motor at zero speed has no back-EMF; the current is $V/R$. The bridge must survive it until the motor accelerates.
-- **Braking can overvoltage the supply.** The motor's kinetic energy returns to the bus; a battery absorbs it, a bench supply may not. Add a clamp or a brake resistor.
+- **Coasting can overvoltage the supply.** All-off coast returns winding energy to the bus; a battery absorbs it, a bench supply may not. Low-side brake dissipates energy in the winding and switches instead. Add a clamp or brake resistor if the mechanism can back-drive the bus.
 - **The bulk capacitor is part of the loop.** A small or distant capacitor lets the motor's switching current modulate the supply and the logic.
 - **A reverse at full speed can destroy the bridge.** The current is limited by the supply and the motor, not by the PWM. Ramp down before reversing.
 
@@ -1070,11 +1072,11 @@ There is no dedicated SPICE bench for this note. The mechanism is simple enough 
 
 1. A 24 V, 2 mH, 3 Ω motor is driven at 20 kHz, 60% duty. What is the current ripple? What is the average current?
 2. A 12 V motor has a 1.5 Ω winding. What is the stall current? If the bridge's peak rating is 5 A, what current limit do you set?
-3. A 1 mH motor carries 3 A. How long does it take to decay in coast (1.4 V diode drop) and in brake (5 Ω winding, 20 mΩ bridge)?
+3. A 1 mH motor carries 3 A on a 24 V bus. How long does it take to decay to 10% in all-off coast (body diodes, neglect R for the first estimate) and in brake (5 Ω winding, 20 mΩ bridge)? Which current decays faster, and where does the energy go?
 4. A bridge has 565 mΩ total resistance and carries 2 A. What is the conduction loss? At 25°C/W, what is the temperature rise?
 5. A 16 kHz PWM has a 0.6 A ripple at 50% duty. What is the ripple at 25 kHz?
 
-**Answers.** (1) $\Delta I=24\times0.6/(2\text{ mH}\times20\text{ kHz})=0.36$ A; average $=14.4/3=4.8$ A. (2) $I_{stall}=12/1.5=8$ A; set the limit at 4 A for margin. (3) Coast $=1\text{ mH}\times3/1.4=2.14$ ms; brake $=1\text{ mH}/(5+0.02)=0.199$ ms. (4) $P=4\times0.565=2.26$ W; $\Delta T=2.26\times25=56.5$°C. (5) $0.6\times16/25=0.384$ A.
+**Answers.** (1) $\Delta I=24(0.6)(0.4)/(2\text{ mH}\times20\text{ kHz})=0.144$ A; average $=14.4/3=4.8$ A. The rough $V_MD/(Lf)$ gives 0.36 A, too high because it ignores the off-time. (2) $I_{stall}=12/1.5=8$ A; set the limit at 4 A for margin. (3) Brake $\tau=1\text{ mH}/5.04=0.198$ ms; 10% time $0.457$ ms. All-off coast on 24 V: $LI/(V_M+2V_f)\approx1\text{ mH}\times3/25.4=0.118$ ms linear, returning energy to the bus; the current decays faster than in brake. Brake dissipates in the winding/switches; mechanical stop time depends on inertia and back-EMF. (4) $P=4\times0.565=2.26$ W; $\Delta T=2.26\times25=56.5$°C. (5) $0.6\times16/25=0.384$ A.
 
 ---
 
@@ -1095,7 +1097,7 @@ The firmware questions are:
 ### 25.2 Reference circuit
 
 - **A4988** — 8–35 V, 2 A peak, 1/16 microstep, step/dir interface, internal chopper, current set by $V_{ref}$ and the sense resistor. The cheap, widely available module, but a legacy part and heavily cloned. It has no UART and no stall detection. For a new design, start with the TMC2209 and use the A4988 only when the board already has it.
-- **TMC2209** — 4.75–29 V, 2 A peak, 1/256 microstep, UART, StealthChop (quiet) and SpreadCycle (high torque), StallGuard4 (sensorless stall detection), and coolStep. The modern choice when the firmware can configure it over UART.
+- **TMC2209** — 4.75–29 V, 2 A RMS / 2.8 A peak, 1/256 microstep, UART, StealthChop (quiet) and SpreadCycle (high torque), StallGuard4 (sensorless stall detection), and coolStep. The modern choice when the firmware can configure it over UART.
 - **Sense resistors** — on the module, typically 0.05–0.1 Ω. The current formula depends on the actual value; measure it or read the schematic.
 - **Bulk capacitor** — at the motor supply, close to the driver. A stepper's phase inductance and the chopper create a current loop.
 
@@ -1113,7 +1115,7 @@ The firmware questions are:
 | A4988 | Peak current | 2 A | With proper cooling; 1 A continuous without a heatsink |
 | A4988 | Microstep | 1/16 | Set by MS1/MS2/MS3 |
 | A4988 | Current formula | $I_{trip}=V_{ref}/(8R_{sense})$ | Check the module's sense resistor |
-| TMC2209 | Supply | 4.75–29 V | 2 A peak |
+| TMC2209 | Supply | 4.75–29 V | 2 A RMS / 2.8 A peak |
 | TMC2209 | Microstep | 1/256 | UART or pins |
 | TMC2209 | Features | StealthChop, SpreadCycle, StallGuard4 | Firmware configuration |
 
@@ -1159,17 +1161,17 @@ $5\text{ rev/s}\times3200 = 16$ kHz.
 
 The firmware's step timer must produce that rate without jitter; a timer interrupt at 16 kHz is a significant CPU load. Use a hardware timer with a DMA or a dedicated step generator.
 
-**Chopper ripple.** The driver's chopper frequency and the motor inductance set the current ripple:
+**Chopper ripple.** The driver's chopper frequency and the motor inductance set the current ripple. For a buck-like chopper with continuous current and duty $D$:
 
-$\Delta I \approx \frac{V_M}{L f_{chop}}.$
+$\Delta I_{pp} \approx \frac{V_M D(1-D)}{L f_{chop}}.$
 
-At 24 V, 2 mH, and 30 kHz:
+The rough $V_M/(L f_{chop})$ estimate assumes the full bus is applied for the whole period and ignores duty. At 24 V, 2 mH, 30 kHz, and a locked-rotor 1.5 A target in a 1.5 Ω winding, the duty is about 0.095:
 
-$\Delta I = \frac{24}{2\times10^{-3}\times30\times10^{3}} = 0.4$ A.
+$\Delta I_{pp} = \frac{24(0.095)(0.905)}{2\times10^{-3}\times30\times10^{3}} = 34.4\ \text{mA},$
 
-The ripple is a significant fraction of a 1.5 A current; the chopper frequency and the decay mode determine the audible noise and the torque ripple.
+not 0.4 A. The full Lesson 25 bench gives 35.1 mA pp around 1.496 A. At speed, back-EMF raises the duty and the ripple grows; the chopper frequency and decay mode determine the audible noise and torque ripple.
 
-**Decay modes.** Slow decay turns on both low-side switches during the off-time; the current circulates with a small resistive drop, so it decays slowly. Fast decay turns off both high-side switches and lets the current return through the body diodes; the current decays quickly. Mixed decay uses fast decay for the first part of the off-time and slow decay for the rest. Slow decay has lower ripple but poor high-speed current tracking; fast decay tracks better but has more ripple and noise.
+**Decay modes.** Slow decay turns on both low-side switches during the off-time; the current circulates with a small resistive drop, so it decays slowly. Fast decay turns off both low-side switches and lets the current return through the body diodes; the current decays quickly. Mixed decay uses fast decay for the first part of the off-time and slow decay for the rest. Slow decay has lower ripple but poor high-speed current tracking; fast decay tracks better but has more ripple and noise.
 
 ### 25.5 Firmware-visible behavior
 
@@ -1182,7 +1184,7 @@ The ripple is a significant fraction of a 1.5 A current; the chopper frequency a
 
 ### 25.6 Bench
 
-There is no dedicated SPICE bench for this note. The current setting and the microstep resolution are arithmetic; the chopper ripple is a first-order estimate. If you build the circuit, measure the phase current with a current probe and compare the ripple and the step response at low and high speed.
+**`lesson25_current_rise.cir`** and **`lesson25_chopper.cir`** — the full Lesson 25 benches. The current-rise bench crosses 1.5 A at 131.34 µs and reaches 8.405 A at 1 ms ($\tau=1.333$ ms); the slow-decay chopper gives a time-weighted 1.496 A mean and 35.1 mA pp at a 30 kHz chopper. See `EMBEDDED_LESSON25.md` for netlists and analysis.
 
 ### 25.7 Bring-up checklist
 
@@ -1212,10 +1214,10 @@ There is no dedicated SPICE bench for this note. The current setting and the mic
 1. An A4988 module has 0.05 Ω sense resistors. What $V_{ref}$ gives a 1.8 A trip? What is the trip if $V_{ref}=1.0$ V?
 2. A 1.8° motor is driven at 1/32 microstep. How many microsteps per revolution? What is the angle per microstep?
 3. A 3200-microstep/rev drive runs at 300 rpm. What is the step rate?
-4. A 24 V, 1 mH motor is chopped at 30 kHz. What is the current ripple?
+4. A 24 V, 1 mH, 1 Ω motor is chopped at 30 kHz while holding 1.5 A locked rotor. Estimate the duty and the peak-to-peak ripple with the volt-second formula.
 5. A motor is rated 1.8 A RMS per phase. What is the peak current for a sinusoidal microstep waveform?
 
-**Answers.** (1) $V_{ref}=8\times0.05\times1.8=0.72$ V; at 1.0 V, $I=1.0/(8\times0.05)=2.5$ A, above the A4988's rating. (2) $200\times32=6400$; $360/6400=0.05625^\circ$. (3) $300/60\times3200=16$ kHz. (4) $24/(1\text{ mH}\times30\text{ kHz})=0.8$ A. (5) $1.8\times\sqrt{2}=2.55$ A peak.
+**Answers.** (1) $V_{ref}=8\times0.05\times1.8=0.72$ V; at 1.0 V, $I=1.0/(8\times0.05)=2.5$ A, above the A4988's rating. (2) $200\times32=6400$; $360/6400=0.05625^\circ$. (3) $300/60\times3200=16$ kHz. (4) $D\approx RI/V_M=1.5/24=0.0625$; $\Delta I=24(0.0625)(0.9375)/(1\text{ mH}\times30\text{ kHz})=46.9$ mA. The rough $V_M/(Lf)=0.8$ A ignores duty. (5) $1.8\times\sqrt{2}=2.55$ A peak.
 
 ---
 
@@ -1317,7 +1319,7 @@ The quantization is coarse at low speed; use a longer window at low speed and a 
 
 ### 26.6 Bench
 
-There is no dedicated SPICE bench for this note. The resolution and the count rate are arithmetic; the termination is a first-order calculation. If you build the circuit, measure the A/B edges at the receiver with a scope and check the eye at the maximum cable length.
+**`lesson26_encoder_terminated.cir`** and **`lesson26_encoder_open.cir`** — the full Lesson 26 transmission-line benches. With a 100 Ω termination the far end peaks at 5.721 V and settles to 4.545 V; unterminated it peaks at 10.310 V and rings with roughly 0.3–8.9 V swings. The residual terminated peak comes from the 10 pF receiver capacitance and the mismatched 10 Ω source. See `EMBEDDED_LESSON26.md` for netlists and analysis.
 
 ### 26.7 Bring-up checklist
 
@@ -1358,11 +1360,11 @@ There is no dedicated SPICE bench for this note. The resolution and the count ra
 
 ### What is deliberately not here
 
-- **27 — Power-stage layout, thermal, and current-sense routing.** This is a PCB-design note, not a firmware note. The firmware cares about the shunt's Kelvin connection and the gate-loop inductance, but the layout is the hardware engineer's job. Read it when you lay out the board.
-- **28 — Precharge, inrush, braking, regen, fuses, contactors.** This is system power design. The firmware sequences the precharge and the contactor, but the sizing and the protection are hardware. Read it when you own the DC link.
-- **32 — USB, Ethernet, and connectors.** The firmware sees enumeration and PHY configuration; the impedance, magnetics, and ESD are hardware. Read it when the board has the port.
-- **33 — System integration, grounding, shielding, EMC.** This is a hardware and bring-up discipline. The firmware can help with clock spreading and filters, but the board design is the main event.
-- **34 — Capstone.** The integration-board capstone in `EMBEDDED_PLAN.md` section 11.5 is the right project for this path.
+- **27 — Power-stage layout, thermal, and current-sense routing.** Full seven-part lesson in `EMBEDDED_LESSON27.md`. This reference note is not written; use the full lesson for layout, thermal, and current-sense routing details.
+- **28 — Precharge, inrush, braking, regen, fuses, contactors.** Full seven-part lesson in `EMBEDDED_LESSON28.md`. This reference note is not written; use the full lesson for system power design.
+- **32 — USB, Ethernet, and connectors.** Full seven-part lesson in `EMBEDDED_LESSON32.md`. This reference note is not written; use the full lesson for USB PHY, magnetics, ESD protection, and connector design.
+- **33 — System integration, grounding, shielding, EMC.** Full seven-part lesson in `EMBEDDED_LESSON33.md`. This reference note is not written; use the full lesson for system-level EMC, shield termination, and pre-compliance.
+- **34 — Capstone.** Full seven-part lesson in `EMBEDDED_LESSON34.md`. The integration-board capstone board, firmware, test plan, and fault-injection matrix are in the full lesson.
 
 ### When to upgrade a note to a full lesson
 
@@ -1372,7 +1374,7 @@ Upgrade when one of these is true:
 2. The product is safety-critical or certified. Then the creepage, clearance, isolation lifetime, and fault response need the full treatment and a reviewer.
 3. The off-the-shelf module does not exist or does not meet the requirement. Then you are doing power design, and the note is not enough.
 
-If none of those is true, the note plus the datasheet plus the bench is the right depth.
+If none of those is true, the note plus the datasheet plus the bench is the right depth. Full seven-part upgrades are available for Lessons 21–26 (`EMBEDDED_LESSON21.md`–`EMBEDDED_LESSON26.md`) and Lessons 27–34 (`EMBEDDED_LESSON27.md`–`EMBEDDED_LESSON34.md`); notes 29–31 remain reference-track material alongside their full-lesson upgrades.
 
 ### Part selection summary
 
@@ -1399,16 +1401,16 @@ If none of those is true, the note plus the datasheet plus the bench is the righ
 | `ref21_cmti.cir` | Barrier capacitance and common-mode current | 0.522 V, 52.2 mA, 130.4 V bounce |
 | `ref21_leakage.cir` | Insulation resistance versus barrier capacitance | 303 MΩ at 50 Hz, 15.9 kΩ at 1 MHz |
 | `ref21_isolated_supply.cir` | Module droop and LDO regulation | 4.630/4.260 V raw, 3.2966/3.2926 V LDO |
-| `ref22_deadtime.cir` | Shoot-through with no dead time | 67.6 A peak at the second edge |
-| `ref22_deadtime_300n.cir` | Dead time removes the shoot-through | 0.59 A peak |
-| `ref24_shunt_95.cir` | Low-side shunt window at high duty | 2.203 µs on-time, 22.639 V phase average |
-| `ref24_shunt_10.cir` | Low-side shunt window at low duty | 44.703 µs on-time, 2.252 V phase average |
+| `ref22_deadtime.cir` | Shoot-through with no dead time | 26.48 A first-edge peak; 73.72 A later LC peak |
+| `ref22_deadtime_300n.cir` | Dead time removes the shoot-through | 0.594 A first edge; 1.463 A later LC peak |
+| `ref24_shunt_95.cir` | Low-side shunt window at high duty | 2.200 µs on-time, 22.641 V phase average |
+| `ref24_shunt_10.cir` | Low-side shunt window at low duty | 44.7 µs on-time, 2.252 V phase average |
 | `ref29_trip.cir` | Blanking rejects a noise spike | False trip without RC; trip at 11.095 µs with RC |
 | `ref30_rs485_bias.cir` | Bias versus termination | 0.4017/0.2103 V for 680 Ω; 0.6609/0.3555 V for 390 Ω |
 | `ref31_can_2term.cir` | Matched CAN termination | 1.162 V peak, 1.000 V at 80 ns |
 | `ref31_can_1term.cir` | One termination | 1.552 V peak, 1.336 V at 80 ns |
 
-The numbers are checkpoints, not guarantees. Run the bench, read the log, and compare the shape before comparing the last digit.
+The numbers are checkpoints, not guarantees. Run the bench, read the log, and compare the shape before comparing the last digit. Full Lessons 21–34 add validated benches with figures, editable schematics, and netlist copies; see `EMBEDDED_LESSON21.md` through `EMBEDDED_LESSON34.md` and `embedded_sim/README.md`.
 
 ### A last word on scope
 

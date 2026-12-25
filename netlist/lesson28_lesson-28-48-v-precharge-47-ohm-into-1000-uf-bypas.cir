@@ -1,0 +1,17 @@
+* Lesson 28: 48 V precharge, 47 ohm into 1000 uF, bypass at 300 ms
+Vbat bat 0 DC 48
+Rbat bat src 100m
+Spre src pre gpre 0 SW
+Rpre pre cap 47
+Sbyp src cap gbyp 0 SW
+Cbus cap 0 1000u
+Rload cap 0 10k
+Vgpre gpre 0 PULSE(0 5 1m 100u 100u 400m 1)
+Vgbyp gbyp 0 PULSE(0 5 300m 100u 100u 400m 1)
+.model SW SW(Ron=0.01 Roff=1Meg Vt=2.5 Vh=0)
+.control
+tran 100u 350m uic
+setplot tran1
+wrdata lesson28_precharge.txt v(cap) i(Vbat) v(gbyp)
+.endc
+.end

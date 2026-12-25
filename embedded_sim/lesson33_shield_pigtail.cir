@@ -1,0 +1,11 @@
+* Lesson 33: shield pigtail inductance, 5 nH versus 50 nH at 1 A common-mode
+Iac1 0 s1 AC 1
+L1 s1 0 5n
+Iac2 0 s2 AC 1
+L2 s2 0 50n
+.control
+ac dec 20 100k 100Meg
+setplot ac1
+wrdata lesson33_shield_pigtail.txt v(s1) v(s2)
+.endc
+.end

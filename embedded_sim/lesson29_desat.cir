@@ -1,0 +1,17 @@
+* Lesson 29: desaturation detection, 2.2 us RC filter, 2 us blanking mask
+* Collector model: off-state 12 V, on-state 1.5 V after 200 ns, fault at 25 us
+Vce c 0 PWL(0 12 5u 12 5.2u 1.5 24.99u 1.5 25.05u 12 60u 12)
+Vgate gate 0 PULSE(0 15 5u 50n 50n 40u 100u)
+Rf c flt 10k
+Cf flt 0 220p
+* RC filter: tau = 2.2 us
+* No blanking: comparator fights the off-state collector voltage.
+Bcmp_nb cmpnb 0 V = 3.3*u(v(flt)-6.5)
+* Blanking mask: ignore the first 2 us after gate turn-on (5 to 7 us).
+Bcmp_blk cmpblk 0 V = 3.3*u(v(flt)-6.5)*u(time-7u)
+.control
+tran 5n 40u
+setplot tran1
+wrdata lesson29_desat.txt v(flt) v(cmpnb) v(cmpblk) v(gate)
+.endc
+.end

@@ -1,0 +1,19 @@
+* Lesson 34: capstone shunt trip chain, 30 A threshold, RC blanking, latched gate shutdown
+Ifault 0 s PWL(0 0 10u 0 20u 60 40u 60 42u 0 50u 0)
+Rsh s 0 1m
+Eamp amp 0 s 0 50
+Rf amp filt 1k
+Cf filt 0 1n
+Bcmp cmp 0 V = 3.3*u(v(filt)-1.5)
+* Latch: comparator charges Clatch; Rleak holds the trip for 0.1 s
+Blatch 0 latch I = 1m*u(v(cmp)-1.5)*(1-u(v(latch)-3.3))
+Clatch latch 0 100p
+Rleak latch 0 1G
+* Gate enabled at 5 us and disabled once the latch passes 1 V
+Bgate gate 0 V = 10*u(time-5u)*(1-u(v(latch)-1.0))
+.control
+tran 10n 50u
+setplot tran1
+wrdata lesson34_trip_chain.txt v(amp) v(filt) v(cmp) v(gate) v(latch)
+.endc
+.end

@@ -1,0 +1,15 @@
+* Lesson 32: USB edge with 0.5 pF versus 10 pF ESD capacitance
+* 3.3 V source, 22 ohm series, 5 pF receiver capacitance plus ESD diode capacitance
+Vsrc src 0 PULSE(0 3.3 20n 100p 100p 20n 100n)
+Rsg src good 22
+Ccg good 0 5p
+Ceg good 0 0.5p
+Rsb src bad 22
+Ccb bad 0 5p
+Ceb bad 0 10p
+.control
+tran 5p 80n
+setplot tran1
+wrdata lesson32_usb_esd.txt v(good) v(bad)
+.endc
+.end

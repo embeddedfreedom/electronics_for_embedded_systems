@@ -1,0 +1,184 @@
+# Schematic Diagram Conversion — Procedure and Notes
+
+## Overview
+
+This document describes how complete, standalone ngspice netlists from three lesson Markdown files were converted into rendered schematic PNGs and embedded directly after each netlist block. **90 diagrams total** across `LESSON1-17.md`, `LESSON18-25.md`, and `LESSON26-42.md`.
+
+---
+
+## Software Used
+
+**aiSPICE** v0.3.0 — an open-source (MIT-licensed) SPICE schematic tool by Daniel Tyukov.
+
+- **Binary:** `<aispice-install-dir>/aispice` (pre-built Rust binary; substitute the actual path to your aiSPICE CLI binary)
+- **Source symbols:** aiSPICE symbol library at `<aispice-source>/crates/aispice-core/symbols/`
+
+---
+
+## Conversion Procedure
+
+For each selected netlist, run a three-step pipeline.
+
+### Step 1: Netlist → Schematic (`.asc`)
+
+```
+aispice draw --effort 3 --output <circuit>.asc <circuit>.cir
+```
+
+- `draw` reads a SPICE netlist (`.cir`) and auto-places components/wires into an LTspice-style `.asc` schematic.
+- `--effort 3` searches the widest set of candidate layouts for the cleanest drawing.
+- Output: an editable `.asc` file containing symbols, wires, flags, and `TEXT` directive lines (`.tran`, `.ac`, `.control`, `.model`, etc.).
+
+### Step 2: Clean the `.asc` for rendering
+
+For the **embedded PNG only**, create a "clean render copy" of the `.asc` with all `TEXT ` directive lines removed:
+
+```
+TEXT 79 336 Left 2 !.tran 100n 10m   <- strip
+TEXT 79 384 Left 2 !.ac dec 200 100 100k   <- strip
+```
+
+This keeps the embedded diagram clean — components and wires only, with no SPICE text dump below the drawing. The **full `.asc` files in `schematics/` retain all directives** for editing and re-netlisting.
+
+### Step 3: Schematic → PNG
+
+```
+aispice render <circuit>.clean.asc -o <circuit>.png --scale 2
+```
+
+- `--scale 2` renders at 2× resolution for legibility.
+- Output: PNG in `figures/`.
+
+---
+
+## Embedding in the Lessons
+
+Scan each lesson file line-by-line, counting fenced blocks whose opening line is ```` ```ngspice ````. For each selected (complete) circuit block, append immediately after the closing ```` ``` ```` fence:
+
+```markdown
+![Schematic — Lesson 3: RLC Series Resonance: Q, Bandwidth, Damping](figures/rlc-series-r-10-l-1mh-c-1u-v-1v-step.png)
+```
+
+This is plain relative-path Markdown — no base64, no HTML, no custom renderer. The image file lives in `figures/` next to the lesson file.
+
+Final embed counts:
+
+| File | Diagrams |
+|---|---:|
+| `LESSON1-17.md` | 22 |
+| `LESSON18-25.md` | 14 |
+| `LESSON26-42.md` | 54 |
+| **Total** | **90** |
+
+---
+
+## Verification Procedure
+
+For **every** diagram, run a mandatory roundtrip check before embedding:
+
+1. `aispice draw` → `.asc`
+2. `aispice netlist <circuit>.asc` → regenerates the SPICE netlist from the drawing
+3. Compare element-by-element (resistors, capacitors, inductors, sources, BJTs, MOSFETs, diodes, op-amps) against the **original** netlist
+4. Embed only if they match exactly
+
+This procedure catches cases where `draw` reorders pins, drops components, or misinterprets subcircuits. All 90 embedded diagrams passed roundtrip verification.
+
+---
+
+## Custom Op-Amp Symbol (`OPAMP5.asy`)
+
+### Problem
+
+Lesson op-amp subcircuits use port order:
+
+```
+X... inp inn out vcc vee OPAMP
+```
+
+But aiSPICE's stock `OpAmps/opamp2` symbol uses SpiceOrder:
+
+```
+In+ In- V+ V- OUT   (pins 1,2,4,5,3)
+```
+
+Using the stock symbol visually miswires the output and supply pins in the schematic, and re-netlisting swaps signals.
+
+### Fix
+
+Create a custom symbol with identical geometry to stock `opamp2.asy` but with SpiceOrder permuted to match the lesson port order:
+
+| Pin | Position | SpiceOrder | Lesson port |
+|---|---|---|---|
+| Pin 1 | left top | 1 | `In+` (`inp`) |
+| Pin 2 | left mid | 2 | `In-` (`inn`) |
+| Pin 3 | right mid | 3 | `OUT` (`out`) |
+| Pin 4 | right top | 4 | `V+` (`vcc`) |
+| Pin 5 | right bot | 5 | `V-` (`vee`) |
+
+Save as `<custom-symbol-dir>/OpAmps/opamp2.asy` (or `schematics/OPAMP5.asy` in the repo). Keep it beside the `.asc` files so `aispice render`/`netlist` resolves it.
+
+## Challenges and Resolutions
+
+### 1. Non-diagram fences (15 blocks excluded)
+The 69 `ngspice` fences in `LESSON26-42.md` include 54 complete circuits (each with a figure) and 15 non-diagram fences: the `OPAMP` subcircuit, shared `.model` cards, `.control`/one-line snippets, and explanatory excerpts. Those 15 are intentionally not drawn. The former fragment circuits in Lessons 26–33 were repaired into standalone netlists and do have diagrams.
+
+### 2. Op-amp port order mismatch
+Described above — resolved with the custom `OPAMP5.asy` symbol to keep visual wiring correct while preserving original netlist semantics.
+
+### 3. Wide / extreme aspect ratios
+Some circuits (differentiator, charge pump, superheterodyne receiver) produce very wide PNGs (up to 4308×846, ratio 5:1). Render at scale 2; if a figure is too wide for the page, viewers can click to open the full-resolution PNG.
+
+### 4. Comment-only netlist differences
+One circuit (`active-loaded-cs`) has a `;` comment after a value (`VBIAS vb 0 DC 3 ; PMOS gate bias...`). The netlister strips comments, so the roundtrip shows a token-level difference that is purely cosmetic — the actual circuit is identical. Include with a note.
+
+### 5. `TEXT` directive text appearing in PNGs
+Rendering directly from full `.asc` files that still contain `TEXT` directive lines causes aiSPICE to render SPICE text (`.tran`, `.ac`, `.control`, models) **below** the schematic diagram. Resolve by rendering from `TEXT`-stripped copies so embedded PNGs show the circuit diagram only, matching the style of the original figures.
+
+### 6. CRLF / encoding issues
+All lesson files are UTF-8 with LF line endings. Assert no CRLF and no pre-existing figure links before embedding to avoid corrupting files.
+
+---
+
+## Tools for Netlist ↔ Diagram Conversion
+
+The **only** tool used for netlist-to-diagram conversion in this repo was **aiSPICE**. Alternative tools that were evaluated and mentioned but not used:
+
+| Tool | Best for | Notes |
+|---|---|---|
+| **aiSPICE** (`aispice`) | Editable LTspice `.asc` schematics | Used for this conversion. `draw` → `.asc`, `render` → PNG/SVG, `netlist` → roundtrip verify, `xschem` → `.sch`. MIT license, prebuilt binary. |
+| **NetlistDraw** | Clean schematic images (SVG/PNG) | github.com/flxkrlv/NetlistDraw · MIT. Reads SPICE/ngspice, CDL, Spectre; outputs SVG, PNG, Analog Canvas. Analog-aware layout (mirrors, diff pairs, rails) with ELK fallback. Requires Node.js ≥ 20.19. Displays assumed W=1.00um L=1.00um for MOSFETs without W/L. Not used here. |
+| **BetterSPICE** | KiCad `.kicad_sch` | v1.2.0 · github.com/arwidcool/BetterSPICE · web app / desktop simulator (~180 MB). Imports `.cir`/`.net` → drawn schematic → exports KiCad 9/10 schematic. License: AGPLv3 + Commons Clause (source-available, no resale). Needs glibc 2.39 for Linux binary. Not used here. |
+| **SpiceVision PRO** | Production-grade netlist reverse-engineering | Commercial (Concept Engineering / Altair). Multi-dialect support with editable exports. Not used here. |
+
+### Why aiSPICE was used
+
+- It draws a netlist directly to a schematic (`draw`) without manual component placement.
+- It renders the schematic to PNG (`render`) for embedding.
+- It netlists a drawn schematic back to SPICE (`netlist`) for roundtrip verification against the original netlist.
+- It supports extra symbol directories (`--symbols`), used for the custom `OPAMP5.asy`.
+- MIT-licensed source with a readily available symbol library.
+
+### Supporting tools (not netlist→diagram converters)
+
+- **ngspice** — SPICE simulator used to run the original netlists and verify roundtrip element-by-element matches after `aispice draw`. Validation only, not diagram conversion.
+- **LTspice** — Reference format for `.asc` schematics and stock symbols (e.g., `OpAmps/opamp2.asy`). The custom `OPAMP5.asy` was adapted from aiSPICE's MIT-licensed `opamp2.asy` geometry. Place `OPAMP5.asy` beside the `.asc` files so `aispice render`/`netlist` resolves it.
+
+---
+
+## Files Created / Modified
+
+```
+ANALOG_ELECTRONICS_DESIGN/
+├── figures/                          # 90 rendered PNGs (diagram only)
+├── schematics/                       # 90 editable .asc sources
+│   ├── OPAMP5.asy                    # custom op-amp symbol (lesson port order)
+│   └── README.md                     # notes on symbols and layout
+├── LESSON1-17.md   (+22 figure embeds)
+├── LESSON18-25.md  (+14 figure embeds)
+├── LESSON26-42.md  (+54 figure embeds)
+├── SCHEMATIC_CONVERSION.md           # this document
+├── scripts/                          # validation, sync and diagram regeneration
+└── README.md         (updated contents table: figures 63 → 90)
+```
+
+All `.asc` files keep SPICE directives for editing; embedded PNGs omit them and show the circuit diagram only.

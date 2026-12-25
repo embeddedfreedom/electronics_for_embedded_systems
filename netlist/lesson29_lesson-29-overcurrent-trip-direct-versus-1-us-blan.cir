@@ -1,0 +1,16 @@
+* Lesson 29: overcurrent trip, direct versus 1 us blanking
+* 10 m ohm shunt, gain 10, threshold 1.0 V (= 10 A)
+* 12 A / 200 ns noise spike at 10.05 us; real 15 A step at 10.6 us
+Isc 0 s PWL(0 0 1u 0 1.01u 5 9.9u 5 10.05u 12 10.25u 12 10.3u 5 10.5u 5 10.6u 15 12u 15 12.1u 0 15u 0)
+Rsh s 0 10m
+Eamp amp 0 s 0 10
+Rf amp filt 1k
+Cf filt 0 1n
+Bcmp cmp 0 V = 3.3*u(v(filt)-1.0)
+Bcmp2 cmp2 0 V = 3.3*u(v(amp)-1.0)
+.control
+tran 10n 15u
+setplot tran1
+wrdata lesson29_trip.txt v(amp) v(filt) v(cmp) v(cmp2)
+.endc
+.end

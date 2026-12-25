@@ -4,11 +4,11 @@ Extracted ngspice netlists from the embedded electronics lesson Markdown files.
 
 ## Source files
 
-- `EMBEDDED_LESSON1.md` through `EMBEDDED_LESSON20.md` — Lessons 1–20
+- `EMBEDDED_LESSON1.md` through `EMBEDDED_LESSON34.md` — Lessons 1–34
 
 ## Contents
 
-40 complete, standalone ngspice netlists covering:
+75 complete, standalone ngspice netlists covering:
 
 - **Lesson 1**: GPIO LED drive, 12 V divider with ADC leakage
 - **Lesson 2**: RC step/AC response, decoupling loop with ESL
@@ -30,15 +30,31 @@ Extracted ngspice netlists from the embedded electronics lesson Markdown files.
 - **Lesson 18**: Low-side MOSFET with inductive load and gate drive
 - **Lesson 19**: I²C open-drain rise time, SPI trace with series damping, clamp diodes on input
 - **Lesson 20**: Ideal voltage source charging cap, current-limited bench supply, CMOS output short, 10:1 probe loading, buck with input pi filter
+- **Lesson 21**: CMTI barrier, barrier impedance versus frequency, isolated module + LDO, isolator timing model, switched flyback
+- **Lesson 22**: Bootstrap droop, half-bridge with no dead time, half-bridge with 300 ns dead time
+- **Lesson 23**: H-bridge PWM, brake (both low sides on), coast (all switches off with body diodes)
+- **Lesson 24**: Low-side shunt window at D=0.95 and D=0.10
+- **Lesson 25**: Stepper winding current rise, slow-decay phase chopper
+- **Lesson 26**: RS-422 encoder line, terminated and unterminated receiver
+- **Lesson 27**: Hot-loop inductance (20 nH vs 2 nH bus), Kelvin versus shared-path shunt sensing
+- **Lesson 28**: Precharge (47 Ω into 1000 µF), direct no-precharge inrush, brake chopper regen clamp
+- **Lesson 29**: Comparator overcurrent trip with RC blanking, desaturation detection
+- **Lesson 30**: RS-485 fail-safe bias (one vs two terminations), DE driver release timing
+- **Lesson 31**: CAN bus termination (120 Ω at both ends vs far end only)
+- **Lesson 32**: USB ESD edge (0.5 pF vs 10 pF), Ethernet common-mode choke and Bob Smith termination
+- **Lesson 33**: Common-mode filter (CM vs DM), shield pigtail inductance (5 nH vs 50 nH)
+- **Lesson 34**: Capstone 48 V DC link with ESR/ESL ripple, shunt trip chain with RC blanking and latched gate shutdown
 
 ## Naming convention
 
-Each file is named `lessonNN_<circuit-name>.cir`, where `NN` is the lesson number and `<circuit-name>` is derived from the circuit title comment in the lesson Markdown.
+Each file is named `lessonNN_<circuit-name>.cir`, where `NN` is the lesson number and `<circuit-name>` is derived from the circuit title comment in the lesson Markdown, lowercased with non-alphanumerics replaced by hyphens and truncated to 50 characters. Lesson 24's two shunt-window variants share a 50-character prefix, so their full slug (`...-d-0-95` and `...-d-0-10`) is kept to avoid a filename collision.
 
 Example:
 - `lesson01_lesson-1-3-3-v-gpio-driving-a-red-led.cir`
 - `lesson13_lesson-13-open-loop-24-v-to-5-v-buck-500-khz-2-a.cir`
 - `lesson20_lesson-20-5-v-1-a-current-limited-bench-supply-cha.cir`
+- `lesson21_lesson-21-cmti-3-pf-barrier-20-kv-us-common-mode-s.cir`
+- `lesson24_lesson-24-low-side-shunt-window-center-aligned-pwm-d-0-95.cir`
 
 ## How to run
 
@@ -59,9 +75,10 @@ done
 
 ## Notes
 
-- All 40 netlists were extracted from complete ```ngspice``` fenced blocks in the lesson Markdown files.
+- All 75 netlists were extracted from complete ```ngspice``` fenced blocks in the lesson Markdown files and match the corresponding `embedded_sim/` benches.
 - Each netlist includes `.control` blocks with analysis commands (`.op`, `.tran`, `.ac`, `.dc`) and `wrdata` directives.
 - Netlists with behavioral sources (`B1`, `B2`, etc.) require ngspice with behavioral source support.
+- Lessons 21–34 also have rendered schematic PNGs in `../figures/` and editable aiSPICE `.asc` sources in `../schematics/`; the `.asc` files passed element-level netlist roundtrip checks against their source decks.
 
 ## License
 

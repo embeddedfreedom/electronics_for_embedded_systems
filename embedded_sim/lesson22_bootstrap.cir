@@ -1,0 +1,10 @@
+* Lesson 22: bootstrap capacitor droop, 100 nF, 100 uA quiescent + 20 nC gate charge
+Cboot vb 0 100n ic=10
+Iq vb 0 DC 100u
+Ig vb 0 PULSE(0 0.2 100u 1n 1n 100n 2m)
+.control
+tran 10n 1.2m uic
+setplot tran1
+wrdata lesson22_bootstrap.txt v(vb)
+.endc
+.end

@@ -1,0 +1,15 @@
+* Lesson 23: H-bridge brake, both low-side switches on, initial 2.4 A
+Vsense a ma 0
+Lm ma m1 1m ic=2.4
+Rm m1 b 5
+S2 a 0 g2 0 SW
+S4 b 0 g4 0 SW
+Vg2 g2 0 DC 10
+Vg4 g4 0 DC 10
+.model SW SW(Ron=20m Roff=1Meg Vt=2.5 Vh=0)
+.control
+tran 1u 500u uic
+setplot tran1
+wrdata lesson23_brake.txt v(a) v(b) i(Vsense)
+.endc
+.end

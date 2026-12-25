@@ -1,0 +1,11 @@
+* Lesson 28: no precharge, 48 V into 1000 uF through 100 m ohm battery path
+Vbat bat 0 DC 48
+Rbat bat cap 100m
+Cbus cap 0 1000u IC=0
+Rload cap 0 10k
+.control
+tran 10u 3m uic
+setplot tran1
+wrdata lesson28_precharge_direct.txt v(cap) i(Vbat)
+.endc
+.end

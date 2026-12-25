@@ -1,0 +1,18 @@
+* Lesson 32: Ethernet common-mode choke and Bob Smith termination
+* CM source 25 ohm, 100 uH common-mode choke, 37.5 ohm (two 75 ohm) + 1 nF to chassis
+Vfull full 0 AC 1
+Rsf full n1 25
+Lf n1 n2 100u
+Rf n2 n3 37.5
+Cf n3 0 1n
+* Without the common-mode choke, only the Bob Smith termination remains
+Vplain plain 0 AC 1
+Rsp plain p1 25
+Rp p1 p2 37.5
+Cp p2 0 1n
+.control
+ac dec 20 100k 100Meg
+setplot ac1
+wrdata lesson32_bob_smith.txt v(n3) v(p2)
+.endc
+.end

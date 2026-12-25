@@ -1,0 +1,16 @@
+* Lesson 34: capstone 48 V DC link, 10 A PWM load, ESR and ESL ripple
+Vbat bat 0 DC 48
+Rcab bat bus 50m
+Lbulk bus b1 10n
+Rbulk b1 b2 20m
+Cbulk b2 0 1000u
+Lcer bus c1 2n
+Rcer c1 c2 5m
+Ccer c2 0 200n
+Iload bus 0 PULSE(0 10 20u 100n 100n 24.9u 50u)
+.control
+tran 10n 300u
+setplot tran1
+wrdata lesson34_dc_link.txt v(bus) i(Vbat) v(b2)
+.endc
+.end

@@ -1,0 +1,13 @@
+* Lesson 21: CMTI, 3 pF barrier, 20 kV/us common-mode step
+Vcm fg 0 PULSE(0 1000 1u 50n 50n 5u 10u)
+Cb fg n1 3p
+Vsense n1 rx 0
+Rterm rx ig 10
+Ciso ig 0 20p
+Rbleed ig 0 1G
+.control
+tran 0.5n 3u
+setplot tran1
+wrdata lesson21_cmti_3p.txt v(rx,ig) i(Vsense) v(ig)
+.endc
+.end

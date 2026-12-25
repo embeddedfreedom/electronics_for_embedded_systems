@@ -1,0 +1,20 @@
+* Lesson 30: RS-485 DE release timing, proper versus early driver disable
+* 115200 baud, 0x55 (LSB first) with one start bit and one stop bit
+Vtx tx 0 PWL(18.6786u 0 18.6826u 1 27.3591u 1 27.3631u 0 36.0397u 0 36.0437u 1 44.7202u 1 44.7242u 0 53.4008u 0 53.4048u 1 62.0813u 1 62.0853u 0 70.7619u 0 70.7659u 1 79.4424u 1 79.4464u 0 88.1230u 0 88.1270u 1 110u 1)
+Vdeg deg 0 PWL(0 0 0.5u 0 0.6u 3.3 100u 3.3 100.1u 0 110u 0)
+Vdeb deb 0 PWL(0 0 0.5u 0 0.6u 3.3 82u 3.3 82.1u 0 110u 0)
+* Differential driver: 3.3 V enabled swing, 0.4 V fail-safe mark when disabled
+Bdg drvg 0 V = 3.3*u(v(tx)-0.5)*u(v(deg)-1.5) + 0.4*(1-u(v(deg)-1.5))
+Bdb drvb 0 V = 3.3*u(v(tx)-0.5)*u(v(deb)-1.5) + 0.4*(1-u(v(deb)-1.5))
+Rsg drvg lineg 40
+Rlg lineg 0 60
+Clg lineg 0 1n
+Rsb drvb lineb 40
+Rlb lineb 0 60
+Clb lineb 0 1n
+.control
+tran 20n 110u
+setplot tran1
+wrdata lesson30_rs485_de.txt v(lineg) v(lineb) v(deg) v(deb)
+.endc
+.end
