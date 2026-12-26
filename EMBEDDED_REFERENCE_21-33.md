@@ -16,9 +16,9 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-**Status:** reference notes for a firmware/integration engineer. These are compact summaries for lessons 21–31; the full seven-part design lessons are in `EMBEDDED_LESSON21.md`–`EMBEDDED_LESSON34.md`. Each note is 3–5 pages: one real reference circuit, the datasheet contract, one hand calculation, the firmware-visible behavior, a bench where it clarifies a mechanism, a bring-up checklist, traps, and numericals.
+**Status:** reference notes for a firmware/integration engineer. These are compact summaries for the nine notes in 21–26 and 29–31; the full seven-part design lessons for every lesson 21–34 are in `EMBEDDED_LESSON21.md`–`EMBEDDED_LESSON34.md`. The filename and track label 21–33 are retained from the original Plan. Each note is 3–5 pages: one real reference circuit, the datasheet contract, one hand calculation, the firmware-visible behavior, a bench where it clarifies a mechanism, a bring-up checklist, traps, and numericals.
 
-**Why this track exists.** Lessons 1–20 are the core. Lessons 21–33 are specialization: isolation, motor drive, and industrial communications. A firmware engineer needs to read, configure, and debug these blocks, not design them from scratch. The full design treatment remains in `EMBEDDED_PLAN.md` for anyone who moves into hardware design.
+**Why this track exists.** Lessons 1–20 are the core. Lessons 21–34 are specialization: isolation, motor drive, and industrial communications. A firmware engineer needs to read, configure, and debug these blocks, not design them from scratch. The full design treatment is in `EMBEDDED_LESSON21.md`–`EMBEDDED_LESSON34.md` and `EMBEDDED_PLAN.md` for anyone who moves into hardware design.
 
 **How to use it.** Read the note when the board in front of you has the block. Do the numericals. Run the bench if you have ngspice. Do not buy the parts until a project needs them.
 
@@ -1360,21 +1360,23 @@ The quantization is coarse at low speed; use a longer window at low speed and a 
 
 ### What is deliberately not here
 
-- **27 — Power-stage layout, thermal, and current-sense routing.** Full seven-part lesson in `EMBEDDED_LESSON27.md`. This reference note is not written; use the full lesson for layout, thermal, and current-sense routing details.
-- **28 — Precharge, inrush, braking, regen, fuses, contactors.** Full seven-part lesson in `EMBEDDED_LESSON28.md`. This reference note is not written; use the full lesson for system power design.
-- **32 — USB, Ethernet, and connectors.** Full seven-part lesson in `EMBEDDED_LESSON32.md`. This reference note is not written; use the full lesson for USB PHY, magnetics, ESD protection, and connector design.
-- **33 — System integration, grounding, shielding, EMC.** Full seven-part lesson in `EMBEDDED_LESSON33.md`. This reference note is not written; use the full lesson for system-level EMC, shield termination, and pre-compliance.
-- **34 — Capstone.** Full seven-part lesson in `EMBEDDED_LESSON34.md`. The integration-board capstone board, firmware, test plan, and fault-injection matrix are in the full lesson.
+There are no compact reference notes for these lessons; each is covered by a full seven-part lesson:
 
-### When to upgrade a note to a full lesson
+- **27 — Power-stage layout, thermal, and current-sense routing.** Full lesson in `EMBEDDED_LESSON27.md` covers layout, thermal, and Kelvin current-sense routing.
+- **28 — Precharge, inrush, braking, regen, fuses, contactors.** Full lesson in `EMBEDDED_LESSON28.md` covers system power design and contactor sequencing.
+- **32 — USB, Ethernet, and connectors.** Full lesson in `EMBEDDED_LESSON32.md` covers USB PHY, magnetics, ESD protection, and connector design.
+- **33 — System integration, grounding, shielding, EMC.** Full lesson in `EMBEDDED_LESSON33.md` covers system-level EMC, shield termination, and pre-compliance.
+- **34 — Capstone.** Full lesson in `EMBEDDED_LESSON34.md` includes the integration-board capstone board, firmware, test plan, and fault-injection matrix.
 
-Upgrade when one of these is true:
+### When to use the full lesson instead of a note
+
+Use the full lesson when one of these is true:
 
 1. You are designing the board, not integrating an existing one. Then the layout, thermal, and protection details matter, and the full lesson is the right depth.
 2. The product is safety-critical or certified. Then the creepage, clearance, isolation lifetime, and fault response need the full treatment and a reviewer.
 3. The off-the-shelf module does not exist or does not meet the requirement. Then you are doing power design, and the note is not enough.
 
-If none of those is true, the note plus the datasheet plus the bench is the right depth. Full seven-part upgrades are available for Lessons 21–26 (`EMBEDDED_LESSON21.md`–`EMBEDDED_LESSON26.md`) and Lessons 27–34 (`EMBEDDED_LESSON27.md`–`EMBEDDED_LESSON34.md`); notes 29–31 remain reference-track material alongside their full-lesson upgrades.
+If none of those is true, the note plus the datasheet plus the bench is the right depth. Full seven-part lessons are available for every lesson 21–34 (`EMBEDDED_LESSON21.md`–`EMBEDDED_LESSON34.md`); the nine notes in this file remain compact summaries.
 
 ### Part selection summary
 
@@ -1400,6 +1402,7 @@ If none of those is true, the note plus the datasheet plus the bench is the righ
 |---|---|---|
 | `ref21_cmti.cir` | Barrier capacitance and common-mode current | 0.522 V, 52.2 mA, 130.4 V bounce |
 | `ref21_leakage.cir` | Insulation resistance versus barrier capacitance | 303 MΩ at 50 Hz, 15.9 kΩ at 1 MHz |
+| `ref21_leakage_10m.cir` | Failed 10 MΩ insulation, 10 pF barrier | 9.995 MΩ at 50 Hz, 8.467 MΩ at 1 kHz, 15.915 kΩ at 1 MHz |
 | `ref21_isolated_supply.cir` | Module droop and LDO regulation | 4.630/4.260 V raw, 3.2966/3.2926 V LDO |
 | `ref22_deadtime.cir` | Shoot-through with no dead time | 26.48 A first-edge peak; 73.72 A later LC peak |
 | `ref22_deadtime_300n.cir` | Dead time removes the shoot-through | 0.594 A first edge; 1.463 A later LC peak |

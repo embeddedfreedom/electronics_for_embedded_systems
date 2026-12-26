@@ -494,7 +494,7 @@ Expected:
 
 - `lesson27_hot_loop.txt`: bus rings from 44 V to 52 V (8 V p-p) with a 20 nH bus loop on a 10 A pulsed load.
 - `lesson27_hot_loop_2n.txt`: reduced 2 nH loop rings 47.6 V to 48.4 V (0.8 V p-p) — a 10× inductance reduction cuts the overshoot 10×.
-- `lesson27_kelvin.txt`: Kelvin sense versus shared-path shunt sensing; shared path reads 6.0 V at 20 A, Kelvin reads 0.04 V — the shared lead resistance adds a 5.96 V error.
+- `lesson27_kelvin.txt`: Kelvin sense versus shared-path shunt sensing; the shared path reads 6.0 V at 20 A, while the true Kelvin sense across the shunt reads 2.0 V (node `n` is 0.04 V, node `p` is 0.06 V) — the shared lead resistance adds a 4.0 V error, a 3× reading.
 
 ## Lesson 28
 
@@ -506,7 +506,7 @@ ngspice -b lesson28_brake_chopper.cir
 
 Expected:
 
-- `lesson28_precharge.txt`: 47 Ω precharge into 1000 µF caps the bus at 48 V; precharge current peaks at about −2.76 A.
+- `lesson28_precharge.txt`: 47 Ω precharge into 1000 µF charges to 47.69 V at 300 ms (final 47.9995 V after bypass); initial precharge current is about 1.02 A, and the bypass close at 300 ms draws a 2.757 A spike into the 0.11 Ω battery path.
 - `lesson28_precharge_direct.txt`: no precharge (direct contactor close) hits −479.5 A inrush into 100 mΩ — never close a contactor directly across a discharged bulk cap.
 - `lesson28_brake_chopper.txt`: brake chopper clamps regen at ≈54 V; bus rises from 48 V to ≈54 V under a 10 A regen load into 2 Ω.
 
@@ -584,7 +584,7 @@ Expected:
 
 ## Reference track 21–33
 
-These benches support `EMBEDDED_REFERENCE_21-33.md`. They use the same conventions: run from this directory, read the `.log`, and compare the data file. The models are teaching models, not vendor models.
+These benches support `EMBEDDED_REFERENCE_21-33.md` (notes for 21–26 and 29–31). They use the same conventions: run from this directory, read the `.log`, and compare the data file. The models are teaching models, not vendor models.
 
 | Bench | What it shows | Expected |
 |---|---|---|

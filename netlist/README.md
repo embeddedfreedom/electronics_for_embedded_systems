@@ -78,7 +78,7 @@ done
 - All 75 netlists were extracted from complete ```ngspice``` fenced blocks in the lesson Markdown files and match the corresponding `embedded_sim/` benches.
 - Each netlist includes `.control` blocks with analysis commands (`.op`, `.tran`, `.ac`, `.dc`) and `wrdata` directives.
 - Netlists with behavioral sources (`B1`, `B2`, etc.) require ngspice with behavioral source support.
-- Lessons 21–34 also have rendered schematic PNGs in `../figures/` and editable aiSPICE `.asc` sources in `../schematics/`; the `.asc` files passed element-level netlist roundtrip checks against their source decks.
+- Across Lessons 1–34 there are 83 rendered schematic PNGs in `../figures/` and 83 editable aiSPICE `.asc` sources in `../schematics/`; the `.asc` files passed element-level netlist roundtrip checks against their source decks.
 
 ## License
 
