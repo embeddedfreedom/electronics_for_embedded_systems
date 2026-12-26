@@ -22,7 +22,7 @@ This folder is the new embedded/PCB course. The target is an embedded hardware e
 
 | File | What it is |
 |---|---|
-| `EMBEDDED_PLAN.md` | Full course map through Lesson 35, plus the PCB playbook, safety rules, learning guide, the Path A/Path B split, and the nine-lesson firmware/integration path. |
+| `EMBEDDED_PLAN.md` | Full course map through Lesson 35, plus the PCB playbook, safety rules, learning guide, §12 circuit-intuition training manual (with companion analog-course references), the Path A/Path B split, and the nine-lesson firmware/integration path. |
 | `EMBEDDED_LESSON1.md` | The analog reality of a digital pin: Ohm's law, dividers, Thevenin, logic margins, LED and ADC examples. |
 | `EMBEDDED_LESSON2.md` | R, L, C, impedance, RC/RL, rise time, bandwidth, decoupling, ESL. |
 | `EMBEDDED_LESSON3.md` | PCB copper, current capacity, thermal, return paths, ground bounce, loop inductance. |

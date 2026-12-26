@@ -270,7 +270,7 @@ Delivered batches:
 
 The goal is not to finish 35 lessons. The goal is to be able to design, bring up, and debug a board, and to explain why it works. Treat each lesson as a small project, not a chapter to read.
 
-If you come from firmware, you are not starting from zero. You already debug timing, state, and interfaces. The new skills are reading a schematic, estimating an analog number, and measuring without lying to yourself. You do not need prior circuit intuition. You need algebra, unit discipline, and the willingness to predict before you measure.
+If you come from firmware, you are not starting from zero. You already debug timing, state, and interfaces. The new skills are reading a schematic, estimating an analog number, and measuring without lying to yourself. You do not need prior circuit intuition. You need algebra, unit discipline, and the willingness to predict before you measure. Section 12 is a standalone, deliberate-practice manual for building that intuition; it maps every drill to these lessons and to the companion analog course in `../analog_electronics_design/`.
 
 ### 10.1 The per-lesson loop
 
@@ -797,7 +797,7 @@ Full capstone: isolated MCU-based motor-drive interface or isolated DAQ. A repro
 Full capstone: USB-C powered STM32F411CEU6 handheld controller board. A reproducible 4-layer board with USB-C 5 V sink/data, dual-source 3.3 V power ORing with protected SWD debug power, OLED I²C, clickable quadrature encoder, three user buttons, firmware contract, bring-up plan, and fault-injection matrix.
 
 **Capstone scope:**
-- STM32F411CEU6 UFQFPN48 minimum system, 8 MHz HSE → 96 MHz SYSCLK / 48 MHz USB, exposed-pad ground/thermal vias, VCAP_1 decoupling.
+- STM32F411CEU6 UFQFPN48 minimum system, 8 MHz HSE → 84 MHz SYSCLK / 48 MHz USB, exposed-pad ground/thermal vias, VCAP_1 decoupling.
 - USB-C 16-pin receptacle with independent CC1/CC2 5.1 kΩ Rd, USBLC6-2SC6 ESD, 500 mA PPTC + TVS, AP2112K-3.3, and TPS2116 automatic power mux with protected 3.3 V-only SWD header.
 - 0.96 in 128 × 64 SSD1306 I²C OLED header, 2.2 kΩ pull-ups, clickable EC11-style encoder below the OLED, two buttons left, one right, test points, and M3 mounting holes on an 80 × 55 mm 4-layer stackup.
 - Five validated capstone benches: power OR/switchover/back-feed, USB-C CC and D+ attach, LDO load step/PTC drop, OLED I²C rise time, and encoder/button RC filtering.
@@ -853,3 +853,368 @@ A block is done when you can draw its architecture and explain its interfaces an
 
 #### When to expand
 - Path B is already the full expansion. There is no further track beyond B in this curriculum; if a niche emerges inside B (for example, motor drives become the primary focus), deepen that block with extra benches and variants rather than creating a new path.
+
+---
+
+## 12. Growing circuit intuition — a deliberate-practice manual
+
+This section is the instruction manual for developing circuit intuition. It is written for a BE/ECE graduate who already has the equations but wants the physical judgment of an experienced hardware engineer. It is generic enough to use on any schematic; every drill is also mapped to this course and to the companion analog course in [`../analog_electronics_design/`](../analog_electronics_design/README.md).
+
+One rule drives everything here:
+
+> **You do not read your way into intuition. You predict, test, find the mismatch, explain it, and repair your mental model.**
+
+### 12.1 What circuit intuition actually is
+
+Circuit intuition is **calibrated prediction**. It is the ability to look at a schematic and quickly form a defensible mental simulation before doing algebra or opening a simulator: where current flows, where the return current goes, what limits the behavior, what happens first when power is applied, and how the circuit fails.
+
+It has five layers. Most people who say “I have no intuition” are missing one specific layer, not all five.
+
+| Layer | The question it answers | What it sounds like when trained | What failure looks like |
+|---|---|---|---|
+| **Topology** | Where does every current come from, go, and return? | “That gate loop is 3 cm wide; its return must come back under the trace.” | Treating ground as a single ideal node; missing a hidden supply path. |
+| **Magnitude** | What is the dominant number, and is it sane? | “100 µA through 10 kΩ is 1 V, so the ADC input is loaded.” | Calculating a 0.001 error with a 10% model; not noticing 10 W in a 0603. |
+| **Dynamics and energy** | What stores energy, what time constant sets the response, where does the energy go? | “That 1 µF and 10 Ω give 10 µs; the 1 ms bounce is 100× slower.” | Confusing steady state with startup; ignoring inrush or inductive energy. |
+| **Device and non-ideality** | Which region is the device in, and which datasheet limit matters? | “At 1 A this BJT is not saturated; VCE is 1 V, not 0.2 V.” | Using an ideal diode until it burns; ignoring ESR, Coss, Qg, ESR, bias current, temperature. |
+| **Fault and measurement** | What could cause this symptom, and how would I distinguish the causes? | “The rail dips only on motor start: check PTC drop, cap ESR, and the shared ground first.” | Asking “what is broken?” instead of “which test separates hypothesis A from B?” |
+
+**For a BE/ECE graduate specifically:** you start with an advantage in analysis, transfer functions, and math. The usual gap is the bridge from a symbolic answer to a physical picture: estimating before calculating, knowing typical part values, tracking parasitic and return paths, and debugging with a measurement. The drills below deliberately train that bridge. Do not try to replace the degree with hand-waving; use the math to sharpen the estimate.
+
+### 12.2 The core loop — use it for every lesson and every board
+
+Every study session should run this loop. Keep each pass short; the number of passes matters more than long reading.
+
+| Step | Time | What you do | Output |
+|---|---:|---|---|
+| 1. Contract | 5 min | State the physical job of this circuit and the one thing that would make it fail. | One sentence: inputs, outputs, limits, failure. |
+| 2. Predict | 10 min | Before reading the derivation or opening the netlist, estimate the key numbers: DC point, time constant, peak, steady state, loss, tolerance. Include sign and units. Mark confidence (low/medium/high) and assumption. | Prediction table with numbers. |
+| 3. Derive | 15–30 min | Do the hand derivation with the lesson closed. Where a formula has a “small” approximation, state when it breaks. | Equations with assumptions named. |
+| 4. Test | 15 min | Run the ngspice bench or build the low-voltage circuit. Record what you actually measured. | Raw result with model/part and test conditions. |
+| 5. Compare and explain | 10 min | Compute the error. Explain the direction and size of the difference. If you got the right number for the wrong reason, record that too. | “I predicted X because A; measured Y because B; we differ because C.” |
+| 6. Perturb | 10 min | Change exactly one parameter (R, C, L, load, temperature, length, bias, pull-up). Predict the direction before running. | One-row before/after result with explanation. |
+| 7. Teach and store | 5 min | Close the notes. Draw the circuit and state the physical picture in two minutes. Write one reusable rule and one question to test later. | “Rule: …” and a spaced-recall cue. |
+
+**Lab-notebook entry template** (paper or Markdown):
+
+```text
+Date:
+Circuit / lesson:
+Question:
+My prediction:        quantity, value, unit, sign, confidence
+Assumptions:
+Hand derivation:
+Simulation / build:    model or part, conditions
+Measured:
+Gap:
+Most likely cause:
+One-parameter perturbation (predicted → measured):
+Reusable rule:
+Next question:
+```
+
+Five rules make the loop work:
+
+1. **Predict before you look.** A prediction does not need to be right. It needs to be explicit, so the comparison can teach you something.
+2. **Use units and sanity checks.** Estimate with three independent anchors: power, current, and time constant (or geometry).
+3. **Change one thing at a time.** If you change R and C together, you learn nothing about cause.
+4. **Explain the direction before the magnitude.** “Increasing the pull-up slows the rise” is intuition; the number builds precision.
+5. **Treat simulation as a hypothesis.** It is an algebraic experiment on your model. Real parts have tolerances, temperature, DC bias, and parasitic elements the model does not include.
+
+### 12.3 Ten repeatable drills
+
+Use one or two drills per lesson. They are generic; the examples show where they fit in this curriculum.
+
+#### Drill 1 — Current-path redraw from memory
+
+Close the lesson. On blank paper, redraw only the circuit topology: power source, every load, every switch/device, and the return path. Draw arrows for current in at least two states (off/on, charging/discharging, fault). Then mark the high-$di/dt$ loop and the highest-impedance node.
+
+Check against the lesson; repeat until you can do it in under two minutes. This builds the first layer of intuition and catches the most common beginner error — believing ground is a perfect universal sink.
+
+Where: EFE Lessons 1–3, 6, 8, 11, 14, 18, 21–22, 27; analog course Lessons 8, 11, 27, 31; `NETWORK_AND_LINES_THEORY.md` §1.7, §9.5–9.6.
+
+#### Drill 2 — The 60-second estimate
+
+Before reading the worked example, make a table with four rows: current, voltage, time/frequency, power/temperature. For each row, estimate by one dominant equation and state the neglected term. Example: “LED current ≈ (3.3 − 2.0 V) / 330 Ω ≈ 4 mA; ignore 2 Ω trace — it changes the answer by <1%.”
+
+Then compare with the lesson's worked example and simulation. Record the ratio, not just whether you were “close.” A 3× error in a first estimate is useful if you can name the missing factor.
+
+Where: every lesson; EFE 1–2, 6–8, 11–13, 15–17, 35; analog course 1–34.
+
+#### Drill 3 — Limits and extremes
+
+Ask what the circuit does when each element goes to its extreme. This is the fastest way to find hidden assumptions and failure modes:
+
+- $R \to 0$ or $\infty$; $C \to 0$ or $\infty$; $L \to 0$ or $\infty$.
+- $f \to 0$ or $\infty$; $t \to 0^+$ or $t \to \infty$.
+- Load current $I_L = 0$, rated, shorted; ambient hot/cold; supply at minimum/maximum.
+- Pull-up too weak/too strong; gate resistor too small/too large; divider output loaded/open.
+
+For each extreme, write the expected result in one line. Example: as $f \to \infty$, a capacitor approaches a short, an inductor approaches an open, and the PCB trace's inductance and capacitance dominate. In a real regulator, as the load capacitor's ESR goes to zero, some LDO loops become less stable, not more.
+
+Where: EFE 2, 4, 5, 8, 11–14, 21–22, 28, 35; analog course 1–4, 18–19, 28, 33–34, 37; network §3, §8.5, §9.6.
+
+#### Drill 4 — One-parameter sweep on paper, then in SPICE
+
+Choose one parameter with a clear causal path. Predict both the direction and approximate new value; then run the bench and explain the gap. Good parameters are not always “obvious” ones: include ESR, load capacitance, trace length, bias current, β, temperature, or pull-up value.
+
+Examples:
+
+- EFE 2/35: change an RC filter from 10 nF to 100 nF with 10 kΩ. $\tau$ rises 10×; a 200 µs bounce that was passed is now smoothed. Check the rise time and whether the slow edge still meets the input's $V_{IH}$ timing.
+- EFE 4: change a line length or termination. Predict whether the reflection arrives before or after the first edge; use $t_{pd}$ in ns/mm.
+- EFE 12: change output-cap ESR or load-step size. Predict the immediate ESR step, then the slower capacitor discharge, then loop recovery.
+- EFE 19/35: change I²C pull-up from 2.2 kΩ to 4.7 kΩ at 100 pF. Predict rise time from $\tau=RC$ and the 30–70% factor $\ln(7/3)\approx0.85$.
+- EFE 35: change encoder filter from 10 nF to 47 nF or 100 nF. Predict bounce crossing count, peak bounce voltage, and 10–90% rise; check whether the added delay violates the mechanical/firmware timing budget.
+
+Where: nearly every embedded bench; especially EFE 2, 4, 8, 11–14, 19, 20, 22, 28, 35; analog course 1–4, 20, 28, 37.
+
+#### Drill 5 — Three hypotheses for every discrepancy
+
+When simulation or hardware disagrees with your prediction, write three candidate explanations before changing anything. Then choose the measurement that separates them. This trains diagnosis, not just analysis.
+
+Template:
+
+1. **Model/assumption:** ideal diode, fixed β, room temperature, no trace inductance, no load capacitance.
+2. **Circuit/schematic:** wrong node, missing bias path, floating pin, back-feed through ESD diode, missing pull-up, swapped differential pair.
+3. **Measurement:** probe loading, ground-lead inductance, wrong attenuation, RMS vs peak, aliasing, current-sense burden voltage, wrong trigger/reference.
+
+Do not “fix” the circuit until you have a measurement that discriminates between at least two of these. Where: EFE 14, 20, 33; analog course 29, 34; network §10.4. This is also the core skill behind Lesson 20 and 35's fault-injection matrices.
+
+#### Drill 6 — Break it on purpose
+
+Take a working bench or board and introduce one fault: remove the flyback diode, remove the input decoupling, float BOOT0, add 100 pF to an op-amp input, open the I²C pull-up, short a TVS, reverse the supply through a body diode, or connect probe ground to a non-ground node (simulation first; on bench only in low-voltage, current-limited conditions). Predict the symptom before applying the fault, then measure it.
+
+Fault injection is how you acquire “symptom → suspect” links. It is also how the capstone fault matrices in EFE Lessons 20, 34, and 35 were built.
+
+Where: EFE 6 (relay without flyback), 8 (PDN without decoupling), 10–11 (TVS/fuse/PTC), 14 (boot/reset faults), 19 (bus pull-up/series damping), 20 (probe loading), 22 (shoot-through), 35 (power OR/back-feed, 10 kΩ D+), and analog course 27–29, 34.
+
+#### Drill 7 — Teach back without notes
+
+Once per lesson, explain the circuit to an imaginary junior engineer in 90 seconds, no notes: what it does, the physical picture, the key equation, the dominant limit, the main trap, and the one measurement that proves it works. Then write down every pause or hand-wave. Those are your real weak points.
+
+For a harder version, draw the block diagram from memory and label the interface signals: source, protection, conversion, load, return, and firmware contract.
+
+Where: every EFE lesson; especially EFE 14, 20, 32–33, and either capstone 34 or 35. Analog course Lessons 18–19, 25, 28–30, 37.
+
+#### Drill 8 — Datasheet treasure hunt
+
+Read the first page and the relevant table of a real part, not the whole datasheet. Before the lesson's model, answer seven questions:
+
+1. Absolute maximum and recommended operating conditions.
+2. The one parameter that sets my error or loss (ESR, $R_{DS(on)}$, $Q_g$, $V_{BE}$, offset, $C_{iss}$, hold current, dropout).
+3. How that parameter changes with voltage, current, temperature, and frequency.
+4. What the test conditions were; what my conditions actually are.
+5. What the pinout and package look like (thermal and routing implications).
+6. What the datasheet does *not* guarantee; what I must measure or derate.
+7. What the typical application circuit adds that my simplified lesson model omitted.
+
+Compare the datasheet number with the lesson model and write down the direction of the real-world difference. Where: EFE 5 (crystal/ESR/$C_L$), 6 (MOSFET/BJT), 7 (op-amp), 8 (capacitor ESR/ESL), 12 (LDO), 14 (MCU), 21–22 (isolator/gate driver), 29 (comparator), 35 (TPS2116/AP2112K/USBLC6/OLED).
+
+#### Drill 9 — Design the measurement before the circuit
+
+For each important node ask: how would I measure it without changing it? Specify instrument, bandwidth, probe loading, reference point, and expected artifact. This turns “the simulator says so” into “I can prove it on the bench.”
+
+Examples: a 10× scope probe adds roughly 10 MΩ in parallel with several pF; a 6-inch ground lead adds enough inductance to ring a fast edge; a DMM across a 3.3 MΩ node loads it; a current probe or shunt adds burden voltage; averaging can hide a once-per-second brownout.
+
+Where: EFE 2, 3, 8, 15–17, 20, 27, 33; analog course 29, 34, 40; network §8, §9.5.
+
+#### Drill 10 — Spaced recall and mixed sets
+
+Schedule recall of each lesson's one-page card after 1 day, 3 days, 1 week, 2 weeks, and 1 month. The recall question is not “what is the formula?” but: “Draw the circuit from memory and predict the number that changes when X doubles.” Once a block is complete, do mixed questions from two earlier blocks. Interleaving feels harder because it is harder; that difficulty is what makes the model accessible outside the lesson's context.
+
+Where: use each lesson's `## 7. Numericals to solve` section and the selected checks as a question bank; analog course `STUDY_PLAN.md` and `NETWORK_AND_LINES_THEORY.md` §§10.4, 11.2 supply extra mixed problems.
+
+### 12.4 Lesson-by-lesson intuition map
+
+Use this table to decide what *physical picture* to carry away from each block. The analog lesson numbers refer to the companion course in `../analog_electronics_design/`; the network reference is the local `NETWORK_AND_LINES_THEORY.md` (also mirrored in the analog folder).
+
+| Theme | Embedded lessons | Analog course / network reference | Mental picture to keep | Prediction / experiment to run |
+|---|---|---|---|---|
+| DC circuits, pins, loading | 1, 15–17 | AED 1, 9–10, 31; net §1–2 | Every voltage is a divider; a pin/ADC/load has source impedance; current needs a return. | Predict loaded/unloaded divider; compare with `lesson01_divider.cir`; load with a DMM/breadboard resistor. |
+| RLC, time/frequency, decoupling | 2, 8, 28 | AED 1–4; net §3–4 | A capacitor is a frequency-dependent impedance and an energy store; trace/via inductance is real. | $RC$ rise/fall; change C ×10; predict droop, ringing, and bypass effect (`lesson02_*`, `lesson08_*`). |
+| Copper, return paths, loop inductance | 3, 27 | net §9.5–9.6; AED 27 | Current returns to its source; minimize the *loop area* of high-$di/dt$ paths. | Draw the return path under a trace; compare shared-path ground bounce in `lesson03_ground_bounce.cir`. |
+| Transmission lines and SI | 4, 9, 32 | net §8–9; AED 20, 28 | When the edge is comparable to the line delay, it is a transmission line, not a wire. | Predict reflection polarity with termination open/short/50 Ω; compare length vs $t_{pd}$. |
+| Crystals and clocks | 5, 14 | AED 38; net §6.3 | A crystal is a resonant motional network; load caps, ESR, and loop layout set startup and ppm. | Estimate $C_L$, series/parallel resonance, and effect of doubling load cap. |
+| Diodes, BJTs, MOSFETs, loads | 6, 18, 22 | AED 5–17, 19, 21 | A switch is a device in a region with voltage/current limits; inductive loads store energy that must go somewhere. | Flyback vs no diode; base/gate resistor; $V_{CE(sat)}$ or $R_{DS(on)}$ vs current; $Q_g$ and switching loss. |
+| Op-amps, comparators, buffers | 7, 16–17, 29 | AED 18–25, 31–34 | Feedback trades gain for accuracy and impedance; every op-amp has GBW, slew, offset, and output limits. | Buffer a high-impedance source; add comparator hysteresis; predict saturation/clipping and recovery delay. |
+| Power input, LDOs, converters | 8, 11–13, 28, 35 | AED 27–30, 37; net §9.6 | Power is a chain: protection → conversion → decoupling → load; loss is $VI$ and heat. | PTC drop + inrush; LDO load step ($\Delta V_{ESR}$ + droop); buck ripple vs L; reverse-feed path. |
+| MCU minimum system and bring-up | 14, 20 | AED 29, 34, 38; net §6.3, §9.5 | Power, clock, reset, boot, and debug are prerequisites; measure before suspecting firmware. | Predict reset timing and probe loading; inject a boot/reset/rail fault; follow T0–T11 of L35. |
+| ADC, sensors, current sense | 15–17 | AED 24, 29, 31, 34, 40; net §4.4, §7.7 | A measurement is an error budget from reference to pin: source impedance, settling, noise, offset, CMRR. | Predict LSB, kickback settling, divider error, shunt drop/power; compare with `lesson15_*`–`lesson17_*`. |
+| Digital interfaces and ESD | 19, 30–32 | net §8–9; AED 34, 40 | Rise time is set by drive/termination/capacitance; ESD protection steers current away from the pin. | I²C pull-up vs bus capacitance; series damping vs ringing; TVS/series resistor clamping. |
+| EMC, isolation, grounding | 10, 21, 33 | net §6.6, §9.5–9.7; AED 28, 40 | Noise couples through loops, common impedance, and capacitance; shields/chokes divert current. | CM vs DM signal; shield pigtail inductance; barrier capacitance and CMTI; near-field probe scan. |
+| Motor/power stages | 21–29 | AED 11, 27, 37; net §3, §6.7 | Gate loops, bootstrap charge, dead time, shunt windows, and thermal paths are the circuit. | Dead time vs shoot-through; bootstrap droop; PWM ripple; shunt blanking; DC-link precharge. |
+| Capstone integration and debug | 34, 35 | AED 31, 34, 37, 42; net §8–10 | A board is a set of contracts: power tree, clock, boot, buses, mechanical, thermal, and test access. | Use the capstone test plan, fault matrix, and design-review checklist; reproduce one failure and one fix. |
+
+### 12.5 Numbers worth memorizing
+
+Intuition needs an anchor library. Memorize a small set of orders of magnitude, including units and the *reason* for the number. Do not memorize isolated values without a physical check.
+
+| Anchor | Rough value | Why it matters / source |
+|---|---|---|
+| $RC$ time constant | $1\,\text{k}\Omega \times 1\,\mu\text{F} = 1\,\text{ms}$; $10\,\text{k}\Omega \times 100\,\text{nF} = 1\,\text{ms}$; $10\,\text{k}\Omega \times 10\,\text{nF} = 100\,\mu\text{s}$ | First estimate for filters, debounce, reset, and sampling; EFE 2, 14, 35; AED 1–4. |
+| RC step milestones | 10–90% $\approx 2.2\tau$; 30–70% $\approx 0.85\tau$; settling to 1% $\approx 5\tau$ | Turn a scope or transient result into an effective R and C; EFE 2, 19, 35. |
+| Cutoff frequency | $f_c = 1/(2\pi RC)$: 1 kΩ + 100 nF ≈ 1.6 kHz; 1 kΩ + 1 µF ≈ 159 Hz; 100 Ω + 100 pF ≈ 15.9 MHz | Sanity-check filters and probe/scope bandwidth. |
+| Capacitive reactance | $X_C = 1/(2\pi fC)$: 100 nF at 1 MHz ≈ 1.6 Ω; 100 nF at 10 MHz ≈ 0.16 Ω; 100 pF at 100 MHz ≈ 16 Ω | Why a bypass cap is not a short at every frequency; EFE 2, 8. |
+| Inductive reactance | $X_L = 2\pi fL$: 1 µH at 1 MHz ≈ 6.3 Ω; 10 nH at 100 MHz ≈ 6.3 Ω | Via/lead/ESL matters long before DC resistance does; EFE 3, 8, 18. |
+| Copper trace resistance | 1 oz copper, 1 mm wide, 10 cm long ≈ 50 mΩ | Check drop and heat before trusting a schematic net; EFE 3, 27. |
+| PCB inductance | A via is roughly 0.5–1 nH; a few nH per cm of trace/lead; $V=L\,di/dt$: 1 nH at 1 A/ns = 1 V | Explains ground bounce, ringing, and why probe ground leads lie; EFE 3, 18, 20, 27; net §9.5. |
+| FR4 propagation | $\approx 6.5$–7 ps/mm (about 15 cm/ns); 10 cm ≈ 0.65–0.7 ns one way | Decide when a trace is a transmission line; EFE 4, 9, 32. |
+| Stored energy | $E_C=\tfrac12CV^2$, $E_L=\tfrac12LI^2$: 100 µF at 5 V = 1.25 mJ; 1000 µF at 48 V ≈ 1.15 J; 1 mH at 1 A = 0.5 mJ | Size clamps, TVS, precharge, and recognize hazard; EFE 10, 11, 18, 21, 28. |
+| Common capacitor behavior | 100 nF MLCC: low ESR at low frequency but an SRF in the tens of MHz; 10 µF MLCC can lose a large fraction of capacitance at rated DC bias | Explains why “more capacitance” and “more decoupling” are not free; EFE 8, 12. |
+| Diode drops | Si small-signal ≈ 0.6–0.75 V; Schottky ≈ 0.2–0.45 V; LED ≈ 1.8–3.3 V depending on color/current | Estimate drops, headroom, and dissipation; EFE 6, 11; AED 5–8. |
+| BJT/MOSFET switching | $V_{BE}\approx 0.65$ V; β roughly 100–300 for small-signal parts; hard-sat $V_{CE}\approx 0.1$–0.3 V; gate charge sets drive current/time ($t\approx Q_g/I_g$) | Region check and driver sizing; EFE 6, 18, 22; AED 8–17. |
+| Op-amp general-purpose numbers | GBW ≈ 1 MHz, slew ≈ 1 V/µs, offset ≈ mV, bias current ≈ nA (CMOS much lower) — verify the actual part | Decide whether an op-amp is even close to adequate; EFE 7, 16–17; AED 29, 31–34. |
+| ADC LSB | 12-bit, 3.3 V: $3.3/4096 \approx 0.806$ mV | Distinguish resolution from accuracy; start an error budget; EFE 15–17. |
+| Crystal load | $C_L=(C_1C_2)/(C_1+C_2)+C_{stray}$; with $C_1=C_2$ and 3 pF stray, $C_L=12$ pF needs 18 pF each and $C_L=20$ pF needs 34 pF each | Check load-cap values and startup; EFE 5, 14; AED 38; net §6.3. |
+| I²C rise with 100 pF | 2.2 kΩ: $\tau=220$ ns, 30–70% ≈ 186 ns, 10–90% ≈ 483 ns; 4.7 kΩ: 398 ns / 1033 ns | Compare with Standard/Fast-mode rise limits; EFE 19, 35. |
+| USB Full-Speed | 12 Mbit/s; 1.5 kΩ D+ pull-up to 3.3 V; 5.1 kΩ Rd on each CC; 22 Ω series; 90 Ω differential pair | Recognizes enumeration, attach, and signal-integrity failures immediately; EFE 32, 35. |
+| LDO and thermal | $(5-3.3)$ V × 100 mA = 0.17 W; SOT-23 θJA roughly 150–250 °C/W; $T_J=T_A+P\theta_{JA}$ | Predict temperature rise and dropout before selecting a package; EFE 3, 12, 35; AED 27. |
+| Current shunt | 0.1 Ω at 1 A = 100 mV and 0.1 W; 10 mΩ at 1 A = 10 mV and 10 mW | Trade signal level against burden voltage and self-heating; EFE 17, 34. |
+| Fuse/PTC | Hold current is not trip current; trip current falls with temperature; a 500 mA-hold PTC does not trip at 100 mA | Avoid treating protection as a precise comparator; EFE 11, 28, 35. |
+| Noise/decibels | $20\log_{10}(\text{voltage ratio})$; a 10× voltage ratio is 20 dB, 2× is 6 dB; noise adds in RSS for independent sources | Check filter attenuation and SNR claims quickly; EFE 20, 33; net §4.4. |
+
+### 12.6 A 12-week starter program (alongside the lessons)
+
+This program assumes three sessions of 60–90 minutes per week: one reading/derivation session, one simulation session, and one bench or teach-back session. It is a starter cadence, not a race. If a week's prediction misses by more than 2× and you cannot explain why, repeat the week before moving on.
+
+| Week | Intuition focus | Embedded lessons | Companion analog / network | Deliverable |
+|---:|---|---|---|---|
+| 0 | Setup and safety | Section 7; EFE 20 orientation | `../analog_electronics_design/STUDY_PLAN.md`; net §10 | Notebook, current-limited supply or battery pack, DMM, breadboard, ngspice run verified. |
+| 1 | DC, loading, return path | EFE 1, 3 | AED 1, 31; net §1–2, §9.5 | Measure a loaded divider and a 10 kΩ node with a DMM; redraw `lesson01_divider.cir` from memory. |
+| 2 | RC, impedance, time/frequency | EFE 2 | AED 1–4; net §3–4 | Breadboard RC step; predict and measure 10–90% rise; change C ×10 and explain. |
+| 3 | Diodes, clamps, switching | EFE 6, 18 | AED 5–8, 11 | Diode I–V / LED current; relay or MOSFET switch with and without flyback (simulate first). |
+| 4 | Op-amps and comparators | EFE 7, 19 | AED 31–34; net §7 | Buffer and comparator threshold/hysteresis; I²C pull-up rise on a scope or bench sim. |
+| 5 | Power input and protection | EFE 10–11 | AED 5–7, 27; net §4.4 | PTC/TVS/fuse coordination; reverse-feed path; predict hot-plug inrush and clamp energy. |
+| 6 | Regulators and MCU support | EFE 8, 12, 14 | AED 27–30, 37–38; net §6.3, §9.6 | LDO load-step droop and ESR effect; reset/clock/VCAP checklist; crystal load-cap calculation. |
+| 7 | Converter and transient energy | EFE 13, 28 | AED 27, 37; net §3 | Buck ripple vs L; precharge/inrush and inductive energy; explain where the energy goes. |
+| 8 | ADC and sensor front end | EFE 15–17 | AED 24, 29, 31, 34, 40; net §4.4, §7.7 | Build an error budget; predict source-impedance settling and CMRR error; measure a divider/ADC node. |
+| 9 | SI, EMC, and measurement | EFE 4, 9, 20, 32–33 | net §8–9; AED 20, 28, 40 | Probe-ground demo; reflection simulation; near-field or EMI pre-scan of a small board; fix one coupling path. |
+| 10 | Digital buses and interface protection | EFE 19, 30–31 | net §8–9; AED 34, 40 | RS-485/CAN termination and I²C/SPI waveform checks; identify the return path through a connector. |
+| 11 | Isolation, motor, and power-stage intuition (optional) | EFE 21–29 | AED 27, 37; net §9.7 | Draw an isolated gate-drive power/return tree; dead-time/bootstrap/shunt-window predictions. |
+| 12 | Capstone integration and debugging | EFE 34 or 35 | AED 31, 34, 37; net §8–10 | Reproduce one capstone fault, design the measurement that catches it, and write the fault-matrix row. |
+
+At the end of Week 12, repeat one Week 1 measurement from memory in under 10 minutes; then repeat one Week 8 estimate. The comparison with your earlier notebook shows whether your model changed, not just whether you remembered a formula.
+
+### 12.7 Bench experiments that build intuition cheaply
+
+You do not need an expensive lab. Low-voltage experiments with a breadboard, a DMM, a function generator/square-wave source, and an oscilloscope (or a second MCU/ADC as a slow scope) cover most of the core. **Never work on mains or high-voltage DC; use a current-limited supply or battery and the safety rules in §7.**
+
+| Experiment | What to do | Predict before measuring | Embedded / analog link |
+|---|---|---|---|
+| Loaded divider | 10 kΩ/10 kΩ from 3.3 V; measure with DMM on 10 MΩ range; add a 100 kΩ or 10 kΩ load. | Output voltage unloaded and loaded; error from meter/load. | EFE 1, 15; AED 1, 31. |
+| RC step | 10 kΩ + 100 nF (and 10 nF) driven by a low-frequency square wave. | $\tau$, 10–90% rise, delay at 50% threshold. | EFE 2; AED 1. |
+| Diode/LED current | 3.3 V through resistors into LED, Si diode, Schottky. | Forward drop, current, resistor power. | EFE 6; AED 5–7. |
+| MOSFET/BJT switch | Low-voltage lamp/LED or relay coil; compare gate/base resistor values; add/remove flyback diode. | Switch drop, base/gate current, turn-off transient. | EFE 6, 18; AED 8, 11. |
+| Linear regulator load step | 5 V input, 3.3 V LDO (or module), switch a known load resistor; measure output with AC coupling. | ESR step, droop, recovery time. | EFE 12, 35; AED 27–30, 37. |
+| Button/encoder bounce | Wire a button/encoder with 10 kΩ pull-up and compare 10 nF vs 100 nF at the pin. | Number of crossings, bounce peak, rise time, firmware debounce needed. | EFE 19, 35; AED 34. |
+| I²C rise time | 100 pF (or real OLED module) with 2.2 kΩ vs 4.7 kΩ pull-ups; scope SCL/SDA. | $\tau$, 30–70% and 10–90% rise; Fast-mode margin. | EFE 19, 35. |
+| Probe ground lead | Measure a fast square wave with 10× probe and long ground clip vs short spring ground. | Ringing/overshoot change; what the circuit is really doing. | EFE 20; net §9.5. |
+| Op-amp buffer/comparator | Buffer a high-impedance divider; add hysteresis to a noisy comparator. | Loading error; threshold trip and chatter. | EFE 7, 16–17; AED 31, 34. |
+| Crystal oscillator | Simulated startup and load-cap change; on bench, only with a proper crystal circuit and current-limited supply. | Startup time and frequency pull with $C_L$. | EFE 5, 14; AED 38; net §6.3. |
+
+Write every result in the notebook as **prediction → measurement → explanation**. A lab report that has no wrong prediction is usually a report of copying, not learning.
+
+### 12.8 Use debugging as the highest-value intuition practice
+
+Debugging is where intuition becomes measurable. Use a fixed triage order so you do not randomly probe:
+
+1. **Power:** are all rails present, within tolerance, current-limited, and free of back-feed? Check at the load, not only at the connector.
+2. **Clock, reset, boot, debug:** is the MCU out of reset, clocked, booted from the intended memory, and accessible on SWD?
+3. **Firmware contract:** is the pin mux, direction, pull-up, peripheral clock, and state machine what the schematic expects?
+4. **Interface and signal:** are levels, rise times, termination, polarity, and return paths correct? Scope the pin itself, not only the connector.
+5. **Analog and thermal:** is the error budget or thermal path violated? Is the measurement instrument loading or lying?
+6. **EMI and environment:** does the fault depend on a cable, motor, relay, hand, or nearby switching supply? Change one coupling variable.
+
+Common symptom shortcuts:
+
+| Symptom | First suspects to separate | Where trained |
+|---|---|---|
+| Rail droops or part gets hot | Load current, dropout, ESR, PTC/fuse drop, reversed back-feed, thermal path. | EFE 8, 11–12, 27, 35; AED 27. |
+| Intermittent reset or no startup | Brownout, reset capacitor, boot straps, clock startup, VCAP, SWD held in reset. | EFE 14, 20, 35. |
+| I²C/SPI/UART fails or is marginal | Pull-up/bus capacitance, grounding, address, shared bus, series damping, ground offset. | EFE 19, 30–32, 35; net §8–9. |
+| Button or encoder double-triggers | Mechanical bounce, RC too small, slow edge through threshold, missing debounce, floating input. | EFE 19, 35; AED 34. |
+| ADC noisy, offset, or nonlinear | Source impedance and settling, reference/ground, divider tolerance, input leakage, aliasing, probe noise. | EFE 15–17; AED 29, 31. |
+| USB does not enumerate | CC/Rd, D+ pull-up/value, D−/D+ swap/series/ESD load, VBUS sense, ground/return. | EFE 32, 35. |
+| Gate drive rings or shoots through | Gate-loop inductance, missing gate resistor, dead time, bootstrap droop, Common-source inductance. | EFE 22, 27; AED 21, 27. |
+| Circuit works on bench but fails in system | Return path/common impedance, cable shield/pigtail, ESD/TVS clamping, common-mode conversion, missing bulk energy. | EFE 10, 20, 21, 33; net §9. |
+
+For every fault, answer five questions in writing: (1) What did I expect? (2) What did I measure? (3) What are three candidate causes? (4) Which measurement separated them? (5) What rule or check would have caught it earlier? Then add the rule to your formula sheet or checklist.
+
+### 12.9 How to use the companion analog course
+
+The analog course in `../analog_electronics_design/` is the depth track behind the embedded course's analog blocks. Use it when an embedded lesson's approximation is not enough or when you want to understand *why* a transistor, op-amp, or feedback loop behaves the way it does. It is not a prerequisite to finish before Lesson 1, and you do not need all 42 analog lessons to be a good embedded hardware engineer.
+
+Files and tracks:
+
+- [`../analog_electronics_design/LESSON1-17.md`](../analog_electronics_design/LESSON1-17.md) — AED 1–17: RC/RL/RLC, second-order systems, diodes/rectifiers/clippers, BJT and MOSFET biasing, common-source and related stages, current mirrors, active loads.
+- [`../analog_electronics_design/LESSON18-25.md`](../analog_electronics_design/LESSON18-25.md) — AED 18–25: emitter follower, cascode, frequency response/Miller effect, differential pair, mismatch/CMRR, two-stage op-amp.
+- [`../analog_electronics_design/LESSON26-42.md`](../analog_electronics_design/LESSON26-42.md) — AED 26–42: folded-cascode OTA, output stages, stability, op-amp characterization/macromodel, amplifier applications, integrators/differentiators, active filters, comparators, PLL, feedback, oscillators, mixers, LNA, AM, superheterodyne.
+- [`../analog_electronics_design/STUDY_PLAN.md`](../analog_electronics_design/STUDY_PLAN.md) — lesson map, tracks, time estimates, and study order.
+- [`../analog_electronics_design/NETWORK_AND_LINES_THEORY.md`](../analog_electronics_design/NETWORK_AND_LINES_THEORY.md) — network/transmission-line reference and cross-course map; locally mirrored as `NETWORK_AND_LINES_THEORY.md`.
+
+Use this mapping when a specific embedded topic needs more depth:
+
+| Embedded topic | Read in the analog course / network reference | What you are trying to extract |
+|---|---|---|
+| RC/RL/RLC, ringing, filters (EFE 2, 4, 8, 28) | AED 1–4; net §3–4, §6 | Pole/zero intuition, damping, time constants, energy transfer. |
+| Diodes, clamps, TVS, rectification (EFE 6, 10–11) | AED 5–7 | Piecewise-linear models, load lines, where the current actually goes. |
+| BJT/MOSFET switch, bias, gate drive (EFE 6, 18, 22, 27) | AED 8–17, 19, 21 | Operating regions, $g_m$, $r_o$, saturation, charge, Miller effect. |
+| Op-amps, buffers, comparators, filters (EFE 7, 16–17, 19, 29) | AED 18–25, 31–34, 40; net §7 | Feedback, impedance transformation, offsets, CMRR, noise, stability. |
+| Regulators, converters, feedback loops (EFE 12–14, 35) | AED 27–30, 37; net §7.5, §9.6 | Loop gain, phase margin, PSRR, output impedance, load-step response. |
+| Crystals, clocks, oscillators (EFE 5, 14) | AED 38; net §6.3 | Resonance, negative resistance, startup, load pulling. |
+| Transmission lines, PCB SI, EMC (EFE 3–4, 9, 10, 32–33) | net §8–9; AED 20, 28, 40 | Reflections, termination, crosstalk, return-path inductance, shield behavior. |
+| Noise, low-level sensors, RF/system (EFE 17, 33, advanced work) | AED 39–42; net §4.4, §7.7 | Noise figure, dynamic range, mixing, system noise budget. |
+
+**How to study the analog lessons without derailing the embedded course:** treat each analog lesson as a depth supplement to the matching embedded lesson, not as a second full-time course. Use the same loop and drills: predict → derive → run → compare → perturb → teach. The analog lessons have their own 7-part structure, netlists, figures, and `STUDY_PLAN.md`; use its focused tracks (linear basics, diodes, transistors, op-amp core, applications, systems) and pick the one that answers a question you actually have. If you have limited time, first do AED 1–4, 5–8, 11, 18, 22–24, 27–34, and 37 along with the embedded sequence above; add AED 9–10, 12–17, 19–21, 25–26, 28–30, and 38–42 when a project or curiosity pulls you there.
+
+### 12.10 Know whether your intuition is actually growing
+
+Use four levels to assess yourself honestly. The goal is Level 3 on the blocks you use, and Level 4 on at least one complete board.
+
+| Level | What you can do without notes | Evidence |
+|---|---|---|
+| 0 — Recognize | Match terms and symbols to a diagram. | Can follow a lecture; cannot predict. |
+| 1 — Reproduce | Repeat a derivation or run a netlist and explain the steps. | Correct homework; still surprised by parameter changes. |
+| 2 — Predict with notes | Estimate key numbers within roughly 2× using a formula sheet; explain the dominant term. | Notebook predictions and simulations agree in direction; some magnitude misses explained. |
+| 3 — Predict and design | Estimate within roughly 10–20%, choose component values from requirements, identify the trap and the measurement that catches it. | Can size an RC, pull-up, divider, regulator, or gate resistor and defend the choice; can debug a block. |
+| 4 — Diagnose and teach | Debug an unfamiliar board from symptoms, design a test that separates causes, teach the physical picture cleanly, and review someone else's schematic. | Fault-injection and bring-up evidence; a reproducible board and test plan; others can follow your notes. |
+
+**Signs of progress:** your estimates get closer without looking things up; you catch your own missing return path or missing bias before simulating; you predict the *direction* of a parameter change before running it; you can explain a simulation mismatch rather than just rerunning; debugging takes fewer random probes; your notebook has fewer “unknown” entries and more “because” entries.
+
+**Signs of fake progress:** you can read the answer and nod; you have many highlighted pages but few predictions; you only run netlists and never explain the output; you change several things at once; you never measure; you collect books and courses but do not build; you memorize formulas without assumptions. If you see these, return to §12.2 and do one small loop.
+
+### 12.11 Intuition traps to watch for
+
+- **Using analysis to replace judgment.** A 1% numerical answer from a model with a 50% missing parameter is false precision. Estimate first; calculate only what the decision needs.
+- **Treating simulation as reality.** The simulator knows only the model you gave it. Lesson 35's behavioral LDO/ideal-diode models teach scale; the real AP2112K/TPS2116 has ESR, dropout, transient, and thermal limits. Check the datasheet and measure prototypes.
+- **Forgetting the return path.** A schematic's ground symbol hides loop area. If you cannot draw the return current path, you do not have the circuit yet.
+- **Confusing typical with guaranteed.** “Typical 40 mΩ” does not mean the maximum at your temperature; “typical 500 mA hold” does not mean you can use it as a 500 mA trip point.
+- **Using the wrong measurement setup.** A long scope ground clip, a 10 MΩ DMM loading a high-impedance node, or a current shunt's burden voltage can create the fault you are chasing. Calibrate the instrument first.
+- **Skipping the cheap experiment.** A breadboard RC step or button bounce teaches more in 20 minutes than reading three chapters about it. Do not hide behind simulation when a low-voltage measurement is safe.
+- **Changing two variables.** You may get a result; you will not get causality.
+- **Studying linearly through everything.** Use the course map and need-driven depth. The goal is a working board and a debugged mental model, not a completion certificate.
+- **Chasing edge cases before the dominant term.** Ask “what sets the answer at first order?” before worrying about a 1% tolerance or a second-order effect.
+- **Never teaching it back.** If you cannot explain it to a junior engineer in 90 seconds, you have not finished learning it.
+
+### 12.12 One-page field card
+
+Copy this into your notebook and use it at every bench or simulation session.
+
+```text
+BEFORE
+1. What is the physical job and what would fail?
+2. Where does current come from, and where does it return?
+3. What is the dominant time constant / energy storage / device limit?
+4. Predict: value ± confidence, units, sign, assumptions.
+
+DO
+5. One change at a time; scope/probe ground short and bandwidth known.
+6. Current-limit first; rail check before signal check; never mains/high voltage.
+7. Compare prediction to result; if correct for wrong reason, say so.
+
+AFTER
+8. Explain the direction before the magnitude.
+9. Write one reusable rule and one follow-up question.
+10. Schedule a closed-book recall: 1 day, 3 days, 1 week, 1 month.
+```
+
+Use this manual with §10.1's per-lesson loop, the lesson-specific benches in `embedded_sim/README.md`, and the companion analog course's `STUDY_PLAN.md`. The objective is not to feel confident; it is to become **predictably right on the circuits you actually design and debug**, and to know exactly which measurement will correct you when you are wrong.
