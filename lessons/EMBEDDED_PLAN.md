@@ -1,4 +1,4 @@
-# Embedded Hardware & PCB Engineering — From Absolute Basics to Motor Drives
+# Electronics for Embedded Systems — From Absolute Basics to Motor Drives
 
 Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
 

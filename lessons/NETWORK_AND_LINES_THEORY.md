@@ -2,7 +2,7 @@
 
 **Unified prerequisite and reference handbook for:**
 - **`AED`** — *Analog Electronics Design* (`analog_electronics_design`, Lessons 1–42)
-- **`EFE`** — *Electronics for Embedded Hardware & PCB Engineering* (`electronics_for_embedded`, Lessons 1–33)
+- **`EFE`** — *Electronics for Embedded Systems* (`electronics_for_embedded`, Lessons 1–33)
 
 > **Purpose.** Both courses assume you are fluent in linear network theory, frequency-domain analysis, coupled/resonant networks, feedback stability, and distributed transmission lines—and know *when* lumped circuit theory breaks down on a real PCB. This document collects every theorem, derivation, equation, convention, worked example, and trap required across both tracks into one self-contained reference.
 
