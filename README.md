@@ -22,52 +22,53 @@ This folder is the new embedded/PCB course. The target is an embedded hardware e
 
 | File | What it is |
 |---|---|
-| `EMBEDDED_PLAN.md` | Full course map through Lesson 35, plus the PCB playbook, safety rules, learning guide, §12 circuit-intuition training manual (with companion analog-course references), the Path A/Path B split, and the nine-lesson firmware/integration path. |
-| `EMBEDDED_LESSON1.md` | The analog reality of a digital pin: Ohm's law, dividers, Thevenin, logic margins, LED and ADC examples. |
-| `EMBEDDED_LESSON2.md` | R, L, C, impedance, RC/RL, rise time, bandwidth, decoupling, ESL. |
-| `EMBEDDED_LESSON3.md` | PCB copper, current capacity, thermal, return paths, ground bounce, loop inductance. |
-| `EMBEDDED_LESSON4.md` | Transmission lines, reflections, termination, 50 Ω microstrip, crosstalk, stubs. |
-| `EMBEDDED_LESSON5.md` | Crystals, load capacitance, ESR, drive level, startup, ppm, clock layout. |
-| `EMBEDDED_LESSON6.md` | Diodes, BJTs, and MOSFETs as switches: relay flyback, saturation, gate drive, thermal, SOA. |
-| `EMBEDDED_LESSON7.md` | Op-amps and comparators: gain, GBW, slew, offset, noise, hysteresis, trip delay. |
-| `EMBEDDED_LESSON8.md` | Power delivery: target impedance, decoupling, anti-resonance, bulk ESR, plane capacitance. |
-| `EMBEDDED_LESSON9.md` | Stubs, via resonance, crosstalk, differential pairs, 3W spacing, length matching. |
-| `EMBEDDED_LESSON10.md` | EMC, ESD, TVS loop inductance, creepage/clearance, stackup, DFM, pre-fab checklist. |
-| `EMBEDDED_LESSON11.md` | Power input: reverse polarity, inrush and hot-plug, TVS/fuse/PTC coordination, connector and copper. |
-| `EMBEDDED_LESSON12.md` | Linear regulators: pass element, dropout, loop stability, output-capacitor derating, PSRR, reference and thermal budget. |
-| `EMBEDDED_LESSON13.md` | Switched-mode supplies: buck/boost duty and ripple, inductor saturation, ESR, RHP zero, hot loop, losses. |
-| `EMBEDDED_LESSON14.md` | MCU minimum system: power domains, crystal load caps, reset/BOR, boot straps, debug port, VCAP. |
-| `EMBEDDED_LESSON15.md` | ADC contract: resolution vs accuracy, INL/DNL, reference, sampling settling, kickback, aliasing, error budget. |
-| `EMBEDDED_LESSON16.md` | Sensor front ends: bridge and in-amp, CMRR, bias current, anti-alias filters, ADC interface. |
-| `EMBEDDED_LESSON17.md` | Current sensing: shunts, high/low side, difference amplifier, CMRR, Kelvin layout, offset and TCR. |
-| `EMBEDDED_LESSON18.md` | Relays and inductive loads: flyback/Zener clamps, low-side gate drive, gate charge, switching loss, thermal. |
-| `EMBEDDED_LESSON19.md` | Digital interfaces: I²C bus capacitance, SPI series damping, level translation, clamp current, ESD protection. |
-| `EMBEDDED_LESSON20.md` | Bring-up and debug: current-limited startup, fault injection, probe loading, scope technique, EMC pre-compliance. |
-| `EMBEDDED_LESSON21.md` | Galvanic isolation and isolated supplies: barrier capacitance, CMTI, leakage, isolated module droop, timing, flyback ripple. |
-| `EMBEDDED_LESSON22.md` | High-side and 3-phase gate drive: bootstrap, dead time, shoot-through, negative transients, UVLO, gate-drive power. |
-| `EMBEDDED_LESSON23.md` | Brushed DC motors and H-bridges: PWM ripple, stall/current limit, brake, coast, body-diode energy return, thermal. |
-| `EMBEDDED_LESSON24.md` | BLDC/PMSM and the 3-phase inverter: six-step, FOC hardware, center-aligned PWM, low-side shunt window, current scaling. |
-| `EMBEDDED_LESSON25.md` | Stepper drives: chopper current control, slow/fast/mixed decay, microstepping, step rate, resonance, current setting. |
-| `EMBEDDED_LESSON26.md` | Encoder, Hall, resolver, and position interfaces: quadrature, RS-422 termination, sin/cos and resolver angle extraction, velocity. |
-| `EMBEDDED_LESSON27.md` | Power-stage layout, thermal, and current-sense routing: DC link, bus caps, loop inductance, Kelvin sense, thermal vias, EMI. |
-| `EMBEDDED_LESSON28.md` | Precharge, inrush, braking, regen, fuses, contactors: DC-link protection and contactor sequencing around the inverter. |
-| `EMBEDDED_LESSON29.md` | Comparator overcurrent, desaturation, and trip logic: hardware shutdown before firmware can react; blanking and hysteresis. |
-| `EMBEDDED_LESSON30.md` | UART, RS-485, Modbus: termination, bias, ground offset, protection, and fail-safe. |
-| `EMBEDDED_LESSON31.md` | CAN and CAN FD: differential bus, termination, common mode, bit timing, transceiver choice, fault confinement. |
-| `EMBEDDED_LESSON32.md` | USB, Ethernet, and connector design: impedance, magnetics, ESD, shielding, and the return path through connectors. |
-| `EMBEDDED_LESSON33.md` | System integration: grounding, shielding, filters, EMC, bring-up: make the whole board quiet, testable, and debuggable. |
-| `EMBEDDED_LESSON34.md` | Capstone: isolated MCU-based motor-drive interface — requirements, schematic, power input, current sense, gate drive, isolation, trip chain, thermal, test plan, fault-injection matrix. |
-| `EMBEDDED_LESSON35.md` | Capstone: USB-C powered STM32F411CEU6 handheld controller board — 4-layer stackup, schematic, BOM, power ORing, USB-C/USB FS, OLED I²C, encoder/buttons, firmware contract, bring-up tests, fault-injection matrix. |
-| `PCB_COMPONENT_MATH.md` | Formula card for resistors, capacitors, inductors, diodes, transistors, op-amps, crystals, LDOs, converters, isolation, transmission lines, thermal, fuses, traces, vias. |
-| `BOM.md` | Firmware-boundary parts and sourcing guide: two buying waves, modules, substitutions, counterfeit checks, budgets, a per-lesson build map, and later specialization options. |
-| `EMBEDDED_REFERENCE_21-33.md` | Reference track for the nine specialization notes (21, 22, 23, 24, 25, 26, 29, 30, 31): isolation, gate drive, motor drives, trip logic, RS-485, and CAN, with a track map and bench index. |
-| `EMBEDDED_AUDIT.md` | Lessons 1–20 practicality and sourcing audit: lifecycle status, Asia sources, substitutes, do-not-substitute table, counterfeit checks, and budget validation. Does not replace `BOM.md`. |
-| `SCHEMATIC_CONVERSION.md` | aiSPICE netlist-to-schematic-to-PNG conversion procedure and roundtrip verification notes. |
-| `NETWORK_AND_LINES_THEORY.md` | Network and transmission-line prerequisite reference. |
+| `index.html` | Standalone interactive circuit & simulation atlas webpage (35-lesson filterable index, 88 schematic plates with lightbox, checkpoints, Path A/B overview, and local links). |
+| `lessons/EMBEDDED_PLAN.md` | Full course map through Lesson 35, plus the PCB playbook, safety rules, learning guide, §12 circuit-intuition training manual (with companion analog-course references), the Path A/Path B split, and the nine-lesson firmware/integration path. |
+| `lessons/EMBEDDED_LESSON1.md` | The analog reality of a digital pin: Ohm's law, dividers, Thevenin, logic margins, LED and ADC examples. |
+| `lessons/EMBEDDED_LESSON2.md` | R, L, C, impedance, RC/RL, rise time, bandwidth, decoupling, ESL. |
+| `lessons/EMBEDDED_LESSON3.md` | PCB copper, current capacity, thermal, return paths, ground bounce, loop inductance. |
+| `lessons/EMBEDDED_LESSON4.md` | Transmission lines, reflections, termination, 50 Ω microstrip, crosstalk, stubs. |
+| `lessons/EMBEDDED_LESSON5.md` | Crystals, load capacitance, ESR, drive level, startup, ppm, clock layout. |
+| `lessons/EMBEDDED_LESSON6.md` | Diodes, BJTs, and MOSFETs as switches: relay flyback, saturation, gate drive, thermal, SOA. |
+| `lessons/EMBEDDED_LESSON7.md` | Op-amps and comparators: gain, GBW, slew, offset, noise, hysteresis, trip delay. |
+| `lessons/EMBEDDED_LESSON8.md` | Power delivery: target impedance, decoupling, anti-resonance, bulk ESR, plane capacitance. |
+| `lessons/EMBEDDED_LESSON9.md` | Stubs, via resonance, crosstalk, differential pairs, 3W spacing, length matching. |
+| `lessons/EMBEDDED_LESSON10.md` | EMC, ESD, TVS loop inductance, creepage/clearance, stackup, DFM, pre-fab checklist. |
+| `lessons/EMBEDDED_LESSON11.md` | Power input: reverse polarity, inrush and hot-plug, TVS/fuse/PTC coordination, connector and copper. |
+| `lessons/EMBEDDED_LESSON12.md` | Linear regulators: pass element, dropout, loop stability, output-capacitor derating, PSRR, reference and thermal budget. |
+| `lessons/EMBEDDED_LESSON13.md` | Switched-mode supplies: buck/boost duty and ripple, inductor saturation, ESR, RHP zero, hot loop, losses. |
+| `lessons/EMBEDDED_LESSON14.md` | MCU minimum system: power domains, crystal load caps, reset/BOR, boot straps, debug port, VCAP. |
+| `lessons/EMBEDDED_LESSON15.md` | ADC contract: resolution vs accuracy, INL/DNL, reference, sampling settling, kickback, aliasing, error budget. |
+| `lessons/EMBEDDED_LESSON16.md` | Sensor front ends: bridge and in-amp, CMRR, bias current, anti-alias filters, ADC interface. |
+| `lessons/EMBEDDED_LESSON17.md` | Current sensing: shunts, high/low side, difference amplifier, CMRR, Kelvin layout, offset and TCR. |
+| `lessons/EMBEDDED_LESSON18.md` | Relays and inductive loads: flyback/Zener clamps, low-side gate drive, gate charge, switching loss, thermal. |
+| `lessons/EMBEDDED_LESSON19.md` | Digital interfaces: I²C bus capacitance, SPI series damping, level translation, clamp current, ESD protection. |
+| `lessons/EMBEDDED_LESSON20.md` | Bring-up and debug: current-limited startup, fault injection, probe loading, scope technique, EMC pre-compliance. |
+| `lessons/EMBEDDED_LESSON21.md` | Galvanic isolation and isolated supplies: barrier capacitance, CMTI, leakage, isolated module droop, timing, flyback ripple. |
+| `lessons/EMBEDDED_LESSON22.md` | High-side and 3-phase gate drive: bootstrap, dead time, shoot-through, negative transients, UVLO, gate-drive power. |
+| `lessons/EMBEDDED_LESSON23.md` | Brushed DC motors and H-bridges: PWM ripple, stall/current limit, brake, coast, body-diode energy return, thermal. |
+| `lessons/EMBEDDED_LESSON24.md` | BLDC/PMSM and the 3-phase inverter: six-step, FOC hardware, center-aligned PWM, low-side shunt window, current scaling. |
+| `lessons/EMBEDDED_LESSON25.md` | Stepper drives: chopper current control, slow/fast/mixed decay, microstepping, step rate, resonance, current setting. |
+| `lessons/EMBEDDED_LESSON26.md` | Encoder, Hall, resolver, and position interfaces: quadrature, RS-422 termination, sin/cos and resolver angle extraction, velocity. |
+| `lessons/EMBEDDED_LESSON27.md` | Power-stage layout, thermal, and current-sense routing: DC link, bus caps, loop inductance, Kelvin sense, thermal vias, EMI. |
+| `lessons/EMBEDDED_LESSON28.md` | Precharge, inrush, braking, regen, fuses, contactors: DC-link protection and contactor sequencing around the inverter. |
+| `lessons/EMBEDDED_LESSON29.md` | Comparator overcurrent, desaturation, and trip logic: hardware shutdown before firmware can react; blanking and hysteresis. |
+| `lessons/EMBEDDED_LESSON30.md` | UART, RS-485, Modbus: termination, bias, ground offset, protection, and fail-safe. |
+| `lessons/EMBEDDED_LESSON31.md` | CAN and CAN FD: differential bus, termination, common mode, bit timing, transceiver choice, fault confinement. |
+| `lessons/EMBEDDED_LESSON32.md` | USB, Ethernet, and connector design: impedance, magnetics, ESD, shielding, and the return path through connectors. |
+| `lessons/EMBEDDED_LESSON33.md` | System integration: grounding, shielding, filters, EMC, bring-up: make the whole board quiet, testable, and debuggable. |
+| `lessons/EMBEDDED_LESSON34.md` | Capstone: isolated MCU-based motor-drive interface — requirements, schematic, power input, current sense, gate drive, isolation, trip chain, thermal, test plan, fault-injection matrix. |
+| `lessons/EMBEDDED_LESSON35.md` | Capstone: USB-C powered STM32F411CEU6 handheld controller board — 4-layer stackup, schematic, BOM, power ORing, USB-C/USB FS, OLED I²C, encoder/buttons, firmware contract, bring-up tests, fault-injection matrix. |
+| `lessons/PCB_COMPONENT_MATH.md` | Formula card for resistors, capacitors, inductors, diodes, transistors, op-amps, crystals, LDOs, converters, isolation, transmission lines, thermal, fuses, traces, vias. |
+| `netlist/BOM.md` | Firmware-boundary parts and sourcing guide: two buying waves, modules, substitutions, counterfeit checks, budgets, a per-lesson build map, and later specialization options. |
+| `lessons/EMBEDDED_REFERENCE_21-33.md` | Reference track for the nine specialization notes (21, 22, 23, 24, 25, 26, 29, 30, 31): isolation, gate drive, motor drives, trip logic, RS-485, and CAN, with a track map and bench index. |
+| `lessons/EMBEDDED_AUDIT.md` | Lessons 1–20 practicality and sourcing audit: lifecycle status, Asia sources, substitutes, do-not-substitute table, counterfeit checks, and budget validation. Does not replace `netlist/BOM.md`. |
+| `schematics/SCHEMATIC_CONVERSION.md` | aiSPICE netlist-to-schematic-to-PNG conversion procedure and roundtrip verification notes. |
+| `lessons/NETWORK_AND_LINES_THEORY.md` | Network and transmission-line prerequisite reference. |
 | `embedded_sim/` | 146 validated ngspice netlists total: Lessons 1–35 plus the twelve reference-track benches. Each `.cir` writes data files and a `.log`; expected values are in `embedded_sim/README.md`. |
-| `netlist/` | 80 standalone `.cir` files extracted from the lesson netlist blocks, with the same naming and run conventions. |
-| `figures/` | 88 rendered schematic PNGs embedded after selected lesson netlists, covering all Lessons 21–35 benches. |
-| `schematics/` | 88 editable aiSPICE `.asc` circuit sources corresponding to the rendered schematic PNGs. |
+| `netlist/` | 80 standalone `.cir` files extracted from the lesson netlist blocks, with `netlist/README.md` and `netlist/BOM.md`. |
+| `figures/` | 88 rendered schematic PNGs (Lessons 1–35), with `figures/README.md`. |
+| `schematics/` | 88 editable aiSPICE `.asc` circuit sources corresponding to the rendered schematic PNGs, with `schematics/README.md` and `schematics/SCHEMATIC_CONVERSION.md`. |
 
 ## Run the simulations
 
@@ -244,9 +245,9 @@ The reference-track benches use the same convention; their expected values are i
 
 ## Current status
 
-Lessons 1–35 are written and their netlists are validated with ngspice 36 at 27 °C. Lessons 1–20 complete the embedded board core (Block 2). Lessons 21–35 are full seven-part lessons covering isolation, gate drive, brushed DC, BLDC/PMSM, steppers, position feedback, power-stage layout, precharge/braking, trip logic, UART/RS-485/Modbus, CAN/CAN FD, USB/Ethernet/connectors, system integration, the isolated motor-drive capstone, and the USB-C STM32F411CEU6 handheld-controller capstone, each with working benches, rendered diagrams, editable schematics, and netlist copies. The compact reference notes in `EMBEDDED_REFERENCE_21-33.md` remain available as summaries.
+Lessons 1–35 are written and their netlists are validated with ngspice 36 at 27 °C. Lessons 1–20 complete the embedded board core (Block 2). Lessons 21–35 are full seven-part lessons covering isolation, gate drive, brushed DC, BLDC/PMSM, steppers, position feedback, power-stage layout, precharge/braking, trip logic, UART/RS-485/Modbus, CAN/CAN FD, USB/Ethernet/connectors, system integration, the isolated motor-drive capstone, and the USB-C STM32F411CEU6 handheld-controller capstone, each with working benches, rendered diagrams, editable schematics, and netlist copies. The compact reference notes in `lessons/EMBEDDED_REFERENCE_21-33.md` remain available as summaries.
 
-The delivered lesson batches in `EMBEDDED_PLAN.md` are:
+The delivered lesson batches in `lessons/EMBEDDED_PLAN.md` are:
 
 - **Lessons 27–28** — power-stage layout/thermal/current-sense routing, and precharge/braking (full Path B lessons, delivered).
 - **Lessons 29–31** — trip logic, UART/RS-485/Modbus, and CAN/CAN FD (full seven-part lessons, delivered; reference-track notes remain as summaries).
@@ -254,7 +255,7 @@ The delivered lesson batches in `EMBEDDED_PLAN.md` are:
 
 ## Path A vs Path B
 
-`EMBEDDED_PLAN.md` §11.0 defines two routes through the same material; §11.11 is the full Path B plan. Path A is the current default.
+`lessons/EMBEDDED_PLAN.md` §11.0 defines two routes through the same material; §11.11 is the full Path B plan. Path A is the current default.
 
 | | Path A — integration reference | Path B — full design course |
 |---|---|---|
@@ -268,12 +269,12 @@ Choose A for “make the firmware work on this board”; choose B for “design 
 
 ## Reference track 21–33
 
-Path A keeps Lessons 1–20 as the full seven-part core. `EMBEDDED_REFERENCE_21-33.md` holds the nine compact reference notes for **21, 22, 23, 24, 25, 26, 29, 30, 31**; the filename and track label are retained from the original Plan. Every lesson **21–35** also has a full seven-part lesson (`EMBEDDED_LESSON21.md`–`EMBEDDED_LESSON35.md`) with worked benches, rendered diagrams, editable schematics, and netlist copies. The closing section of `EMBEDDED_REFERENCE_21-33.md` explains when to use the full lesson instead of a note.
+Path A keeps Lessons 1–20 as the full seven-part core. `lessons/EMBEDDED_REFERENCE_21-33.md` holds the nine compact reference notes for **21, 22, 23, 24, 25, 26, 29, 30, 31**; the filename and track label are retained from the original Plan. Every lesson **21–35** also has a full seven-part lesson (`lessons/EMBEDDED_LESSON21.md`–`lessons/EMBEDDED_LESSON35.md`) with worked benches, rendered diagrams, editable schematics, and netlist copies. The closing section of `lessons/EMBEDDED_REFERENCE_21-33.md` explains when to use the full lesson instead of a note.
 
 The reference track's twelve mechanism decks in six topic areas are in `embedded_sim/`: isolation (4), dead time (2), shunt window (2), trip blanking (1), RS-485 bias (1), and CAN termination (2). Full Lessons 21–35 add 48 validated lesson benches (25 for 21–26 and 23 for 27–35) with `.log`/`.txt` outputs. The values are checkpoints, not production guarantees.
 
-The 1–20 practicality and sourcing audit is in `EMBEDDED_AUDIT.md`; it does not replace `BOM.md`.
+The 1–20 practicality and sourcing audit is in `lessons/EMBEDDED_AUDIT.md`; it does not replace `netlist/BOM.md`.
 
 The firmware/integration path in section 11 is an additional study scope; it does not remove Lessons 21–35 from the course.
 
-The course map in `EMBEDDED_PLAN.md` is the authority; this file is the index.
+The course map in `lessons/EMBEDDED_PLAN.md` is the authority; this file is the index.

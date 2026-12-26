@@ -4,7 +4,7 @@ Extracted ngspice netlists from the embedded electronics lesson Markdown files.
 
 ## Source files
 
-- `EMBEDDED_LESSON1.md` through `EMBEDDED_LESSON35.md` — Lessons 1–35
+- `../lessons/EMBEDDED_LESSON1.md` through `../lessons/EMBEDDED_LESSON35.md` — Lessons 1–35
 
 ## Contents
 

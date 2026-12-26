@@ -602,7 +602,7 @@ Expected:
 
 ## Reference track 21–33
 
-These benches support `EMBEDDED_REFERENCE_21-33.md` (notes for 21–26 and 29–31). They use the same conventions: run from this directory, read the `.log`, and compare the data file. The models are teaching models, not vendor models.
+These benches support `../lessons/EMBEDDED_REFERENCE_21-33.md` (notes for 21–26 and 29–31). They use the same conventions: run from this directory, read the `.log`, and compare the data file. The models are teaching models, not vendor models.
 
 | Bench | What it shows | Expected |
 |---|---|---|

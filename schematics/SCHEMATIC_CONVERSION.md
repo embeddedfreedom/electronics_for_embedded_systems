@@ -2,7 +2,9 @@
 
 ## Overview
 
-This document describes how complete, standalone ngspice netlists from three lesson Markdown files were converted into rendered schematic PNGs and embedded directly after each netlist block. **90 diagrams total** across `LESSON1-17.md`, `LESSON18-25.md`, and `LESSON26-42.md`.
+This document records the **aiSPICE** netlist-to-schematic-to-PNG conversion procedure originally developed for the companion analog repository (`ANALOG_ELECTRONICS_DESIGN`, 90 diagrams) and applied to this repository (**88 diagrams** across `lessons/EMBEDDED_LESSON1.md`–`lessons/EMBEDDED_LESSON35.md`).
+
+> **Note:** The procedure, verification checklist, and custom `OPAMP5.asy` background below reflect the original analog-course run (`LESSON1-17.md`–`LESSON26-42.md`). In this repository, the generated artifacts live in `figures/` (88 PNGs) and `schematics/` (88 `.asc` files); there is no `OPAMP5.asy` or `scripts/` folder in this repo.
 
 ---
 
@@ -55,13 +57,13 @@ aispice render <circuit>.clean.asc -o <circuit>.png --scale 2
 
 Scan each lesson file line-by-line, counting fenced blocks whose opening line is ```` ```ngspice ````. For each selected (complete) circuit block, append immediately after the closing ```` ``` ```` fence:
 
+For example, an embedded diagram uses a plain relative-path Markdown image reference (with no base64, no HTML, and no custom renderer). In this repository, the 88 rendered PNGs live in `figures/` (referenced from `lessons/` as `../figures/<name>.png`):
+
 ```markdown
-![Schematic — Lesson 3: RLC Series Resonance: Q, Bandwidth, Damping](figures/rlc-series-r-10-l-1mh-c-1u-v-1v-step.png)
+![Schematic — Lesson 1: 3.3 V GPIO Driving a Red LED](../figures/lesson-1-3-3-v-gpio-driving-a-red-led.png)
 ```
 
-This is plain relative-path Markdown — no base64, no HTML, no custom renderer. The image file lives in `figures/` next to the lesson file.
-
-Final embed counts:
+In the original analog-course conversion, the embed counts were:
 
 | File | Diagrams |
 |---|---:|
@@ -69,6 +71,8 @@ Final embed counts:
 | `LESSON18-25.md` | 14 |
 | `LESSON26-42.md` | 54 |
 | **Total** | **90** |
+
+In this repository (`electronics_for_embedded_systems`), there are **88** rendered PNGs in `figures/` and **88** editable `.asc` files in `schematics/` covering Lessons 1–35 (see `figures/README.md` and `schematics/README.md`).
 
 ---
 
@@ -165,20 +169,20 @@ The **only** tool used for netlist-to-diagram conversion in this repo was **aiSP
 
 ---
 
-## Files Created / Modified
+## Repository Layout (This Repo)
 
 ```
-ANALOG_ELECTRONICS_DESIGN/
-├── figures/                          # 90 rendered PNGs (diagram only)
-├── schematics/                       # 90 editable .asc sources
-│   ├── OPAMP5.asy                    # custom op-amp symbol (lesson port order)
-│   └── README.md                     # notes on symbols and layout
-├── LESSON1-17.md   (+22 figure embeds)
-├── LESSON18-25.md  (+14 figure embeds)
-├── LESSON26-42.md  (+54 figure embeds)
-├── SCHEMATIC_CONVERSION.md           # this document
-├── scripts/                          # validation, sync and diagram regeneration
-└── README.md         (updated contents table: figures 63 → 90)
+electronics_for_embedded_systems/
+├── index.html                        # standalone circuit & simulation atlas
+├── README.md                         # repository index & checkpoint tables
+├── figures/                          # 88 rendered PNGs (diagram only)
+│   └── README.md
+├── schematics/                       # 88 editable .asc sources
+│   ├── README.md
+│   └── SCHEMATIC_CONVERSION.md       # this document
+├── embedded_sim/                     # 146 validated ngspice .cir decks + README.md
+├── netlist/                          # 80 extracted .cir decks, README.md, BOM.md
+└── lessons/                          # EMBEDDED_LESSON1–35.md & companion guides
 ```
 
 All `.asc` files keep SPICE directives for editing; embedded PNGs omit them and show the circuit diagram only.
