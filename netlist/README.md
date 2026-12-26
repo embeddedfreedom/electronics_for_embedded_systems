@@ -4,11 +4,11 @@ Extracted ngspice netlists from the embedded electronics lesson Markdown files.
 
 ## Source files
 
-- `EMBEDDED_LESSON1.md` through `EMBEDDED_LESSON34.md` — Lessons 1–34
+- `EMBEDDED_LESSON1.md` through `EMBEDDED_LESSON35.md` — Lessons 1–35
 
 ## Contents
 
-75 complete, standalone ngspice netlists covering:
+80 complete, standalone ngspice netlists covering:
 
 - **Lesson 1**: GPIO LED drive, 12 V divider with ADC leakage
 - **Lesson 2**: RC step/AC response, decoupling loop with ESL
@@ -44,6 +44,7 @@ Extracted ngspice netlists from the embedded electronics lesson Markdown files.
 - **Lesson 32**: USB ESD edge (0.5 pF vs 10 pF), Ethernet common-mode choke and Bob Smith termination
 - **Lesson 33**: Common-mode filter (CM vs DM), shield pigtail inductance (5 nH vs 50 nH)
 - **Lesson 34**: Capstone 48 V DC link with ESR/ESL ripple, shunt trip chain with RC blanking and latched gate shutdown
+- **Lesson 35**: Capstone dual 3.3 V ORing with TPS2116 switchover/backfeed, USB-C CC sink and D+ 1.5 kΩ vs 10 kΩ, USB 5 V → 3.3 V LDO load step/PTC drop, OLED I²C pull-up 2.2 kΩ vs 4.7 kΩ, encoder/button RC filter 10 nF vs 100 nF
 
 ## Naming convention
 
@@ -55,6 +56,7 @@ Example:
 - `lesson20_lesson-20-5-v-1-a-current-limited-bench-supply-cha.cir`
 - `lesson21_lesson-21-cmti-3-pf-barrier-20-kv-us-common-mode-s.cir`
 - `lesson24_lesson-24-low-side-shunt-window-center-aligned-pwm-d-0-95.cir`
+- `lesson35_lesson-35-dual-3-3-v-oring-with-tps2116-switchover.cir`
 
 ## How to run
 
@@ -75,10 +77,10 @@ done
 
 ## Notes
 
-- All 75 netlists were extracted from complete ```ngspice``` fenced blocks in the lesson Markdown files and match the corresponding `embedded_sim/` benches.
+- All 80 netlists were extracted from complete ```ngspice``` fenced blocks in the lesson Markdown files and match the corresponding `embedded_sim/` benches.
 - Each netlist includes `.control` blocks with analysis commands (`.op`, `.tran`, `.ac`, `.dc`) and `wrdata` directives.
 - Netlists with behavioral sources (`B1`, `B2`, etc.) require ngspice with behavioral source support.
-- Across Lessons 1–34 there are 83 rendered schematic PNGs in `../figures/` and 83 editable aiSPICE `.asc` sources in `../schematics/`; the `.asc` files passed element-level netlist roundtrip checks against their source decks.
+- Across Lessons 1–35 there are 88 rendered schematic PNGs in `../figures/` and 88 editable aiSPICE `.asc` sources in `../schematics/`; the `.asc` files passed element-level netlist roundtrip checks against their source decks.
 
 ## License
 

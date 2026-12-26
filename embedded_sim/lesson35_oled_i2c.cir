@@ -1,0 +1,17 @@
+* Lesson 35: OLED I2C pull-up, 2.2k vs 4.7k at 100 pF
+Vcc vcc 0 DC 3.3
+Rp_fast vcc fast 2.2k
+Cb_fast fast 0 100p
+Rp_slow vcc slow 4.7k
+Cb_slow slow 0 100p
+* Open-drain drivers: control high closes the switch to ground
+Vdrive drive 0 PULSE(0 3.3 1u 1n 1n 5u 10u)
+Sfast fast 0 drive 0 SW
+Sslow slow 0 drive 0 SW
+.model SW SW(Ron=20 Roff=1e9 Vt=1.5 Vh=0.2)
+.control
+tran 1n 12u
+setplot tran1
+wrdata lesson35_oled_i2c.txt v(fast) v(slow)
+.endc
+.end

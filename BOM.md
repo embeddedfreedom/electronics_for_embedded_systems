@@ -190,7 +190,7 @@ Do not buy these for the nine-lesson path:
 - SMPS design parts: power inductors, Schottky diodes, low-ESR capacitor sets, XL4015.
 - Precision parts: REF3033, 0.1% resistors, 10 mΩ shunts, low-drift references.
 - 4-layer PCBs, controlled-impedance test boards, EMC chamber time.
-- The full 34-lesson BOM.
+- The full 35-lesson BOM, including both capstone boards.
 
 If a project later needs one of these, buy it then. The lessons and modules are still available.
 
@@ -340,6 +340,7 @@ Buy only when a project or lesson requires it.
 | Isolation and motors | 21–28 | B0505S, optocouplers, isolated amplifiers, motor drivers, motors, encoders, 12–24 V supply |
 | Industrial communications | 29–33 | RS-485 and CAN modules, termination, USB-UART, Ethernet module |
 | PCB, SI, and EMC | 4, 5, 8, 9, 10 | 4-layer PCB, coax/BNC, controlled-impedance test board, near-field probe, EMC pre-scan |
+| USB-C controller capstone | 20, 32, 35 | STM32F411CEU6 (or known-good F411 board), USB-C 16-pin receptacle, USBLC6-2SC6, AP2112K-3.3, TPS2116, SSD1306 128×64 I²C OLED module, EC11 clickable encoder, tactile buttons, crystal/load caps, 4-layer PCB |
 
 The full course map in `EMBEDDED_PLAN.md` remains the authority for those goals.
 

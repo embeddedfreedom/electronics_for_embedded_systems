@@ -16,7 +16,7 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-**Status:** Lessons 1–34 are written and validated. The current default remains **Path A** (section 11.0), with the nine reference notes for 21–26 and 29–31 written and the 1–20 sourcing audit and index updates complete. Lessons 21–34 have all been delivered as full seven-part lessons with working benches, rendered diagrams, editable schematics, and netlist copies. The full 21–34 map remains below as **Path B** and is complete. The analog slow-burn files (`LESSON1.md`, `LESSON1-17.md`, `LESSON18-25.md`, `LESSON26-33.md`) are kept as reference but are no longer the main path.
+**Status:** Lessons 1–35 are written and validated. The current default remains **Path A** (section 11.0), with the nine reference notes for 21–26 and 29–31 written and the 1–20 sourcing audit and index updates complete. Lessons 21–35 have all been delivered as full seven-part lessons with working benches, rendered diagrams, editable schematics, and netlist copies. The full 21–35 map remains below as **Path B** and is complete. The analog slow-burn files (`LESSON1.md`, `LESSON1-17.md`, `LESSON18-25.md`, `LESSON26-33.md`) are kept as reference but are no longer the main path.
 
 **Scope:** the electronics an embedded/firmware engineer actually touches: the pin, the component, the trace, the connector, the isolation barrier, the power stage, and the motor. The goal is not analog IC design. The goal is to make you dangerous with a schematic, a datasheet, a stackup, a multimeter, an oscilloscope, and a soldering iron.
 
@@ -66,9 +66,9 @@ Each lesson also gets **Traps to avoid** and an **Errata** box where the model o
 
 ## 4. Course map
 
-The course is modular. **Block 2** is the embedded board core: power, MCU support, analog acquisition, actuation, interfaces, and bring-up. **Block 3** adds isolation and motor drive; **Block 4** adds industrial communications and system integration. The capstone combines them.
+The course is modular. **Block 2** is the embedded board core: power, MCU support, analog acquisition, actuation, interfaces, and bring-up. **Block 3** adds isolation and motor drive; **Block 4** adds industrial communications and system integration. The capstones combine them.
 
-The current default, **Path A** (section 11.0), uses Block 2 as its full core and originally started Blocks 3–4 as short reference notes. Lessons 21–34 have since been delivered as full seven-part lessons; **Path B** uses the full map below.
+The current default, **Path A** (section 11.0), uses Block 2 as its full core and originally started Blocks 3–4 as short reference notes. Lessons 21–35 have since been delivered as full seven-part lessons; **Path B** uses the full map below.
 
 ### Delivered — Lessons 1–10
 
@@ -132,6 +132,10 @@ Lessons 29–33 are delivered as full seven-part lessons with benches, figures, 
 ### Capstone — Lesson 34
 
 **Design, lay out, and bring up an isolated MCU-based motor-drive interface** (or an isolated 8-channel data-acquisition board). Requirements, stackup, floorplan, schematic, power input, current sense, gate drive, isolation, trip chain, thermal, test plan, and a fault-injection matrix. Delivered as `EMBEDDED_LESSON34.md`.
+
+### Capstone — Lesson 35
+
+**Design, lay out, and validate a USB-C powered STM32F411CEU6 handheld controller board** with a 4-layer stackup, USB-C CC/USB FS, dual-source 3.3 V ORing with protected SWD debug power, OLED I²C, clickable quadrature encoder, three buttons, schematic, BOM, firmware contract, bring-up tests, and fault-injection matrix. Delivered as `EMBEDDED_LESSON35.md`.
 
 ## 5. Component math map
 
@@ -250,7 +254,7 @@ That is the target of Lessons 1–10 plus `PCB_COMPONENT_MATH.md`. The rest of t
 
 Say **“Embedded Lesson N”** (or a range). The format is fixed; the depth adapts. If a lesson's model or a number is wrong, record it in the errata before changing the netlist. The reference values are a checkpoint, not a substitute for your own run.
 
-Delivered and next batches:
+Delivered batches:
 
 - **Lessons 1–10 — delivered.** Electricity, R/L/C, PCB copper/return, transmission lines/50 Ω, crystals, switches, op-amps/comparators, PDN, stubs/crosstalk, and EMC/ESD/safety/DFM.
 - **Lessons 11–20 — delivered.** Power input/protection, LDOs/references/capacitors, switched-mode supplies/magnetics, MCU minimum system, ADC contract, sensor front ends, current sensing, relays/gate drive, digital interfaces, and bring-up/debug/pre-compliance.
@@ -258,12 +262,13 @@ Delivered and next batches:
 - **Lessons 27–28 — delivered.** Power-stage layout/thermal/current-sense routing, and precharge/braking/DC-link protection (full Path B depth).
 - **Lessons 29–33 — delivered.** Trip logic, UART/RS-485/Modbus, CAN/CAN FD, USB/Ethernet/connectors, and system integration (full Path B depth; reference-track notes 29–31 remain as summaries).
 - **Capstone — Lesson 34 — delivered.** Isolated MCU-based motor-drive interface or isolated DAQ.
+- **Capstone — Lesson 35 — delivered.** USB-C powered STM32F411CEU6 handheld controller board with 4-layer stackup, power ORing, protected SWD debug power, OLED, encoder/buttons, firmware contract, and fault-injection matrix.
 
 ---
 
 ## 10. Learning guide — how to work through the material
 
-The goal is not to finish 34 lessons. The goal is to be able to design, bring up, and debug a board, and to explain why it works. Treat each lesson as a small project, not a chapter to read.
+The goal is not to finish 35 lessons. The goal is to be able to design, bring up, and debug a board, and to explain why it works. Treat each lesson as a small project, not a chapter to read.
 
 If you come from firmware, you are not starting from zero. You already debug timing, state, and interfaces. The new skills are reading a schematic, estimating an analog number, and measuring without lying to yourself. You do not need prior circuit intuition. You need algebra, unit discipline, and the willingness to predict before you measure.
 
@@ -290,7 +295,8 @@ One lesson per week is a good default. A dense lesson (4, 8, 9, 10, 13, 21–27)
 | Board core | 11–20 | 1–2 weeks/lesson | Bring up a rail, clock, reset, ADC, and I²C bus; write a current-limited bring-up plan |
 | Power and motor drive | 21–28 | 1–2 weeks/lesson | Draw an isolated gate drive and a 3-phase power stage; specify dead time, current sense, and fault trip |
 | Industrial I/O and communications | 29–33 | 1 week/lesson | Pass a protocol test and an EMC pre-scan with margin |
-| Capstone | 34 | 4–8 weeks | A reproducible board, firmware, test plan, and fault-injection matrix |
+| Capstone I | 34 | 4–8 weeks | A reproducible isolated motor-drive board, firmware, test plan, and fault-injection matrix |
+| Capstone II | 35 | 4–8 weeks | A reproducible USB-C STM32F411CEU6 handheld controller board, 4-layer stackup, firmware contract, and validation evidence |
 
 Do not binge. Two sessions of 60–90 minutes beat one six-hour session. Start each session by re-deriving the previous lesson's key equation from memory. Alternate theory and lab: never read three lessons without running at least one bench. Every three or four lessons, close the notes and draw the block diagram from memory — source, protection, conversion, load, return path, and the firmware contract — then check it against the lessons.
 
@@ -301,7 +307,7 @@ If time is short, this sequence gives the highest return for a firmware/hardware
 - **Foundations:** Lessons 1, 2, 3, 6, 7, 8.
 - **Board core:** Lessons 11, 12, 14, 15, 17, 19, 20.
 - **Specialize:** motor/power (13, 18, 21–28) or industrial I/O and communications (16, 29–33).
-- **Capstone:** Lesson 34.
+- **Capstone:** Lesson 35 (handheld controller) or Lesson 34 (isolated motor-drive interface).
 
 Do not skip Lesson 3 (return paths), Lesson 14 (MCU minimum system), or Lesson 20 (bring-up). Those prevent the most expensive mistakes. The skipped lessons are still useful; this path is a priority order, not a permanent omission.
 
@@ -332,7 +338,7 @@ A lesson is done when you can, without notes:
 - Name the main trap and the measurement that catches it.
 - Sketch the circuit and the return path.
 
-A block is done when you can draw its architecture and explain its interfaces and failure modes. The capstone is done when someone else can reproduce your board and your test plan.
+A block is done when you can draw its architecture and explain its interfaces and failure modes. Each capstone is done when someone else can reproduce your board and your test plan.
 
 ### 10.7 Traps in the learning process
 
@@ -358,7 +364,7 @@ Adjust to your schedule. The loop matters more than the calendar.
 
 ## 11. Two paths — integration reference and full design
 
-This section defines two routes through the same material. **Path A** is the firmware/integration reference track; **Path B** is the full hardware-design course. Both share Lessons 1–20, and Lessons 21–34 have been delivered as full seven-part lessons. Path A is the current default; Path B is the original full map and is complete. The rest of this section specifies Path A unless it says otherwise.
+This section defines two routes through the same material. **Path A** is the firmware/integration reference track; **Path B** is the full hardware-design course. Both share Lessons 1–20, and Lessons 21–35 have been delivered as full seven-part lessons. Path A is the current default; Path B is the original full map and is complete. The rest of this section specifies Path A unless it says otherwise.
 
 Section 10.3 is the generic minimum for a firmware/hardware integrator. This section is narrower: it assumes firmware is the primary skill and hardware literacy is the supporting skill.
 
@@ -370,14 +376,14 @@ The material can be used at two depths. Both share Lessons 1–20 as full lesson
 |---|---|---|
 | **Audience** | Firmware/integration engineer | Embedded hardware designer |
 | **Lessons 1–20** | Full, seven-part | Full, seven-part |
-| **Lessons 21–34** | Compact reference notes remain for 21–26 and 29–31; full seven-part Lessons 21–34 are delivered and available | Full seven-part lessons, all of 21–34 |
+| **Lessons 21–35** | Compact reference notes remain for 21–26 and 29–31; full seven-part Lessons 21–35 are delivered and available | Full seven-part lessons, all of 21–35 |
 | **Skipped** | None | None |
-| **Depth** | Reference notes plus full Lessons 21–34 with derivations, variants, benches, figures, schematics, and traps | Full derivation, design variants, multiple benches, layout, thermal, EMC, safety |
-| **Artifact** | `EMBEDDED_REFERENCE_21-33.md`, `EMBEDDED_AUDIT.md`, full Lessons 21–34, and the Path A integration board (11.9) | Fourteen full lessons (21–34), including the Lesson 34 capstone |
+| **Depth** | Reference notes plus full Lessons 21–35 with derivations, variants, benches, figures, schematics, and traps | Full derivation, design variants, multiple benches, layout, thermal, EMC, safety |
+| **Artifact** | `EMBEDDED_REFERENCE_21-33.md`, `EMBEDDED_AUDIT.md`, full Lessons 21–35, and the Path A integration board (11.9) | Fifteen full lessons (21–35), including the Lesson 34 motor-drive capstone and Lesson 35 handheld-controller capstone |
 | **What it proves** | Can integrate, configure, and debug the block | Can design, lay out, and own the block |
-| **Work** | Reference batch; complete | Three lesson batches; complete |
+| **Work** | Reference batch; complete | Four lesson batches; complete |
 
-**Path A is the current default.** It was chosen because the target role is firmware/integration, not power or PCB design. It does not delete Path B; the full Lessons 21–34 are delivered and available.
+**Path A is the current default.** It was chosen because the target role is firmware/integration, not power or PCB design. It does not delete Path B; the full Lessons 21–35 are delivered and available.
 
 **Path B is the original full course.** The map in section 4 and the seven-part format in section 2 remain its specification. If the goal changes to board design, choose B. Every reference note has a full seven-part lesson.
 
@@ -387,7 +393,7 @@ The material can be used at two depths. Both share Lessons 1–20 as full lesson
 - Choose **B** when the job is “design the board, choose the power stage, lay it out, and own the thermal, EMC, and safety case.”
 - **Hybrid:** stay on A, then use the full lesson for a block when a real project hits it.
 
-**Status.** Lessons 1–34 are complete. Path A's nine reference notes (21–26, 29–31), twelve mechanism benches, 1–20 sourcing audit, and index updates are written. Lessons 21–34 are delivered as full seven-part lessons with working benches, figures, editable schematics, and netlist copies of their embedded lesson netlists; the reference notes remain available as summaries.
+**Status.** Lessons 1–35 are complete. Path A's nine reference notes (21–26, 29–31), twelve mechanism benches, 1–20 sourcing audit, and index updates are written. Lessons 21–35 are delivered as full seven-part lessons with working benches, figures, editable schematics, and netlist copies of their embedded lesson netlists; the reference notes remain available as summaries.
 
 ### 11.1 Why this is a scope decision, not a reduced standard
 
@@ -425,12 +431,12 @@ Read and simulate these when they appear in a project. Build them only when the 
 ### 11.4 Skip unless the goal changes
 
 - **Lessons 4, 5, 8, 9, 10:** transmission lines, crystals, PDN, signal integrity, and EMC. These are for designing the board, not integrating it.
-- **Path A — Lessons 27, 28, 32, 33:** outside the compact reference track. Full seven-part lessons are delivered in `EMBEDDED_LESSON27.md`–`EMBEDDED_LESSON28.md` and `EMBEDDED_LESSON32.md`–`EMBEDDED_LESSON33.md`; read them when the project needs that block. Lessons 21–26 and 29–31 have both compact reference notes and full lessons.
-- **Path B — all of 21–34:** no skips. Each is a full seven-part lesson, including 27, 28, 32, 33, and 34.
+- **Path A — Lessons 27, 28, 32, 33, 34, 35:** outside the compact reference track. Full seven-part lessons are delivered in `EMBEDDED_LESSON27.md`–`EMBEDDED_LESSON28.md`, `EMBEDDED_LESSON32.md`–`EMBEDDED_LESSON33.md`, and `EMBEDDED_LESSON34.md`–`EMBEDDED_LESSON35.md`; read them when the project needs that block. Lessons 21–26 and 29–31 have both compact reference notes and full lessons.
+- **Path B — all of 21–35:** no skips. Each is a full seven-part lesson, including 27, 28, 32, 33, 34, and 35.
 
 ### 11.5 Capstone for this path
 
-Not Lesson 34. Build one integration board: an MCU carrier or HIL interface with a power input, protected I/O, debug access, connectors, and one real sensor or actuator. Bring it up with the Lesson 20 checklist.
+Not Lesson 34 or 35. Build one integration board: an MCU carrier or HIL interface with a power input, protected I/O, debug access, connectors, and one real sensor or actuator. Bring it up with the Lesson 20 checklist.
 
 Document:
 
@@ -455,7 +461,7 @@ This path is done when you can, without notes:
 - Bring up an MCU and a digital bus, and capture the evidence.
 - Explain one failure you found and how you fixed it.
 
-You do not need to finish 34 lessons for this. The remaining lessons are reference and specialization.
+You do not need to finish 35 lessons for this. The remaining lessons are reference and specialization.
 
 ### 11.7 When to expand
 
@@ -468,7 +474,7 @@ The full course remains the authority for those goals. This section only defines
 
 ### 11.8 What this path does and does not guarantee
 
-Nothing in a course guarantees an outcome. Not nine lessons, not 34, not a degree. What this path can give you is a floor of competence — if you do the benches and the board, not just read the files.
+Nothing in a course guarantees an outcome. Not nine lessons, not 35, not a degree. What this path can give you is a floor of competence — if you do the benches and the board, not just read the files.
 
 **What it should give you**
 
@@ -495,7 +501,7 @@ That is the hardware boundary of firmware. It is enough to sit in a bring-up mee
 
 **The part that matters**
 
-Without the board and the documented bring-up, the lessons are only exposure. The board is what turns “I studied it” into “I did it.” That is why the capstone is part of the path, not an optional extra.
+Without the board and the documented bring-up, the lessons are only exposure. The board is what turns “I studied it” into “I did it.” That is why the capstones are part of the path, not an optional extra.
 
 The strongest guarantee is not “I can design anything.” It is:
 
@@ -731,7 +737,7 @@ These are for the person who lays out the PCB. If the board is already in your h
 - **10** EMC / ESD / safety / DFM design
 - **13** Switched-mode supply design
 - **27** Power-stage layout, thermal, current-sense routing
-- **34** Capstone (designing a board from scratch)
+- **34–35** Capstones (designing a board from scratch)
 
 **Bring-up on ready hardware**
 
@@ -746,19 +752,19 @@ MDCS is proof you can do exactly this: it was firmware, interfaces, timing, and 
 
 ### 11.11 Path B — full design course — complete
 
-**Status:** complete — All 34 lessons delivered as full seven-part lessons with working benches, rendered diagrams, editable schematics, and netlist copies.
+**Status:** complete — All 35 lessons delivered as full seven-part lessons with working benches, rendered diagrams, editable schematics, and netlist copies.
 
 #### Audience
 Embedded hardware designer — the person who designs the board, chooses the power stage, lays it out, and owns the thermal, EMC, and safety case. Path B is the original full course; Path A defers it, not cancels it.
 
 #### Scope
-All 34 lessons, full seven-part format. Path B uses the complete course map in section 4 and the seven-part lesson format in section 2. Nothing is skipped. Path B is Path A plus Blocks 3–4 at full lesson depth, plus the Lesson 34 capstone.
+All 35 lessons, full seven-part format. Path B uses the complete course map in section 4 and the seven-part lesson format in section 2. Nothing is skipped. Path B is Path A plus Blocks 3–4 at full lesson depth, plus the Lesson 34 and Lesson 35 capstones.
 
 #### Lessons 1–20
 Full, seven-part lessons — identical to Path A. These are delivered and validated (sections 4 and 9).
 
-#### Lessons 21–34
-Full seven-part lessons for all of 21–34, none skipped:
+#### Lessons 21–35
+Full seven-part lessons for all of 21–35, none skipped:
 
 | Lesson | Block | Topic | What it buys |
 |---|---|---|---|
@@ -787,11 +793,21 @@ Full capstone: isolated MCU-based motor-drive interface or isolated DAQ. A repro
 - Test plan and fault-injection matrix documented.
 - Another engineer must be able to reproduce the board and the test plan.
 
+#### Lesson 35 — capstone
+Full capstone: USB-C powered STM32F411CEU6 handheld controller board. A reproducible 4-layer board with USB-C 5 V sink/data, dual-source 3.3 V power ORing with protected SWD debug power, OLED I²C, clickable quadrature encoder, three user buttons, firmware contract, bring-up plan, and fault-injection matrix.
+
+**Capstone scope:**
+- STM32F411CEU6 UFQFPN48 minimum system, 8 MHz HSE → 96 MHz SYSCLK / 48 MHz USB, exposed-pad ground/thermal vias, VCAP_1 decoupling.
+- USB-C 16-pin receptacle with independent CC1/CC2 5.1 kΩ Rd, USBLC6-2SC6 ESD, 500 mA PPTC + TVS, AP2112K-3.3, and TPS2116 automatic power mux with protected 3.3 V-only SWD header.
+- 0.96 in 128 × 64 SSD1306 I²C OLED header, 2.2 kΩ pull-ups, clickable EC11-style encoder below the OLED, two buttons left, one right, test points, and M3 mounting holes on an 80 × 55 mm 4-layer stackup.
+- Five validated capstone benches: power OR/switchover/back-feed, USB-C CC and D+ attach, LDO load step/PTC drop, OLED I²C rise time, and encoder/button RC filtering.
+- Firmware contract (USB device, OLED, encoder/buttons, VBUS sense, reset/boot, watchdog), bring-up tests T0–T11, fault-injection matrix, BOM, and layout handoff checklist.
+
 #### Depth
 Full derivation, design variants, multiple benches, layout, thermal, EMC, safety. Path B does not defer to reference notes; each lesson is a complete design treatment with hand calculations, simulation, and bench verification.
 
 #### Artifact
-Fourteen full lessons (21–34), including the Lesson 34 capstone board, firmware, test plan, and fault-injection matrix.
+Fifteen full lessons (21–35), including the Lesson 34 isolated motor-drive capstone and the Lesson 35 USB-C STM32F411CEU6 handheld-controller capstone board, firmware, test plan, and fault-injection matrix.
 
 #### What it proves
 Can design, lay out, and own the block — power stage, gate drive, motor drive, isolation, industrial communications, thermal, EMC, and safety case.
@@ -800,13 +816,14 @@ Can design, lay out, and own the block — power stage, gate drive, motor drive,
 Choose B when the job is "design the board, choose the power stage, lay it out, and own the thermal, EMC, and safety case."
 
 #### Work
-All three lesson batches beyond Path A are complete:
+All four lesson batches beyond Path A are complete:
 1. Lessons 21–28 (power and motor drive block) — all delivered.
 2. Lessons 29–33 (industrial I/O and communications block) — all delivered; reference-track notes 29–31 remain as summaries alongside full-lesson upgrades.
 3. Lesson 34 capstone — delivered.
+4. Lesson 35 capstone — delivered.
 
 #### Delivery status
-All 14 lessons (21–34) are delivered as full seven-part lessons with working benches, figures, editable schematics, and netlist copies. Reference-track notes 29–31 remain available as summaries alongside their full-lesson upgrades.
+All 15 lessons (21–35) are delivered as full seven-part lessons with working benches, figures, editable schematics, and netlist copies. Reference-track notes 29–31 remain available as summaries alongside their full-lesson upgrades.
 
 #### Completion criteria (Path B)
 A Path B lesson is done when you can, without notes:
@@ -817,7 +834,7 @@ A Path B lesson is done when you can, without notes:
 - Sketch the circuit and the return path.
 - Produce a layout sketch or checklist for the block, including creepage, clearance, thermal path, and return path where applicable.
 
-A block is done when you can draw its architecture and explain its interfaces and failure modes. The capstone is done when someone else can reproduce your board and your test plan.
+A block is done when you can draw its architecture and explain its interfaces and failure modes. Each capstone is done when someone else can reproduce your board and your test plan.
 
 #### What Path B gives and does not give
 

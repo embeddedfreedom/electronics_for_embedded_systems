@@ -1,6 +1,6 @@
-# Embedded Lessons 1–34 — ngspice Benches
+# Embedded Lessons 1–35 — ngspice Benches
 
-All netlists are written for **ngspice 36** and use the lesson or reference-track models described in the text. Run from this directory so the `wrdata` files land here. Lessons 21–34 are full seven-part lessons; their benches and expected values are below, and the compact reference-track benches remain at the end.
+All netlists are written for **ngspice 36** and use the lesson or reference-track models described in the text. Run from this directory so the `wrdata` files land here. Lessons 21–35 are full seven-part lessons; their benches and expected values are below, and the compact reference-track benches remain at the end.
 
 ## Lesson 1
 
@@ -582,6 +582,24 @@ Expected:
 - `lesson34_dc_link.txt`: bus ranges 47.477–48.130 V (0.652 V p-p overall); late-window (250–300 µs) mean 47.75393 V, p-p 0.5520988 V; bulk node b2 p-p only 0.0896 V. `i(Vbat)` min −10.451 A, max 2.594 A. File has three vectors: `time, v(bus), time, i(Vbat), time, v(b2)` → columns 1, 3, 5.
 - `lesson34_trip_chain.txt`: amplifier max 3.0 V, filter max 3.0 V, comparator max 3.3 V, gate max 10 V, latch max 3.3125 V. Amplifier crosses 1.5 V (30 A) at 15.0 µs; filter crosses at 15.9975 µs; comparator goes high on the 16.00244 µs sample; gate falls on the 16.10244 µs sample; latch holds 3.3114 V at 50 µs after the fault clears at 42 µs. File has five vectors: `time, amp, time, filt, time, cmp, time, gate, time, latch` → columns 1, 3, 5, 7, 9.
 
+## Lesson 35
+
+```bash
+ngspice -b lesson35_power_or.cir
+ngspice -b lesson35_usb_c.cir
+ngspice -b lesson35_ldo.cir
+ngspice -b lesson35_oled_i2c.cir
+ngspice -b lesson35_encoder_debounce.cir
+```
+
+Expected:
+
+- `lesson35_power_or.txt`: `vout` min 3.2772002 V at 139.925 µs, max 3.3962 V at t = 0; at 100 µs 3.3772 V, 101 µs 3.3608781 V, 105 µs 3.3136504 V, 110 µs 3.2834024 V, 120 µs 3.2773975 V; 100–120 µs range 3.2773975–3.3772 V. On SWD return, 200–202 µs gives 3.2962–3.3454711 V and 373.018 mA peak SWD inrush. At 300–301 µs the USB branch reverse current is −1.61378 nA min; with both sources off at 400–401 µs the largest reverse current is −3.3962 nA min. At 450 µs `vout` decays to 3.2962218 V. File has five vectors: `time, vout, time, vusb, time, vswd, time, i(Vsen_u), time, i(Vsen_w)` → columns 1, 3, 5, 7, 9. Behavioral ideal-diode model with 40 mΩ switches, not a vendor TPS2116 model.
+- `lesson35_usb_c.txt`: CC1 final 0.417348609 V, CC2 0 V; CC1 10–90% rise 102.614 ns. Good 1.5 kΩ D+ final 2.99602372 V, 10–90% fall 168.470 ns, 30–70% fall 64.956 ns. Bad 10 kΩ D+ final 1.97831195 V, 10–90% fall 732.654 ns, 30–70% fall 282.522 ns. Both D+ nodes are near 3.3 V before host attach at 10 µs. File has four vectors: `time, v(cc1), time, v(cc2), time, v(dpc_good), time, v(dpc_bad)` → columns 1, 3, 5, 7.
+- `lesson35_ldo.txt`: baseline `v(out)` 3.31677383 V; minimum 3.29573663 V at 203.3 µs (21.0372 mV droop); maximum 3.33817228 V at 704.1 µs (21.39845 mV overshoot); settled back to baseline by about 800 µs. `v(vin)` baseline 4.98982457 V, minimum 4.9218215 V at 211.3 µs, steady 120 mA 4.93906872 V. Output mean 450–700 µs 3.31599979 V. `i(Vvbus)` min −156.357 mA, max −0.17617 mA; baseline −20.35086 mA, steady 120 mA −121.86239 mA. File has four vectors: `time, v(out), time, v(vin), time, v(vbus), time, i(Vvbus)` → columns 1, 3, 5, 7. Behavioral Lesson 12 PNP LDO, not an AP2112K model.
+- `lesson35_oled_i2c.txt`: 2.2 kΩ branch 30–70% rise 186.405 ns, 10–90% 483.387 ns, 70–30% fall 1.732 ns (70–30% of 3.3 V; 1.691 ns with actual endpoints). 4.7 kΩ branch 30–70% rise 398.228 ns, 10–90% 1032.691 ns, 70–30% fall 1.720 ns (1.701 ns with actual endpoints). File has two vectors: `time, v(fast), time, v(slow)` → columns 1, 3.
+- `lesson35_encoder_debounce.txt`: raw 10 crossings at 1.00222, 1.20328, 1.40222, 1.60327, 1.80222, 5.00328, 5.20222, 5.40327, 5.60222, 5.80327 ms; 10 nF encoder 10 crossings at 1.00223, 1.26327, 1.40222, 1.66326, 1.80222, 5.06327, 5.20222, 5.46326, 5.60222, 5.86326 ms, bounce peak 2.851 V, 10–90% 0.219729 ms; 100 nF button 2 crossings at 1.00231 and 6.4087 ms, bounce peak 0.597 V, 10–90% 2.197291 ms. Raw/encoder minima −0.0047 / −0.2456 V are grid/ideal-switch artifacts. File has three vectors: `time, v(raw), time, v(enc), time, v(btn)` → columns 1, 3, 5.
+
 ## Reference track 21–33
 
 These benches support `EMBEDDED_REFERENCE_21-33.md` (notes for 21–26 and 29–31). They use the same conventions: run from this directory, read the `.log`, and compare the data file. The models are teaching models, not vendor models.
@@ -639,3 +657,4 @@ ngspice 36 does not support `i(Iload)` for a current source or `i(Sswitch)` insi
 - Lesson 18's gate-edge data files are large (about 5–12 MB). Use a fixed 0.1 ns step and extract the 10–90% times in Python.
 - Lesson 19's I²C rise time is 30–70%, not 10–90%. The SPI bench uses a lossless 50 Ω line with a 2 ns delay.
 - Lesson 20's switching-current mean must be time-weighted. Use `np.trapz` or a uniform resample; the edge breakpoints bias a simple `mean()`.
+- Lesson 35's five benches are behavioral teaching models: an ideal-diode OR with 40 mΩ switches (not a TPS2116 vendor model), an ideal USB-C source/branch, the Lesson 12 PNP LDO (not an AP2112K), ideal open-drain I²C drivers, and an ideal bounce switch. Use them for scale and failure modes, then measure the real parts. Batch-mode exit code 1 is normal for `.control` decks; inspect the `.log` and `.txt`.

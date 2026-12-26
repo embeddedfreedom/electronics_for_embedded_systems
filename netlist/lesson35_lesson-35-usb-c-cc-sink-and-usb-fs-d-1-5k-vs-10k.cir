@@ -1,0 +1,30 @@
+* Lesson 35: USB-C CC sink and USB FS D+ 1.5k vs 10k
+* CC1: source Rp 56 kOhm to VBUS (default USB power) and board Rd 5.1 kOhm.
+* CC2: board Rd 5.1 kOhm only (passive cable connects one CC wire).
+* D+: 1.5 kOhm (correct) vs 10 kOhm (wrong) pull-up to 3.3 V, 22 ohm series,
+* 55.5 pF cable/ESD/connector load; host 15 kOhm pulldown applied at 10 us.
+Vvbus vbus 0 PULSE(0 5 5u 1n 1n 100u 200u)
+Rp cc1 vbus 56k
+Rd1 cc1 0 5.1k
+Ccc1 cc1 0 10p
+Rd2 cc2 0 5.1k
+Ccc2 cc2 0 10p
+V3v3 v3 0 DC 3.3
+Rpu_good v3 dp_good 1.5k
+Rser_good dp_good dpc_good 22
+Cgood dpc_good 0 55.5p
+Rpu_bad v3 dp_bad 10k
+Rser_bad dp_bad dpc_bad 22
+Cbad dpc_bad 0 55.5p
+Vhost en 0 PULSE(0 3.3 10u 10n 10n 100u 200u)
+Rhost_good dpc_good host_good 15k
+Shost_good host_good 0 en 0 SW_HOST
+Rhost_bad dpc_bad host_bad 15k
+Shost_bad host_bad 0 en 0 SW_HOST
+.model SW_HOST SW(Ron=1 Roff=1G Vt=1.5 Vh=0)
+.control
+tran 0.005u 30u
+setplot tran1
+wrdata lesson35_usb_c.txt v(cc1) v(cc2) v(dpc_good) v(dpc_bad)
+.endc
+.end

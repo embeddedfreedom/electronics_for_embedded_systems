@@ -1,0 +1,30 @@
+* Lesson 35: dual 3.3 V ORing with TPS2116, switchover, backfeed
+* Behavioral ideal-diode OR: higher source supplies load through 40 mOhm,
+* reverse current blocked. Both sources present at t=0: SWD 3.40 V > USB 3.30 V.
+* 100-101 us: SWD falls to 3.20 V; 200-201 us: SWD returns to 3.40 V;
+* 300-301 us: USB unplugged; 400-401 us: SWD unplugged.
+* Load: 20 mA baseline, steps to 120 mA at 40, 250 us; returns 20 mA at 140, 350 us.
+Vusb usbsrc 0 PWL(0 3.3 300u 3.3 301u 0)
+Rusb usbsrc usb 0.15
+Cusb usb 0 4.7u
+Vswd swdsrc 0 PWL(0 3.4 100u 3.4 101u 3.2 200u 3.2 201u 3.4 400u 3.4 401u 0)
+Rswd swdsrc swd 0.15
+Cswd swd 0 1u
+* TPS2116 auto switchover/ideal-diode behavioral equivalent: 40 mOhm Ron
+Vsen_u usb usb_ch 0
+Bdu udiff 0 V = v(usb)-v(vout)
+S1 usb_ch vout udiff 0 SW_OR
+Vsen_w swd swd_ch 0
+Bdw wdiff 0 V = v(swd)-v(vout)
+S2 swd_ch vout wdiff 0 SW_OR
+.model SW_OR SW(Ron=0.04 Roff=1G Vt=0 Vh=0)
+Cout vout out_esr 10u
+Resr out_esr 0 0.05
+Cbyp vout 0 100n
+Iload vout 0 PWL(0 20m 40u 20m 41u 120m 140u 120m 141u 20m 250u 20m 251u 120m 350u 120m 351u 20m)
+.control
+tran 0.05u 450u
+setplot tran1
+wrdata lesson35_power_or.txt v(vout) v(usb) v(swd) i(Vsen_u) i(Vsen_w)
+.endc
+.end

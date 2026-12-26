@@ -22,7 +22,7 @@ This folder is the new embedded/PCB course. The target is an embedded hardware e
 
 | File | What it is |
 |---|---|
-| `EMBEDDED_PLAN.md` | Full course map through Lesson 34, plus the PCB playbook, safety rules, learning guide, the Path A/Path B split, and the nine-lesson firmware/integration path. |
+| `EMBEDDED_PLAN.md` | Full course map through Lesson 35, plus the PCB playbook, safety rules, learning guide, the Path A/Path B split, and the nine-lesson firmware/integration path. |
 | `EMBEDDED_LESSON1.md` | The analog reality of a digital pin: Ohm's law, dividers, Thevenin, logic margins, LED and ADC examples. |
 | `EMBEDDED_LESSON2.md` | R, L, C, impedance, RC/RL, rise time, bandwidth, decoupling, ESL. |
 | `EMBEDDED_LESSON3.md` | PCB copper, current capacity, thermal, return paths, ground bounce, loop inductance. |
@@ -57,16 +57,17 @@ This folder is the new embedded/PCB course. The target is an embedded hardware e
 | `EMBEDDED_LESSON32.md` | USB, Ethernet, and connector design: impedance, magnetics, ESD, shielding, and the return path through connectors. |
 | `EMBEDDED_LESSON33.md` | System integration: grounding, shielding, filters, EMC, bring-up: make the whole board quiet, testable, and debuggable. |
 | `EMBEDDED_LESSON34.md` | Capstone: isolated MCU-based motor-drive interface — requirements, schematic, power input, current sense, gate drive, isolation, trip chain, thermal, test plan, fault-injection matrix. |
+| `EMBEDDED_LESSON35.md` | Capstone: USB-C powered STM32F411CEU6 handheld controller board — 4-layer stackup, schematic, BOM, power ORing, USB-C/USB FS, OLED I²C, encoder/buttons, firmware contract, bring-up tests, fault-injection matrix. |
 | `PCB_COMPONENT_MATH.md` | Formula card for resistors, capacitors, inductors, diodes, transistors, op-amps, crystals, LDOs, converters, isolation, transmission lines, thermal, fuses, traces, vias. |
 | `BOM.md` | Firmware-boundary parts and sourcing guide: two buying waves, modules, substitutions, counterfeit checks, budgets, a per-lesson build map, and later specialization options. |
 | `EMBEDDED_REFERENCE_21-33.md` | Reference track for the nine specialization notes (21, 22, 23, 24, 25, 26, 29, 30, 31): isolation, gate drive, motor drives, trip logic, RS-485, and CAN, with a track map and bench index. |
 | `EMBEDDED_AUDIT.md` | Lessons 1–20 practicality and sourcing audit: lifecycle status, Asia sources, substitutes, do-not-substitute table, counterfeit checks, and budget validation. Does not replace `BOM.md`. |
 | `SCHEMATIC_CONVERSION.md` | aiSPICE netlist-to-schematic-to-PNG conversion procedure and roundtrip verification notes. |
 | `NETWORK_AND_LINES_THEORY.md` | Network and transmission-line prerequisite reference. |
-| `embedded_sim/` | 141 validated ngspice netlists total: Lessons 1–34 plus the twelve reference-track benches. Each `.cir` writes data files and a `.log`; expected values are in `embedded_sim/README.md`. |
-| `netlist/` | 75 standalone `.cir` files extracted from the lesson netlist blocks, with the same naming and run conventions. |
-| `figures/` | 83 rendered schematic PNGs embedded after selected lesson netlists, covering all Lessons 21–34 benches. |
-| `schematics/` | 83 editable aiSPICE `.asc` circuit sources corresponding to the rendered schematic PNGs. |
+| `embedded_sim/` | 146 validated ngspice netlists total: Lessons 1–35 plus the twelve reference-track benches. Each `.cir` writes data files and a `.log`; expected values are in `embedded_sim/README.md`. |
+| `netlist/` | 80 standalone `.cir` files extracted from the lesson netlist blocks, with the same naming and run conventions. |
+| `figures/` | 88 rendered schematic PNGs embedded after selected lesson netlists, covering all Lessons 21–35 benches. |
+| `schematics/` | 88 editable aiSPICE `.asc` circuit sources corresponding to the rendered schematic PNGs. |
 
 ## Run the simulations
 
@@ -116,9 +117,14 @@ ngspice -b lesson33_cm_filter.cir
 ngspice -b lesson33_shield_pigtail.cir
 ngspice -b lesson34_dc_link.cir
 ngspice -b lesson34_trip_chain.cir
+ngspice -b lesson35_power_or.cir
+ngspice -b lesson35_usb_c.cir
+ngspice -b lesson35_ldo.cir
+ngspice -b lesson35_oled_i2c.cir
+ngspice -b lesson35_encoder_debounce.cir
 ```
 
-Lessons 21–26 also include variant benches (`lesson21_cmti_*.cir`, `lesson21_leakage*.cir`, `lesson21_isolator_*.cir`, `lesson22_bootstrap.cir`, `lesson23_brake.cir`, `lesson23_coast.cir`, `lesson24_shunt_10.cir`, `lesson25_current_rise.cir`, `lesson26_encoder_open.cir`). Lessons 27–34 list all their benches above, including variants (hot loop with 2 nH vs 20 nH bus, precharge vs direct inrush, desat vs trip, 2-term vs 1-term CAN termination, 0.5 pF vs 10 pF USB ESD, choke vs plain Bob Smith, 5 nH vs 50 nH pigtail, DC link vs trip chain). Commands and expected values for every bench are in `embedded_sim/README.md`.
+Lessons 21–26 also include variant benches (`lesson21_cmti_*.cir`, `lesson21_leakage*.cir`, `lesson21_isolator_*.cir`, `lesson22_bootstrap.cir`, `lesson23_brake.cir`, `lesson23_coast.cir`, `lesson24_shunt_10.cir`, `lesson25_current_rise.cir`, `lesson26_encoder_open.cir`). Lessons 27–34 list all their benches above, including variants (hot loop with 2 nH vs 20 nH bus, precharge vs direct inrush, desat vs trip, 2-term vs 1-term CAN termination, 0.5 pF vs 10 pF USB ESD, choke vs plain Bob Smith, 5 nH vs 50 nH pigtail, DC link vs trip chain). Lesson 35 adds the five capstone benches above (power ORing, USB-C/D+, LDO/PTC, OLED I²C, encoder/button RC). Commands and expected values for every bench are in `embedded_sim/README.md`.
 
 Or run every netlist:
 
@@ -218,7 +224,7 @@ The reference-track benches use the same convention; their expected values are i
 | 26 | Terminated RS-422 line | Far-end peak 5.721 V, settles ≈4.545 V |
 | 26 | Unterminated RS-422 line | Far-end peak 10.310 V with sustained ringing |
 
-### Lessons 27–34
+### Lessons 27–35
 
 | Lesson | Check | Reference |
 |---|---|---|
@@ -230,16 +236,21 @@ The reference-track benches use the same convention; their expected values are i
 | 32 | USB ESD edge / Bob Smith resonance | 276 ps rise (0.5 pF) vs 726 ps rise (10 pF); choke+Bob Smith peak 5.076 (+14.11 dB) at 501 kHz |
 | 33 | CM filter / shield pigtail | CM 0.0397 (−28 dB) at 100 kHz, 0.000121 (−78 dB) at 10 MHz; 5 nH pigtail 3.14 mV at 100 kHz, 3.14 V at 100 MHz |
 | 34 | DC-link ripple / shunt trip chain | Bus 47.48–48.13 V (0.652 V p-p); 30 A trip, gate off at 16.10 µs, latch holds at 50 µs |
+| 35 | Power ORing, switchover, back-feed | Min 3.2772002 V, max 3.3962 V; 200–202 µs inrush 373.018 mA; reverse current −1.6/−3.4 nA |
+| 35 | USB-C CC and D+ attach | CC1 0.417348609 V, 10–90% 102.614 ns; good D+ 2.99602372 V / 168.470 ns; bad 10 kΩ 1.97831195 V / 732.654 ns |
+| 35 | LDO load step and PTC | Baseline 3.31677383 V; 21.0372 mV droop at 203.3 µs; 21.39845 mV overshoot at 704.1 µs; Vin min 4.9218215 V |
+| 35 | OLED I²C pull-up | 2.2 kΩ 30–70% rise 186.405 ns / 10–90% 483.387 ns; 4.7 kΩ 398.228 ns / 1032.691 ns |
+| 35 | Encoder/button RC | 10 nF: 10 crossings, 2.851 V bounce; 100 nF: 2 crossings, 0.597 V bounce; 10–90% 0.219729 / 2.197291 ms |
 
 ## Current status
 
-Lessons 1–34 are written and their netlists are validated with ngspice 36 at 27 °C. Lessons 1–20 complete the embedded board core (Block 2). Lessons 21–34 are full seven-part lessons covering isolation, gate drive, brushed DC, BLDC/PMSM, steppers, position feedback, power-stage layout, precharge/braking, trip logic, UART/RS-485/Modbus, CAN/CAN FD, USB/Ethernet/connectors, system integration, and the capstone, each with working benches, rendered diagrams, editable schematics, and netlist copies. The compact reference notes in `EMBEDDED_REFERENCE_21-33.md` remain available as summaries.
+Lessons 1–35 are written and their netlists are validated with ngspice 36 at 27 °C. Lessons 1–20 complete the embedded board core (Block 2). Lessons 21–35 are full seven-part lessons covering isolation, gate drive, brushed DC, BLDC/PMSM, steppers, position feedback, power-stage layout, precharge/braking, trip logic, UART/RS-485/Modbus, CAN/CAN FD, USB/Ethernet/connectors, system integration, the isolated motor-drive capstone, and the USB-C STM32F411CEU6 handheld-controller capstone, each with working benches, rendered diagrams, editable schematics, and netlist copies. The compact reference notes in `EMBEDDED_REFERENCE_21-33.md` remain available as summaries.
 
 The delivered lesson batches in `EMBEDDED_PLAN.md` are:
 
 - **Lessons 27–28** — power-stage layout/thermal/current-sense routing, and precharge/braking (full Path B lessons, delivered).
 - **Lessons 29–31** — trip logic, UART/RS-485/Modbus, and CAN/CAN FD (full seven-part lessons, delivered; reference-track notes remain as summaries).
-- **Lessons 32–34** — USB/Ethernet/connectors, system integration, and the capstone (full seven-part lessons, delivered).
+- **Lessons 32–35** — USB/Ethernet/connectors, system integration, the motor-drive capstone, and the handheld-controller capstone (full seven-part lessons, delivered).
 
 ## Path A vs Path B
 
@@ -249,20 +260,20 @@ The delivered lesson batches in `EMBEDDED_PLAN.md` are:
 |---|---|---|
 | Audience | Firmware/integration engineer | Embedded hardware designer |
 | Lessons 1–20 | Full, seven-part | Full, seven-part |
-| Lessons 21–34 | Compact reference notes remain for 21–26 and 29–31; full seven-part Lessons 21–34 are delivered and available | Full seven-part lessons, all 21–34 |
+| Lessons 21–35 | Compact reference notes remain for 21–26 and 29–31; full seven-part Lessons 21–35 are delivered and available | Full seven-part lessons, all 21–35 |
 | Skipped | None | None |
-| Artifact | Reference track, audit, full Lessons 21–34, and the Path A integration board | Fourteen full lessons (21–34), including the Lesson 34 capstone |
+| Artifact | Reference track, audit, full Lessons 21–35, and the Path A integration board | Fifteen full lessons (21–35), including the Lesson 34 motor-drive capstone and Lesson 35 handheld-controller capstone |
 
-Choose A for “make the firmware work on this board”; choose B for “design the board and own layout, thermal, EMC, and safety.” Path A does not delete Path B; the full Lessons 21–34 are delivered and available when a project needs that block.
+Choose A for “make the firmware work on this board”; choose B for “design the board and own layout, thermal, EMC, and safety.” Path A does not delete Path B; the full Lessons 21–35 are delivered and available when a project needs that block.
 
 ## Reference track 21–33
 
-Path A keeps Lessons 1–20 as the full seven-part core. `EMBEDDED_REFERENCE_21-33.md` holds the nine compact reference notes for **21, 22, 23, 24, 25, 26, 29, 30, 31**; the filename and track label are retained from the original Plan. Every lesson **21–34** also has a full seven-part lesson (`EMBEDDED_LESSON21.md`–`EMBEDDED_LESSON34.md`) with worked benches, rendered diagrams, editable schematics, and netlist copies. The closing section of `EMBEDDED_REFERENCE_21-33.md` explains when to use the full lesson instead of a note.
+Path A keeps Lessons 1–20 as the full seven-part core. `EMBEDDED_REFERENCE_21-33.md` holds the nine compact reference notes for **21, 22, 23, 24, 25, 26, 29, 30, 31**; the filename and track label are retained from the original Plan. Every lesson **21–35** also has a full seven-part lesson (`EMBEDDED_LESSON21.md`–`EMBEDDED_LESSON35.md`) with worked benches, rendered diagrams, editable schematics, and netlist copies. The closing section of `EMBEDDED_REFERENCE_21-33.md` explains when to use the full lesson instead of a note.
 
-The reference track's twelve mechanism decks in six topic areas are in `embedded_sim/`: isolation (4), dead time (2), shunt window (2), trip blanking (1), RS-485 bias (1), and CAN termination (2). Full Lessons 21–34 add 43 validated lesson benches (25 for 21–26 and 18 for 27–34) with `.log`/`.txt` outputs. The values are checkpoints, not production guarantees.
+The reference track's twelve mechanism decks in six topic areas are in `embedded_sim/`: isolation (4), dead time (2), shunt window (2), trip blanking (1), RS-485 bias (1), and CAN termination (2). Full Lessons 21–35 add 48 validated lesson benches (25 for 21–26 and 23 for 27–35) with `.log`/`.txt` outputs. The values are checkpoints, not production guarantees.
 
 The 1–20 practicality and sourcing audit is in `EMBEDDED_AUDIT.md`; it does not replace `BOM.md`.
 
-The firmware/integration path in section 11 is an additional study scope; it does not remove Lessons 21–34 from the course.
+The firmware/integration path in section 11 is an additional study scope; it does not remove Lessons 21–35 from the course.
 
 The course map in `EMBEDDED_PLAN.md` is the authority; this file is the index.

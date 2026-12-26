@@ -1,0 +1,27 @@
+* Lesson 35: USB 5 V to 3.3 V LDO load step, PTC drop
+* Behavioral Lesson 12 PNP LDO model, 3.3 V rail; Rptc lumps PTC and wiring.
+Vvbus vbus 0 DC 5
+Rptc vbus vin 0.5
+Cin vin 0 4.7u
+Cinv vin 0 100n
+Vref vref 0 DC 1.2
+* Behavioral error amplifier and PNP pass transistor (Lesson 12 model)
+G1 0 ea fb vref 10m
+R1 ea 0 100k
+C1 ea 0 1n
+E2 eb 0 ea 0 1
+Rb eb base 100
+Q1 out base vin 2N3906
+.model 2N3906 PNP(Is=1.1f Xti=3 Eg=1.11 Vaf=75 Bf=180 Ne=1.5 Ise=1.1f Ikf=80m Xtb=1.5 Br=4 Nc=2 Isc=0 Ikr=0 Rc=0.5 Cjc=9p Mjc=0.4 Vjc=0.75 Fc=0.5 Cje=25p Mje=0.4 Vje=0.75 Tr=100n Tf=500p Itf=0.5 Vtf=4 Xtf=2 Rb=10)
+R2 out fb 10k
+R3 fb 0 5.7k
+Cout out nc 10u
+Resr nc 0 0.1
+Cbyp out 0 100n
+Iload out 0 PULSE(20m 120m 200u 1u 1u 500u 1.5m)
+.control
+tran 0.2u 1.5m
+setplot tran1
+wrdata lesson35_ldo.txt v(out) v(vin) v(vbus) i(Vvbus)
+.endc
+.end

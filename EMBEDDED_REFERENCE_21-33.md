@@ -16,9 +16,9 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-**Status:** reference notes for a firmware/integration engineer. These are compact summaries for the nine notes in 21–26 and 29–31; the full seven-part design lessons for every lesson 21–34 are in `EMBEDDED_LESSON21.md`–`EMBEDDED_LESSON34.md`. The filename and track label 21–33 are retained from the original Plan. Each note is 3–5 pages: one real reference circuit, the datasheet contract, one hand calculation, the firmware-visible behavior, a bench where it clarifies a mechanism, a bring-up checklist, traps, and numericals.
+**Status:** reference notes for a firmware/integration engineer. These are compact summaries for the nine notes in 21–26 and 29–31; the full seven-part design lessons for every lesson 21–35 are in `EMBEDDED_LESSON21.md`–`EMBEDDED_LESSON35.md`. The filename and track label 21–33 are retained from the original Plan. Each note is 3–5 pages: one real reference circuit, the datasheet contract, one hand calculation, the firmware-visible behavior, a bench where it clarifies a mechanism, a bring-up checklist, traps, and numericals.
 
-**Why this track exists.** Lessons 1–20 are the core. Lessons 21–34 are specialization: isolation, motor drive, and industrial communications. A firmware engineer needs to read, configure, and debug these blocks, not design them from scratch. The full design treatment is in `EMBEDDED_LESSON21.md`–`EMBEDDED_LESSON34.md` and `EMBEDDED_PLAN.md` for anyone who moves into hardware design.
+**Why this track exists.** Lessons 1–20 are the core. Lessons 21–35 are specialization: isolation, motor drive, industrial communications, and two capstones (isolated motor-drive interface and USB-C STM32F411CEU6 handheld controller). A firmware engineer needs to read, configure, and debug these blocks, not design them from scratch. The full design treatment is in `EMBEDDED_LESSON21.md`–`EMBEDDED_LESSON35.md` and `EMBEDDED_PLAN.md` for anyone who moves into hardware design.
 
 **How to use it.** Read the note when the board in front of you has the block. Do the numericals. Run the bench if you have ngspice. Do not buy the parts until a project needs them.
 
@@ -1376,7 +1376,7 @@ Use the full lesson when one of these is true:
 2. The product is safety-critical or certified. Then the creepage, clearance, isolation lifetime, and fault response need the full treatment and a reviewer.
 3. The off-the-shelf module does not exist or does not meet the requirement. Then you are doing power design, and the note is not enough.
 
-If none of those is true, the note plus the datasheet plus the bench is the right depth. Full seven-part lessons are available for every lesson 21–34 (`EMBEDDED_LESSON21.md`–`EMBEDDED_LESSON34.md`); the nine notes in this file remain compact summaries.
+If none of those is true, the note plus the datasheet plus the bench is the right depth. Full seven-part lessons are available for every lesson 21–35 (`EMBEDDED_LESSON21.md`–`EMBEDDED_LESSON35.md`); the nine notes in this file remain compact summaries.
 
 ### Part selection summary
 
@@ -1413,7 +1413,7 @@ If none of those is true, the note plus the datasheet plus the bench is the righ
 | `ref31_can_2term.cir` | Matched CAN termination | 1.162 V peak, 1.000 V at 80 ns |
 | `ref31_can_1term.cir` | One termination | 1.552 V peak, 1.336 V at 80 ns |
 
-The numbers are checkpoints, not guarantees. Run the bench, read the log, and compare the shape before comparing the last digit. Full Lessons 21–34 add validated benches with figures, editable schematics, and netlist copies; see `EMBEDDED_LESSON21.md` through `EMBEDDED_LESSON34.md` and `embedded_sim/README.md`.
+The numbers are checkpoints, not guarantees. Run the bench, read the log, and compare the shape before comparing the last digit. Full Lessons 21–35 add validated benches with figures, editable schematics, and netlist copies; see `EMBEDDED_LESSON21.md` through `EMBEDDED_LESSON35.md` and `embedded_sim/README.md`.
 
 ### A last word on scope
 

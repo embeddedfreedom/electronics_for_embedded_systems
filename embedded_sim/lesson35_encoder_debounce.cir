@@ -1,0 +1,22 @@
+* Lesson 35: encoder/button RC filter, 10 nF vs 100 nF
+* Same contact bounce on three branches: raw (100 pF), encoder (10 nF), button (100 nF)
+Vcc vcc 0 DC 3.3
+Rpu_raw vcc raw 10k
+Craw raw 0 100p
+Sraw raw 0 vb 0 SWB
+Rpu_enc vcc enc 10k
+Cenc enc 0 10n
+Senc enc 0 vb 0 SWB
+Rpu_btn vcc btn 10k
+Cbtn btn 0 100n
+Sbtn btn 0 vb 0 SWB
+.model SWB SW(Ron=1 Roff=1G Vt=1.5 Vh=0)
+* Press at 1 ms, 200 us open/closed bounces, final closed at 1.8 ms;
+* release at 5 ms, 200 us bounces, final open at 5.8 ms.
+Vbounce vb 0 PWL(0 0 1m 0 1.005m 3.3 1.2m 3.3 1.205m 0 1.4m 0 1.405m 3.3 1.6m 3.3 1.605m 0 1.8m 0 1.805m 3.3 5m 3.3 5.005m 0 5.2m 0 5.205m 3.3 5.4m 3.3 5.405m 0 5.6m 0 5.605m 3.3 5.8m 3.3 5.805m 0 10m 0)
+.control
+tran 0.5u 10m
+setplot tran1
+wrdata lesson35_encoder_debounce.txt v(raw) v(enc) v(btn)
+.endc
+.end
