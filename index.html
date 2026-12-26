@@ -1,0 +1,2797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electronics for Embedded Systems — Curated Circuit &amp; Simulation Atlas</title>
+    <meta name="description" content="A standalone 35-lesson curated set of embedded systems electronics circuits, aiSPICE schematics, and validated ngspice 36 simulations covering foundations, board core, isolation, motor drives, industrial I/O, EMC, and two full capstones.">
+    <meta name="author" content="Diptopal Basu">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23155e4b'/%3E%3Cpath d='M6 20h7l3-8 4 12 3-4h3' fill='none' stroke='%23f6f4ee' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='6' cy='20' r='2.2' fill='%23d98a3c'/%3E%3Ccircle cx='26' cy='20' r='2.2' fill='%23d98a3c'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --paper: #f6f4ee;
+            --paper-deep: #ece8dc;
+            --card: #fffdf8;
+            --plate-head: #f2eee5;
+            --ink: #171a1f;
+            --ink-soft: #3f4650;
+            --muted: #636b76;
+            --rule: #d9d3c5;
+            --rule-strong: #bdb5a2;
+            --emerald: #155e4b;
+            --emerald-dark: #0e4436;
+            --emerald-tint: #e7f1ed;
+            --copper: #b4651d;
+            --copper-dark: #8e4c12;
+            --copper-tint: #f8eee3;
+            --footer-bg: #18201d;
+            --footer-ink: #e8e5dc;
+            --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            --radius: 4px;
+            --shadow-plate: 0 2px 10px rgba(23, 26, 31, 0.05);
+            --shadow-lift: 0 10px 26px rgba(23, 26, 31, 0.10);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-body);
+            color: var(--ink);
+            background-color: var(--paper);
+            background-image:
+                radial-gradient(rgba(23, 26, 31, 0.11) 1px, transparent 1px),
+                linear-gradient(to right, rgba(21, 94, 75, 0.028) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(21, 94, 75, 0.028) 1px, transparent 1px);
+            background-size: 22px 22px, 110px 110px, 110px 110px;
+            line-height: 1.58;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: var(--emerald);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--emerald-dark);
+            text-decoration: underline;
+        }
+
+        code, pre {
+            font-family: var(--font-mono);
+        }
+
+        .container {
+            width: min(1240px, 92%);
+            margin: 0 auto;
+        }
+
+        /* ── Top Band ── */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            background: rgba(246, 244, 238, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--rule-strong);
+        }
+
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            min-height: 62px;
+            padding: 8px 0;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--ink);
+            text-decoration: none;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+        }
+
+        .brand:hover {
+            text-decoration: none;
+            color: var(--emerald);
+        }
+
+        .brand-mark {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--ink-soft);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 6px 10px;
+            border-radius: var(--radius);
+            border: 1px solid transparent;
+            transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            background: var(--paper-deep);
+            color: var(--ink);
+            border-color: var(--rule);
+            text-decoration: none;
+        }
+
+        .nav-links .nav-gh {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border-color: var(--ink);
+            color: var(--ink);
+            background: var(--card);
+            margin-left: 4px;
+            font-weight: 600;
+        }
+
+        .nav-links .nav-gh:hover {
+            background: var(--ink);
+            color: var(--paper);
+            border-color: var(--ink);
+        }
+
+        /* ── Hero ── */
+        .hero {
+            padding: 48px 0 36px;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+            gap: 36px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--copper-dark);
+            background: var(--copper-tint);
+            border: 1px solid rgba(180, 101, 29, 0.35);
+            padding: 4px 10px;
+            border-radius: var(--radius);
+            margin-bottom: 18px;
+        }
+
+        .eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--emerald);
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 3.8vw, 3.1rem);
+            line-height: 1.09;
+            letter-spacing: -0.025em;
+            margin: 0 0 18px;
+            color: var(--ink);
+        }
+
+        .hero h1 span {
+            color: var(--emerald);
+        }
+
+        .hero-lead {
+            font-size: 1.03rem;
+            color: var(--ink-soft);
+            max-width: 56ch;
+            margin: 0 0 26px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: var(--radius);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: var(--emerald);
+            color: #fff;
+            border-color: var(--emerald-dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--emerald-dark);
+            color: #fff;
+        }
+
+        .btn-outline {
+            background: var(--card);
+            color: var(--ink);
+            border-color: var(--rule-strong);
+        }
+
+        .btn-outline:hover {
+            background: var(--paper-deep);
+            color: var(--ink);
+            border-color: var(--ink);
+        }
+
+        .hero-note {
+            margin: 18px 0 0;
+            font-family: var(--font-mono);
+            font-size: 0.73rem;
+            color: var(--muted);
+        }
+
+        /* ── Schematic Plate Frame ── */
+        .plate {
+            background: #ffffff;
+            border: 1px solid var(--rule-strong);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-plate);
+            position: relative;
+        }
+
+        .plate-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 7px 12px;
+            background: var(--plate-head);
+            border-bottom: 1px solid var(--rule);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--ink-soft);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .plate-id {
+            color: var(--emerald);
+            font-weight: 600;
+        }
+
+        .plate-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            border: 0;
+            background: #ffffff;
+            cursor: zoom-in;
+            text-align: center;
+            transition: background 0.15s ease;
+        }
+
+        .plate-btn:hover {
+            background: #faf9f5;
+        }
+
+        .plate-btn img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .plate-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 9px 12px;
+            background: #fbf9f4;
+            border-top: 1px solid var(--rule);
+            font-family: var(--font-mono);
+            font-size: 0.71rem;
+            color: var(--ink-soft);
+        }
+
+        .plate-foot strong {
+            color: var(--copper-dark);
+        }
+
+        /* ── Metrics Strip ── */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            margin-top: 34px;
+            background: var(--card);
+            border: 1px solid var(--rule-strong);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .metric {
+            padding: 16px 18px;
+            border-right: 1px solid var(--rule);
+        }
+
+        .metric:last-child {
+            border-right: none;
+        }
+
+        .metric-val {
+            font-family: var(--font-display);
+            font-size: 1.65rem;
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--emerald);
+        }
+
+        .metric-lbl {
+            margin-top: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.69rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+        }
+
+        /* ── Generic Sections ── */
+        .section {
+            padding: 52px 0;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .section-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 26px;
+        }
+
+        .section-tag {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--copper);
+            margin: 0 0 6px;
+        }
+
+        .section h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            margin: 0;
+            color: var(--ink);
+        }
+
+        .section-desc {
+            max-width: 60ch;
+            color: var(--ink-soft);
+            font-size: 0.94rem;
+            margin: 6px 0 0;
+        }
+
+        /* ── Philosophy 3-up ── */
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .pillar {
+            background: var(--card);
+            border: 1px solid var(--rule);
+            border-top: 3px solid var(--emerald);
+            border-radius: var(--radius);
+            padding: 22px;
+        }
+
+        .pillar.copper {
+            border-top-color: var(--copper);
+        }
+
+        .pillar-num {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--copper-dark);
+            letter-spacing: 0.06em;
+            margin-bottom: 8px;
+        }
+
+        .pillar h3 {
+            font-family: var(--font-display);
+            font-size: 1.12rem;
+            margin: 0 0 8px;
+            color: var(--ink);
+        }
+
+        .pillar p {
+            margin: 0;
+            font-size: 0.91rem;
+            color: var(--ink-soft);
+        }
+
+        /* ── Featured Plates Gallery ── */
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .featured-card {
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lift);
+        }
+
+        .featured-card .plate-btn {
+            height: 205px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .featured-card .plate-btn img {
+            max-height: 100%;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .featured-meta {
+            padding: 12px 14px;
+            border-top: 1px solid var(--rule);
+            background: #fbf9f4;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .featured-title {
+            font-family: var(--font-display);
+            font-size: 0.98rem;
+            font-weight: 600;
+            margin: 0;
+            color: var(--ink);
+        }
+
+        .featured-caption {
+            margin: 4px 0 0;
+            font-size: 0.82rem;
+            color: var(--ink-soft);
+            line-height: 1.45;
+        }
+
+        .featured-val {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--copper-dark);
+            background: var(--copper-tint);
+            border: 1px solid rgba(180, 101, 29, 0.28);
+            padding: 3px 8px;
+            border-radius: 3px;
+            display: inline-block;
+            align-self: flex-start;
+        }
+
+        /* ── Circuit Atlas Controls ── */
+        .atlas-controls {
+            background: var(--card);
+            border: 1px solid var(--rule-strong);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .track-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tab-btn {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            padding: 7px 12px;
+            border: 1px solid var(--rule-strong);
+            background: var(--paper);
+            color: var(--ink-soft);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--emerald);
+            color: var(--emerald);
+        }
+
+        .tab-btn.active {
+            background: var(--emerald);
+            border-color: var(--emerald-dark);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .filter-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .search-wrap {
+            flex: 1 1 280px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 8px 12px 8px 34px;
+            border: 1px solid var(--rule-strong);
+            border-radius: var(--radius);
+            background: #fff;
+            color: var(--ink);
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--emerald);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            pointer-events: none;
+        }
+
+        .path-pills {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .pill-btn {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            padding: 6px 10px;
+            border: 1px solid var(--rule);
+            background: var(--paper);
+            color: var(--ink-soft);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+
+        .pill-btn:hover {
+            border-color: var(--copper);
+            color: var(--copper-dark);
+        }
+
+        .pill-btn.active {
+            background: var(--copper-tint);
+            border-color: var(--copper);
+            color: var(--copper-dark);
+            font-weight: 600;
+        }
+
+        .atlas-status {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            font-family: var(--font-mono);
+            font-size: 0.73rem;
+            color: var(--muted);
+        }
+
+        .status-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .mini-btn {
+            font-family: var(--font-mono);
+            font-size: 0.69rem;
+            padding: 4px 9px;
+            border: 1px solid var(--rule-strong);
+            background: var(--card);
+            color: var(--ink-soft);
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .mini-btn:hover {
+            border-color: var(--ink);
+            color: var(--ink);
+        }
+
+        /* ── Accordion Lesson Items ── */
+        .atlas-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .lesson-card {
+            background: var(--card);
+            border: 1px solid var(--rule);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: border-color 0.15s ease;
+        }
+
+        .lesson-card.open {
+            border-color: var(--emerald);
+            box-shadow: var(--shadow-plate);
+        }
+
+        .lesson-summary {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 54px minmax(0, 1fr) auto 24px;
+            gap: 14px;
+            align-items: center;
+            padding: 13px 16px;
+            background: transparent;
+            border: 0;
+            text-align: left;
+            cursor: pointer;
+            color: inherit;
+            font: inherit;
+        }
+
+        .lesson-summary:hover {
+            background: #faf7f0;
+        }
+
+        .lesson-num {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--emerald);
+            background: var(--emerald-tint);
+            border: 1px solid rgba(21, 94, 75, 0.25);
+            border-radius: 3px;
+            text-align: center;
+            padding: 5px 0;
+        }
+
+        .lesson-num.capstone {
+            color: var(--copper-dark);
+            background: var(--copper-tint);
+            border-color: rgba(180, 101, 29, 0.35);
+        }
+
+        .lesson-main {
+            min-width: 0;
+        }
+
+        .lesson-title {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin: 0;
+            line-height: 1.25;
+        }
+
+        .lesson-q {
+            margin: 3px 0 0;
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.38;
+        }
+
+        .lesson-badges {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .badge {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 3px 7px;
+            border-radius: 3px;
+            border: 1px solid var(--rule);
+            background: var(--paper);
+            color: var(--ink-soft);
+            white-space: nowrap;
+        }
+
+        .badge-emerald {
+            background: var(--emerald-tint);
+            border-color: rgba(21, 94, 75, 0.28);
+            color: var(--emerald);
+        }
+
+        .badge-copper {
+            background: var(--copper-tint);
+            border-color: rgba(180, 101, 29, 0.32);
+            color: var(--copper-dark);
+        }
+
+        .chevron {
+            width: 18px;
+            height: 18px;
+            color: var(--muted);
+            transition: transform 0.18s ease, color 0.15s ease;
+            justify-self: center;
+        }
+
+        .lesson-card.open .chevron {
+            transform: rotate(180deg);
+            color: var(--emerald);
+        }
+
+        .lesson-body {
+            display: none;
+            padding: 16px 18px 20px;
+            border-top: 1px solid var(--rule);
+            background: #fbf9f4;
+        }
+
+        .lesson-card.open .lesson-body {
+            display: block;
+        }
+
+        .body-section-label {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--muted);
+            margin: 0 0 8px;
+        }
+
+        .checkpoint-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .cp-item {
+            background: #fff;
+            border: 1px solid var(--rule);
+            border-left: 3px solid var(--copper);
+            border-radius: 3px;
+            padding: 8px 10px;
+        }
+
+        .cp-label {
+            font-size: 0.74rem;
+            color: var(--muted);
+            line-height: 1.3;
+        }
+
+        .cp-val {
+            font-family: var(--font-mono);
+            font-size: 0.79rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-top: 2px;
+        }
+
+        .plate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .mini-plate {
+            background: #fff;
+            border: 1px solid var(--rule-strong);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mini-plate-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 8px;
+            background: var(--plate-head);
+            border-bottom: 1px solid var(--rule);
+            font-family: var(--font-mono);
+            font-size: 0.63rem;
+            color: var(--emerald);
+            font-weight: 600;
+        }
+
+        .mini-plate-btn {
+            border: 0;
+            background: #fff;
+            padding: 8px;
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-in;
+            width: 100%;
+        }
+
+        .mini-plate-btn:hover {
+            background: #faf9f5;
+        }
+
+        .mini-plate-btn img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .mini-plate-cap {
+            padding: 6px 8px;
+            font-size: 0.74rem;
+            color: var(--ink-soft);
+            border-top: 1px solid var(--rule);
+            background: #fdfcf9;
+            line-height: 1.32;
+            flex: 1;
+        }
+
+        .mini-plate-links {
+            padding: 4px 8px 6px;
+            background: #fdfcf9;
+            font-family: var(--font-mono);
+            font-size: 0.64rem;
+            display: flex;
+            gap: 10px;
+        }
+
+        .lesson-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px dashed var(--rule-strong);
+        }
+
+        .file-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 5px 9px;
+            border-radius: 3px;
+            border: 1px solid var(--rule-strong);
+            background: #fff;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .file-chip:hover {
+            border-color: var(--emerald);
+            color: var(--emerald);
+            text-decoration: none;
+        }
+
+        .file-chip.primary {
+            background: var(--emerald);
+            border-color: var(--emerald-dark);
+            color: #fff;
+        }
+
+        .file-chip.primary:hover {
+            background: var(--emerald-dark);
+            color: #fff;
+        }
+
+        .empty-state {
+            padding: 36px 20px;
+            text-align: center;
+            background: var(--card);
+            border: 1px dashed var(--rule-strong);
+            border-radius: var(--radius);
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        /* ── Learning Paths ── */
+        .paths-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .path-card {
+            background: var(--card);
+            border: 1px solid var(--rule-strong);
+            border-top: 4px solid var(--emerald);
+            border-radius: var(--radius);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .path-card.path-b {
+            border-top-color: var(--copper);
+        }
+
+        .path-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.28rem;
+            margin: 0;
+        }
+
+        .path-quote {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--emerald);
+            background: var(--emerald-tint);
+            padding: 7px 10px;
+            border-radius: 3px;
+            margin: 0;
+        }
+
+        .path-b .path-quote {
+            color: var(--copper-dark);
+            background: var(--copper-tint);
+        }
+
+        .path-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.87rem;
+        }
+
+        .path-table td {
+            padding: 8px 4px;
+            border-bottom: 1px solid var(--rule);
+            vertical-align: top;
+        }
+
+        .path-table td:first-child {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--muted);
+            width: 120px;
+            padding-right: 12px;
+        }
+
+        .path-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ── Capstones ── */
+        .capstone-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 20px;
+        }
+
+        .capstone-card {
+            background: var(--card);
+            border: 1px solid var(--rule-strong);
+            border-left: 5px solid var(--copper);
+            border-radius: var(--radius);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .capstone-card.l35 {
+            border-left-color: var(--emerald);
+        }
+
+        .capstone-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            margin: 0;
+            line-height: 1.22;
+        }
+
+        .capstone-card p {
+            margin: 0;
+            font-size: 0.89rem;
+            color: var(--ink-soft);
+        }
+
+        .capstone-thumbs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            gap: 8px;
+        }
+
+        .cap-thumb {
+            background: #fff;
+            border: 1px solid var(--rule);
+            border-radius: 3px;
+            padding: 6px;
+            cursor: zoom-in;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            text-align: left;
+            transition: border-color 0.14s ease;
+        }
+
+        .cap-thumb:hover {
+            border-color: var(--emerald);
+        }
+
+        .cap-thumb img {
+            width: 100%;
+            height: 82px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .cap-thumb span {
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            color: var(--ink-soft);
+            line-height: 1.25;
+        }
+
+        /* ── Terminal / Run Locally ── */
+        .run-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 20px;
+            margin-bottom: 26px;
+        }
+
+        .code-panel {
+            background: #1a211e;
+            color: #e6ebe8;
+            border: 1px solid #2b3632;
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .code-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 14px;
+            background: #121715;
+            border-bottom: 1px solid #2b3632;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: #9cb0a7;
+        }
+
+        .copy-btn {
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            padding: 3px 9px;
+            border: 1px solid #40524b;
+            background: transparent;
+            color: #d7e3dd;
+            border-radius: 3px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .copy-btn:hover {
+            background: var(--emerald);
+            border-color: var(--emerald);
+            color: #fff;
+        }
+
+        .code-panel pre {
+            margin: 0;
+            padding: 14px 16px;
+            font-size: 0.77rem;
+            line-height: 1.62;
+            overflow-x: auto;
+            color: #edf2ef;
+        }
+
+        .code-panel .cmt {
+            color: #82a396;
+        }
+
+        /* ── Docs Library ── */
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .doc-card {
+            background: var(--card);
+            border: 1px solid var(--rule);
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            color: inherit;
+            text-decoration: none;
+            transition: border-color 0.14s ease, transform 0.14s ease;
+        }
+
+        .doc-card:hover {
+            border-color: var(--emerald);
+            transform: translateY(-1px);
+            text-decoration: none;
+        }
+
+        .doc-name {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--emerald);
+        }
+
+        .doc-desc {
+            font-size: 0.82rem;
+            color: var(--ink-soft);
+            line-height: 1.4;
+        }
+
+        /* ── Footer ── */
+        footer {
+            background: var(--footer-bg);
+            color: var(--footer-ink);
+            border-top: 4px solid var(--copper);
+            padding: 36px 0;
+            margin-top: 20px;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-title {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 0 0 6px;
+            color: #fff;
+        }
+
+        .footer-copy {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: #b4c0ba;
+            margin: 0 0 6px;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .footer-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--footer-ink);
+            border: 1px solid #3c4d46;
+            padding: 7px 12px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .footer-links a:hover {
+            background: var(--emerald);
+            border-color: var(--emerald);
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .footer-links a.footer-donate {
+            background: var(--copper);
+            border-color: var(--copper);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .footer-links a.footer-donate:hover {
+            background: var(--copper-dark);
+            border-color: var(--copper-dark);
+            color: #fff;
+        }
+
+        /* ── Lightbox Modal ── */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(18, 22, 20, 0.86);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lb-dialog {
+            width: min(1040px, 100%);
+            max-height: 92vh;
+            background: var(--card);
+            border: 1px solid var(--rule-strong);
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        .lb-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 16px;
+            background: var(--plate-head);
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .lb-kicker {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--emerald);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .lb-title {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin: 2px 0 0;
+        }
+
+        .lb-close {
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--rule-strong);
+            background: #fff;
+            color: var(--ink);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1.15rem;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .lb-close:hover {
+            background: var(--ink);
+            color: #fff;
+        }
+
+        .lb-stage {
+            position: relative;
+            background: #fff;
+            padding: 18px 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 260px;
+            max-height: 64vh;
+            overflow: auto;
+        }
+
+        .lb-stage img {
+            max-width: 100%;
+            max-height: 58vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .lb-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--rule-strong);
+            background: rgba(246, 244, 238, 0.94);
+            color: var(--ink);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lb-nav:hover {
+            background: var(--emerald);
+            border-color: var(--emerald);
+            color: #fff;
+        }
+
+        .lb-prev { left: 10px; }
+        .lb-next { right: 10px; }
+
+        .lb-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 10px 16px;
+            background: #fbf9f4;
+            border-top: 1px solid var(--rule);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--ink-soft);
+        }
+
+        .lb-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .lb-counter {
+            color: var(--muted);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .capstone-grid { grid-template-columns: 1fr; }
+            .run-grid { grid-template-columns: 1fr; }
+            .docs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .metric:nth-child(3) { border-right: none; }
+            .metric:nth-child(1),
+            .metric:nth-child(2),
+            .metric:nth-child(3) { border-bottom: 1px solid var(--rule); }
+        }
+
+        @media (max-width: 768px) {
+            .topbar-inner { flex-direction: column; align-items: flex-start; gap: 8px; padding: 10px 0; }
+            .nav-links { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+            .nav-links a { white-space: nowrap; }
+            .pillars, .paths-grid, .featured-grid, .docs-grid { grid-template-columns: 1fr; }
+            .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .metric { border-right: 1px solid var(--rule) !important; border-bottom: 1px solid var(--rule) !important; }
+            .metric:nth-child(even) { border-right: none !important; }
+            .metric:last-child { grid-column: span 2; border-right: none !important; border-bottom: none !important; }
+            .lesson-summary { grid-template-columns: 46px minmax(0, 1fr) 22px; gap: 10px; padding: 12px; }
+            .lesson-badges { display: none; }
+            .lb-stage { padding: 14px 44px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── Standalone Top Band ── -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="#overview">
+                <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect width="32" height="32" rx="4" fill="#155e4b"/>
+                    <path d="M5 20h7l3-8 4 12 3-4h5" fill="none" stroke="#f6f4ee" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="5" cy="20" r="2.2" fill="#d98a3c"/>
+                    <circle cx="27" cy="20" r="2.2" fill="#d98a3c"/>
+                </svg>
+                <span>Electronics for Embedded Systems</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Page sections">
+                <a href="#overview">Overview</a>
+                <a href="#featured">Plates</a>
+                <a href="#atlas">Circuit Atlas</a>
+                <a href="#paths">Paths</a>
+                <a href="#capstones">Capstones</a>
+                <a href="#run">Run Locally</a>
+                <a class="nav-gh" href="https://github.com/embeddedfreedom" target="_blank" rel="noopener noreferrer">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.04.57 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+                    </svg>
+                    GitHub
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ── Hero ── -->
+        <section id="overview" class="hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <div>
+                        <div class="eyebrow">
+                            <span class="eyebrow-dot"></span>
+                            Standalone Circuit Monograph · ngspice 36 @ 27 °C
+                        </div>
+                        <h1>Learn embedded electronics at the <span>schematic</span>, not the black box.</h1>
+                        <p class="hero-lead">
+                            A curated, simulation-verified progression of 35 lessons built for embedded engineers who need to design, lay out, bring up, and debug mixed-signal MCU boards—from GPIO logic margins and ground bounce to isolation, motor drives, RS-485/CAN, EMC, and two complete capstone designs.
+                        </p>
+                        <div class="hero-actions">
+                            <a class="btn btn-primary" href="#atlas">Browse the 35-Lesson Atlas</a>
+                            <a class="btn btn-outline" href="#run">Run in ngspice</a>
+                        </div>
+                        <p class="hero-note">
+                            Click any schematic plate to inspect full resolution · All links use local relative paths
+                        </p>
+                    </div>
+
+                    <figure class="plate" style="margin:0;">
+                        <div class="plate-head">
+                            <span class="plate-id">FIG 13.1 · BUCK CONVERTER</span>
+                            <span>lesson13_buck.cir</span>
+                        </div>
+                        <button class="plate-btn js-open-plate" type="button"
+                            data-src="figures/lesson-13-open-loop-24-v-to-5-v-buck-500-khz-2-a.png"
+                            data-kicker="Lesson 13 · Switched-Mode Supplies"
+                            data-title="Open-loop 24 V to 5 V Buck (500 kHz, 2 A)"
+                            data-note="Vout = 5.0757 V · Ripple = 16.8 mV · Peak current = 2.448 A (2.2 µH variant: 3.79 A ripple)"
+                            data-asc="schematics/lesson-13-open-loop-24-v-to-5-v-buck-500-khz-2-a.asc"
+                            data-cir="embedded_sim/lesson13_buck.cir"
+                            data-md="lessons/EMBEDDED_LESSON13.md">
+                            <img src="figures/lesson-13-open-loop-24-v-to-5-v-buck-500-khz-2-a.png" alt="Open-loop 24 V to 5 V buck converter schematic at 500 kHz">
+                        </button>
+                        <figcaption class="plate-foot">
+                            <span><strong>Vout:</strong> 5.0757 V</span>
+                            <span><strong>Ripple:</strong> 16.8 mV</span>
+                            <span><strong>Ipk:</strong> 2.448 A</span>
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <div class="metrics" aria-label="Repository inventory">
+                    <div class="metric">
+                        <div class="metric-val">35</div>
+                        <div class="metric-lbl">Full Lessons</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-val">146</div>
+                        <div class="metric-lbl">ngspice Netlists</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-val">88</div>
+                        <div class="metric-lbl">Schematic Plates</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-val">88</div>
+                        <div class="metric-lbl">Editable .asc Files</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-val">2</div>
+                        <div class="metric-lbl">Board Capstones</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Philosophy ── -->
+        <section class="section">
+            <div class="container">
+                <div class="pillars">
+                    <article class="pillar">
+                        <div class="pillar-num">01 / FIRST-PRINCIPLES MATH</div>
+                        <h3>Start with physics and datasheets</h3>
+                        <p>Every circuit begins with Ohm's law, parasitics, ESR/ESL, thermal limits, and real datasheet constraints—not hand-waved rules of thumb. Companion formula sheets live in <a href="lessons/PCB_COMPONENT_MATH.md"><code>lessons/PCB_COMPONENT_MATH.md</code></a>.</p>
+                    </article>
+                    <article class="pillar copper">
+                        <div class="pillar-num">02 / VALIDATED SIMULATION</div>
+                        <h3>Numbers you can reproduce</h3>
+                        <p>All 146 netlists in <a href="embedded_sim/"><code>embedded_sim/</code></a> are validated with ngspice 36 at 27 °C. Every lesson lists exact checkpoints—rise times, anti-resonance peaks, trip delays, and ripple—so you can verify every change.</p>
+                    </article>
+                    <article class="pillar">
+                        <div class="pillar-num">03 / PCB &amp; FAULT REALITY</div>
+                        <h3>Design for what goes wrong</h3>
+                        <p>Inductive flyback, ESD loop inductance, hot-loop ringing, missing dead time, probe loading, and reverse polarity are modeled side-by-side against their fixes—so students see failure modes before ordering copper.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Featured Plates ── -->
+        <section id="featured" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <p class="section-tag">Signature Comparisons</p>
+                        <h2>Six “Aha!” Schematic Plates</h2>
+                        <p class="section-desc">Representative benches spanning pin-level basics through high-speed ESD and power-stage layout. Click any plate to enlarge and jump to its schematic source.</p>
+                    </div>
+                </div>
+
+                <div class="featured-grid" id="featuredGrid"></div>
+            </div>
+        </section>
+
+        <!-- ── Interactive 35-Lesson Circuit Atlas ── -->
+        <section id="atlas" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <p class="section-tag">Complete Curriculum · Lessons 1–35</p>
+                        <h2>Interactive Circuit Atlas</h2>
+                        <p class="section-desc">Filter by track, study path, or keyword. Expand any lesson to view reference ngspice checkpoints, every rendered schematic plate, editable <code>.asc</code> sources, and runnable <code>.cir</code> netlists.</p>
+                    </div>
+                </div>
+
+                <div class="atlas-controls">
+                    <div class="track-tabs" role="tablist" aria-label="Course tracks">
+                        <button class="tab-btn active" type="button" data-track="all">All (35)</button>
+                        <button class="tab-btn" type="button" data-track="foundations">Foundations (1–10)</button>
+                        <button class="tab-btn" type="button" data-track="core">Board Core (11–20)</button>
+                        <button class="tab-btn" type="button" data-track="motor">Isolation &amp; Motor (21–28)</button>
+                        <button class="tab-btn" type="button" data-track="io">Industrial I/O &amp; EMC (29–33)</button>
+                        <button class="tab-btn" type="button" data-track="capstone">Capstones (34–35)</button>
+                    </div>
+
+                    <div class="filter-row">
+                        <div class="search-wrap">
+                            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.3-4.3"></path>
+                            </svg>
+                            <input id="atlasSearch" class="search-input" type="search" placeholder="Search topic, part, or failure mode (e.g. MOSFET, I2C, CAN, shunt, ESD, USB-C)…">
+                        </div>
+                        <div class="path-pills" aria-label="Study path filter">
+                            <button class="pill-btn active" type="button" data-path="all">All Paths</button>
+                            <button class="pill-btn" type="button" data-path="A">Path A · Core &amp; Ref</button>
+                            <button class="pill-btn" type="button" data-path="B">Path B · Full Design</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="atlas-status">
+                    <span id="atlasCount">Showing 35 of 35 lessons · 88 schematic plates</span>
+                    <div class="status-actions">
+                        <button class="mini-btn" type="button" id="expandAllBtn">Expand visible</button>
+                        <button class="mini-btn" type="button" id="collapseAllBtn">Collapse all</button>
+                    </div>
+                </div>
+
+                <div id="atlasList" class="atlas-list"></div>
+            </div>
+        </section>
+
+        <!-- ── Study Paths ── -->
+        <section id="paths" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <p class="section-tag">How to Use the Course</p>
+                        <h2>Two Paths Through the Same Circuits</h2>
+                        <p class="section-desc">Defined in <a href="lessons/EMBEDDED_PLAN.md"><code>lessons/EMBEDDED_PLAN.md</code></a> §11.0. Nothing is skipped or deleted—choose the depth your current board demands.</p>
+                    </div>
+                </div>
+
+                <div class="paths-grid">
+                    <article class="path-card">
+                        <div class="badge badge-emerald" style="align-self:flex-start;">Default · Path A</div>
+                        <h3>Integration Reference</h3>
+                        <p class="path-quote">“Make the firmware work reliably on this board.”</p>
+                        <table class="path-table">
+                            <tr><td>Audience</td><td>Firmware &amp; systems integration engineer</td></tr>
+                            <tr><td>Lessons 1–20</td><td>Full seven-part embedded board core</td></tr>
+                            <tr><td>Lessons 21–33</td><td>Compact notes in <a href="lessons/EMBEDDED_REFERENCE_21-33.md"><code>lessons/EMBEDDED_REFERENCE_21-33.md</code></a> for 9 key topics (21–26, 29–31), backed by 12 mechanism decks in <code>embedded_sim/</code></td></tr>
+                            <tr><td>Sourcing Audit</td><td><a href="lessons/EMBEDDED_AUDIT.md"><code>lessons/EMBEDDED_AUDIT.md</code></a> + <a href="netlist/BOM.md"><code>netlist/BOM.md</code></a> for Lessons 1–20 parts and counterfeits</td></tr>
+                        </table>
+                    </article>
+
+                    <article class="path-card path-b">
+                        <div class="badge badge-copper" style="align-self:flex-start;">Full Track · Path B</div>
+                        <h3>Full Hardware Design Course</h3>
+                        <p class="path-quote">“Design the board and own layout, thermal, EMC, and safety.”</p>
+                        <table class="path-table">
+                            <tr><td>Audience</td><td>Embedded hardware &amp; PCB design engineer</td></tr>
+                            <tr><td>Lessons 1–20</td><td>Full seven-part embedded board core</td></tr>
+                            <tr><td>Lessons 21–33</td><td>All 13 specialization lessons delivered in full with benches, PNG plates, and editable <code>.asc</code> schematics</td></tr>
+                            <tr><td>Capstones</td><td>Lesson 34 (isolated motor-drive interface) and Lesson 35 (USB-C STM32F411CEU6 handheld controller)</td></tr>
+                        </table>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Capstones ── -->
+        <section id="capstones" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <p class="section-tag">Putting It All Together</p>
+                        <h2>Capstone Designs</h2>
+                        <p class="section-desc">Two complete end-to-end systems integrating stackup, protection, sensing, simulation benches, bring-up plans, and fault-injection matrices.</p>
+                    </div>
+                </div>
+
+                <div class="capstone-grid">
+                    <article class="capstone-card">
+                        <div class="badge badge-copper" style="align-self:flex-start;">Lesson 34 · Motor Drive</div>
+                        <h3>Isolated MCU-Based Motor-Drive Interface</h3>
+                        <p>Requirements, schematic, power input, Kelvin current sensing, gate drive, galvanic isolation, hardware trip chain, thermal budget, test plan, and fault-injection matrix.</p>
+                        <div class="capstone-thumbs" id="cap34Thumbs"></div>
+                        <div class="lesson-links" style="border-top:none; padding-top:4px;">
+                            <a class="file-chip primary" href="lessons/EMBEDDED_LESSON34.md">Read EMBEDDED_LESSON34.md</a>
+                            <a class="file-chip" href="embedded_sim/lesson34_dc_link.cir">lesson34_dc_link.cir</a>
+                            <a class="file-chip" href="embedded_sim/lesson34_trip_chain.cir">lesson34_trip_chain.cir</a>
+                        </div>
+                    </article>
+
+                    <article class="capstone-card l35">
+                        <div class="badge badge-emerald" style="align-self:flex-start;">Lesson 35 · Handheld MCU</div>
+                        <h3>USB-C Powered STM32F411CEU6 Handheld Controller</h3>
+                        <p>4-layer stackup, dual-source 3.3 V ORing with TPS2116, protected SWD power, USB-C CC &amp; FS D+ attach, LDO/PTC transient check, OLED I²C pull-ups, and encoder/button RC debounce.</p>
+                        <div class="capstone-thumbs" id="cap35Thumbs"></div>
+                        <div class="lesson-links" style="border-top:none; padding-top:4px;">
+                            <a class="file-chip primary" href="lessons/EMBEDDED_LESSON35.md">Read EMBEDDED_LESSON35.md</a>
+                            <a class="file-chip" href="embedded_sim/lesson35_power_or.cir">lesson35_power_or.cir</a>
+                            <a class="file-chip" href="embedded_sim/lesson35_usb_c.cir">lesson35_usb_c.cir</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Run Locally + Companion Docs ── -->
+        <section id="run" class="section" style="border-bottom:none;">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <p class="section-tag">Workbench Setup</p>
+                        <h2>Run the Simulations &amp; Reference Library</h2>
+                        <p class="section-desc">Every netlist runs headless in batch mode with <code>ngspice -b</code>, writing data outputs and a <code>.log</code> file. Expected checkpoints are listed in <a href="embedded_sim/README.md"><code>embedded_sim/README.md</code></a>.</p>
+                    </div>
+                </div>
+
+                <div class="run-grid">
+                    <div class="code-panel">
+                        <div class="code-head">
+                            <span>Run selected benches (ngspice 36)</span>
+                            <button class="copy-btn" type="button" data-copy="cmdSingle">Copy</button>
+                        </div>
+                        <pre id="cmdSingle">cd embedded_sim
+ngspice -b lesson01_led.cir
+ngspice -b lesson03_ground_bounce.cir
+ngspice -b lesson08_pdn.cir
+ngspice -b lesson13_buck.cir
+ngspice -b lesson27_hot_loop.cir
+ngspice -b lesson34_trip_chain.cir
+ngspice -b lesson35_power_or.cir</pre>
+                    </div>
+
+                    <div class="code-panel">
+                        <div class="code-head">
+                            <span>Run all 146 netlists &amp; capture logs</span>
+                            <button class="copy-btn" type="button" data-copy="cmdAll">Copy</button>
+                        </div>
+                        <pre id="cmdAll">cd embedded_sim
+<span class="cmt"># Run every .cir deck and save matching .log</span>
+for f in *.cir; do
+    ngspice -b "$f" &gt; "${f%.cir}.log" 2&gt;&amp;1
+done</pre>
+                    </div>
+                </div>
+
+                <div class="docs-grid">
+                    <a class="doc-card" href="lessons/EMBEDDED_PLAN.md">
+                        <span class="doc-name">lessons/EMBEDDED_PLAN.md</span>
+                        <span class="doc-desc">Master course map (Lessons 1–35), PCB playbook, safety rules, Path A/B split, and circuit-intuition manual.</span>
+                    </a>
+                    <a class="doc-card" href="lessons/PCB_COMPONENT_MATH.md">
+                        <span class="doc-name">lessons/PCB_COMPONENT_MATH.md</span>
+                        <span class="doc-desc">Formula card for R/L/C, diodes, transistors, op-amps, crystals, LDOs, SMPS, isolation, thermal, and traces.</span>
+                    </a>
+                    <a class="doc-card" href="netlist/BOM.md">
+                        <span class="doc-name">netlist/BOM.md</span>
+                        <span class="doc-desc">Parts &amp; sourcing guide: two buying waves, substitutes, counterfeit checks, budgets, and per-lesson build map.</span>
+                    </a>
+                    <a class="doc-card" href="lessons/EMBEDDED_REFERENCE_21-33.md">
+                        <span class="doc-name">lessons/EMBEDDED_REFERENCE_21-33.md</span>
+                        <span class="doc-desc">Compact Path A reference notes for isolation, gate drive, motors, trip logic, RS-485, and CAN.</span>
+                    </a>
+                    <a class="doc-card" href="lessons/EMBEDDED_AUDIT.md">
+                        <span class="doc-name">lessons/EMBEDDED_AUDIT.md</span>
+                        <span class="doc-desc">Practicality and sourcing audit for Lessons 1–20: lifecycle status, do-not-substitute list, and validation.</span>
+                    </a>
+                    <a class="doc-card" href="lessons/NETWORK_AND_LINES_THEORY.md">
+                        <span class="doc-name">lessons/NETWORK_AND_LINES_THEORY.md</span>
+                        <span class="doc-desc">Network analysis and transmission-line theory prerequisite reference.</span>
+                    </a>
+                    <a class="doc-card" href="schematics/SCHEMATIC_CONVERSION.md">
+                        <span class="doc-name">schematics/SCHEMATIC_CONVERSION.md</span>
+                        <span class="doc-desc">aiSPICE netlist-to-schematic-to-PNG conversion procedure and roundtrip verification notes.</span>
+                    </a>
+                    <a class="doc-card" href="embedded_sim/README.md">
+                        <span class="doc-name">embedded_sim/README.md</span>
+                        <span class="doc-desc">Complete bench index, commands, and expected ngspice checkpoints across all 146 netlists.</span>
+                    </a>
+                    <a class="doc-card" href="README.md">
+                        <span class="doc-name">README.md</span>
+                        <span class="doc-desc">Repository overview, simulation quick-start, and full checkpoint reference tables.</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ── Standalone Footer ── -->
+    <footer>
+        <div class="container footer-inner">
+            <div>
+                <p class="footer-title">Electronics for Embedded Systems</p>
+                <p class="footer-copy">
+                    Copyright © 2026 Diptopal Basu &lt;embeddedfreedom&gt;<br>
+                    Licensed under the <a href="LICENSE" style="color:#d98a3c;">GNU General Public License v3.0 (GPLv3)</a>. Standalone edition.
+                </p>
+            </div>
+            <div class="footer-links">
+                <a href="https://github.com/embeddedfreedom" target="_blank" rel="noopener noreferrer">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.04.57 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+                    </svg>
+                    GitHub
+                </a>
+                <a href="mailto:embeddedfreedom@gmail.com">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                    embeddedfreedom@gmail.com
+                </a>
+                <a href="LICENSE">GPLv3 License</a>
+                <a class="footer-donate" href="https://paypal.me/embeddedfreedom" target="_blank" rel="noopener noreferrer">Donate via PayPal</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ── Schematic Plate Lightbox ── -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+        <div class="lb-dialog">
+            <div class="lb-head">
+                <div>
+                    <div id="lbKicker" class="lb-kicker"></div>
+                    <div id="lbTitle" class="lb-title"></div>
+                </div>
+                <button id="lbClose" class="lb-close" type="button" aria-label="Close schematic viewer">×</button>
+            </div>
+            <div class="lb-stage">
+                <button id="lbPrev" class="lb-nav lb-prev" type="button" aria-label="Previous plate">‹</button>
+                <img id="lbImg" src="" alt="">
+                <button id="lbNext" class="lb-nav lb-next" type="button" aria-label="Next plate">›</button>
+            </div>
+            <div class="lb-foot">
+                <span id="lbNote"></span>
+                <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+                    <span id="lbCounter" class="lb-counter"></span>
+                    <div id="lbLinks" class="lb-links"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* Complete 35-lesson curated catalog — every figure, .asc, and .cir filename verified on disk. */
+        const LESSONS = [
+            {
+                n: 1, track: 'foundations', pathTag: 'Core', paths: ['A', 'B'],
+                title: 'Electricity, sources, loads, and logic levels',
+                question: 'What is actually happening at a “digital” pin?',
+                tags: 'ohm divider thevenin gpio led adc leakage logic margin',
+                checkpoints: [
+                    ['LED current (3.3 V, 220 Ω)', '6.190 mA'],
+                    ['Divider unloaded / 1 µA load', '3.17647 V / 3.17393 V']
+                ],
+                plates: [
+                    { fig: 'lesson-1-3-3-v-gpio-driving-a-red-led', cap: '3.3 V GPIO driving a red LED (220 Ω)', cir: 'lesson01_led.cir' },
+                    { fig: 'lesson-1-12-v-divider-with-adc-leakage', cap: '12 V resistive divider with ADC leakage', cir: 'lesson01_divider.cir' }
+                ],
+                cirs: ['lesson01_led.cir', 'lesson01_divider.cir']
+            },
+            {
+                n: 2, track: 'foundations', pathTag: 'Core', paths: ['A', 'B'],
+                title: 'R, L, C, impedance, time and frequency',
+                question: 'Why does a capacitor not stop a fast transient, and why does a trace ring?',
+                tags: 'rc rl impedance rise time bandwidth decoupling esl bypass',
+                checkpoints: [
+                    ['RC τ / 10–90% rise time', '100 ns / 219.7 ns'],
+                    ['RC −3 dB corner', '1.5915 MHz'],
+                    ['Bypass droop (5 nH / 0.5 nH)', '0.557 V / 0.259 V']
+                ],
+                plates: [
+                    { fig: 'lesson-2-rc-step-and-ac-response', cap: 'RC step and AC frequency response', cir: 'lesson02_rc.cir' },
+                    { fig: 'lesson-2-decoupling-loop-with-5-nh-esl', cap: 'Decoupling loop with 5 nH ESL', cir: 'lesson02_bypass.cir' }
+                ],
+                cirs: ['lesson02_rc.cir', 'lesson02_bypass.cir', 'lesson02_bypass_05n.cir']
+            },
+            {
+                n: 3, track: 'foundations', pathTag: 'Core', paths: ['A', 'B'],
+                title: 'PCB copper, current, thermal, return paths, ground bounce',
+                question: 'How wide must the trace be, and where does the current actually return?',
+                tags: 'trace copper thermal return path ground bounce inductance',
+                checkpoints: [
+                    ['2 A trace drop (19.66 mΩ)', '39.32 mV'],
+                    ['Ground bounce (5 / 0.5 / 20 nH)', '0.500 V / 0.050 V / 2.00 V']
+                ],
+                plates: [
+                    { fig: 'lesson-3-50-mil-1-oz-2-in-trace-at-2-a', cap: '50 mil, 1 oz, 2 in PCB trace at 2 A', cir: 'lesson03_trace.cir' },
+                    { fig: 'lesson-3-ground-bounce-1-a-in-10-ns-through-5-nh', cap: 'Ground bounce: 1 A in 10 ns through 5 nH', cir: 'lesson03_ground_bounce.cir' }
+                ],
+                cirs: ['lesson03_trace.cir', 'lesson03_ground_bounce.cir', 'lesson03_ground_bounce_05n.cir', 'lesson03_ground_bounce_20n.cir']
+            },
+            {
+                n: 4, track: 'foundations', pathTag: 'Core', paths: ['A', 'B'],
+                title: 'Transmission lines I: Z0, reflections, termination, 50 Ω',
+                question: 'Why does a 10 cm trace ring, and when do I need 50 Ω?',
+                tags: 'transmission line reflection termination microstrip overshoot',
+                checkpoints: [
+                    ['10 Ω source, open line peak', '1.667 V (66.7% overshoot)'],
+                    ['50 Ω source, open line', '1.000 V, no overshoot']
+                ],
+                plates: [
+                    { fig: 'lesson-4-50-ohm-line-1-ns-delay-source-10-ohm-open-load', cap: '50 Ω line, 1 ns delay, 10 Ω source, open load', cir: 'lesson04_tline.cir' }
+                ],
+                cirs: ['lesson04_tline.cir', 'lesson04_tline_50_open.cir', 'lesson04_tline_50_50.cir', 'lesson04_tline_10_50.cir']
+            },
+            {
+                n: 5, track: 'foundations', pathTag: 'Core', paths: ['A', 'B'],
+                title: 'Crystals and oscillators',
+                question: 'Load capacitance, ESR, drive level, startup, ppm, and clock layout.',
+                tags: 'crystal oscillator clock load cap esr ppm resonance',
+                checkpoints: [
+                    ['Crystal fs / fp', '7.9978 MHz / 8.0295 MHz'],
+                    ['Loaded fL (10 pF / 10.5 pF)', '8.008625 / 8.0082875 MHz']
+                ],
+                plates: [
+                    { fig: 'lesson-5-8-mhz-crystal-model-series-and-parallel-resonance', cap: '8 MHz crystal series and parallel resonance model', cir: 'lesson05_crystal.cir' }
+                ],
+                cirs: ['lesson05_crystal.cir', 'lesson05_crystal_cl10.cir', 'lesson05_crystal_cl10_5.cir', 'lesson05_crystal_cl15.cir']
+            },
+            {
+                n: 6, track: 'foundations', pathTag: 'Core', paths: ['A', 'B'],
+                title: 'Diodes, BJTs, and MOSFETs as switches',
+                question: 'How do I use a datasheet to turn a load on and off?',
+                tags: 'diode bjt 2n3904 mosfet relay flyback miller gate soa',
+                checkpoints: [
+                    ['Relay IC / VCE / forced β', '117.77 mA / 0.222 V / 10.9'],
+                    ['Flyback peak (diode / no diode)', '12.973 V / 4760 V (model)'],
+                    ['MOSFET RDS(on) (10 V / 3.3 V)', '66.7 mΩ / 156.5 mΩ']
+                ],
+                plates: [
+                    { fig: 'lesson-6-12-v-relay-driver-2n3904-low-side-flyback-diode', cap: '12 V relay driver with 2N3904 and flyback diode', cir: 'lesson06_relay.cir' },
+                    { fig: 'lesson-6-low-side-power-mosfet-24-v-5-a-static-switch', cap: 'Low-side power MOSFET: 24 V / 5 A static switch', cir: 'lesson06_mosfet.cir' },
+                    { fig: 'lesson-6-mosfet-switching-with-gate-resistance-and-miller-ca', cap: 'MOSFET switching with gate R and Miller capacitance', cir: 'lesson06_mosfet_sw.cir' }
+                ],
+                cirs: ['lesson06_relay.cir', 'lesson06_relay_nodiode.cir', 'lesson06_mosfet.cir', 'lesson06_mosfet_sw.cir']
+            },
+            {
+                n: 7, track: 'foundations', pathTag: 'Core', paths: ['A', 'B'],
+                title: 'Op-amps and comparators',
+                question: 'How do I buffer, amplify, and make a clean decision?',
+                tags: 'opamp op-amp comparator gbw hysteresis slew offset',
+                checkpoints: [
+                    ['Non-inverting gain / f−3dB / tr', '9.9984 / 100 kHz / 3.49 µs'],
+                    ['Comparator thresholds / hyst.', '1.8146 V / 1.4844 V / 0.3302 V']
+                ],
+                plates: [
+                    { fig: 'lesson-7-non-inverting-op-amp-gain-10-1-mhz-gbw-model', cap: 'Non-inverting op-amp (gain 10, 1 MHz GBW)', cir: 'lesson07_opamp.cir' },
+                    { fig: 'lesson-7-non-inverting-op-amp-step-response-gain-10', cap: 'Non-inverting op-amp step response (gain 10)', cir: 'lesson07_opamp_tran.cir' },
+                    { fig: 'lesson-7-comparator-with-positive-feedback-hysteresis', cap: 'Comparator with positive-feedback hysteresis', cir: 'lesson07_comparator.cir' }
+                ],
+                cirs: ['lesson07_opamp.cir', 'lesson07_opamp_tran.cir', 'lesson07_comparator.cir']
+            },
+            {
+                n: 8, track: 'foundations', pathTag: 'Core', paths: ['A', 'B'],
+                title: 'Power delivery, decoupling, and target impedance',
+                question: 'Why does a fast load step collapse the rail, and how do I stop it?',
+                tags: 'pdn decoupling target impedance anti-resonance bulk esr',
+                checkpoints: [
+                    ['Single pair peak / droop', '1.055 Ω @ 10.12 MHz / −0.410 V'],
+                    ['4× ceramic peak / droop', '0.602 Ω @ 5.56 MHz / −0.121 V'],
+                    ['Damped bulk max / droop', '0.1797 Ω @ 100 kHz / −0.121 V']
+                ],
+                plates: [
+                    { fig: 'lesson-8-pdn-impedance-10-uf-bulk-100-nf-ceramic', cap: 'PDN impedance: 10 µF bulk + 100 nF ceramic', cir: 'lesson08_pdn.cir' },
+                    { fig: 'lesson-8-pdn-transient-1-a-100-ns-pulse-10-uf-100-nf', cap: 'PDN transient: 1 A, 100 ns load pulse', cir: 'lesson08_pdn_tran.cir' }
+                ],
+                cirs: ['lesson08_pdn.cir', 'lesson08_pdn_4x.cir', 'lesson08_pdn_4x_esr.cir', 'lesson08_pdn_tran.cir', 'lesson08_pdn_tran_4x.cir', 'lesson08_pdn_tran_4x_esr.cir']
+            },
+            {
+                n: 9, track: 'foundations', pathTag: 'Core', paths: ['A', 'B'],
+                title: 'Stubs, vias, crosstalk, and differential pairs',
+                question: 'Which discontinuities matter, and how do I keep a 50 Ω trace 50 Ω?',
+                tags: 'stub via resonance crosstalk differential pair 3w notch',
+                checkpoints: [
+                    ['Quarter-wave stub notch / S21', '2.497 GHz / −0.539 dB @ 1 GHz'],
+                    ['5 mm via stub / diff Z (s/h=3)', '8.3 GHz / 96.6 Ω']
+                ],
+                plates: [
+                    { fig: 'lesson-9-quarter-wave-stub-notch-on-a-50-ohm-line', cap: 'Quarter-wave stub notch on a 50 Ω line', cir: 'lesson09_stub.cir' }
+                ],
+                cirs: ['lesson09_stub.cir']
+            },
+            {
+                n: 10, track: 'foundations', pathTag: 'Core', paths: ['A', 'B'],
+                title: 'EMC, ESD, creepage, clearance, stackup, and DFM',
+                question: 'What makes a board quiet, survivable, safe, and manufacturable?',
+                tags: 'emc esd tvs creepage clearance stackup dfm inductance',
+                checkpoints: [
+                    ['TVS clamp at 30 A', '8.100 V'],
+                    ['ESD pin peak (1.5 / 15 / 50 nH)', '53.09 V / 458.05 V / 1507.95 V'],
+                    ['TVS energy (60 ns)', '14.8 µJ']
+                ],
+                plates: [
+                    { fig: 'lesson-10-esd-clamp-with-15-nh-tvs-loop-inductance', cap: 'ESD clamp with 15 nH TVS loop inductance', cir: 'lesson10_esd_15n.cir' },
+                    { fig: 'lesson-10-esd-clamp-plus-10-ohm-series-resistor-and-100-pf-i', cap: 'ESD clamp + 10 Ω series resistor and 100 pF input', cir: 'lesson10_esd_rc10.cir' }
+                ],
+                cirs: ['lesson10_esd_15n.cir', 'lesson10_esd_1n5.cir', 'lesson10_esd_50n.cir', 'lesson10_esd_rc10.cir', 'lesson10_esd_rc100.cir', 'lesson10_tvs.cir']
+            },
+            {
+                n: 11, track: 'core', pathTag: 'Core', paths: ['A', 'B'],
+                title: 'Power input, protection, and hot-plug',
+                question: 'How does the board survive reverse polarity, inrush, surges, and a hot connector?',
+                tags: 'reverse polarity pmos inrush ntc hot-plug tvs fuse ptc',
+                checkpoints: [
+                    ['Inrush peak / I²t (0.1 Ω cable)', '105.76 A / 0.192 A²s'],
+                    ['NTC-limited peak / I²t', '4.74 A / 0.0057 A²s'],
+                    ['Hot-plug peak / TVS clamp', '34.869 V / 33.584 V @ 12.44 A'],
+                    ['Reverse PMOS at −24 / +24 V', 'blocks / 23.93 V, −2.393 A']
+                ],
+                plates: [
+                    { fig: 'lesson-11-24-v-input-step-into-100-uf-through-cable-l-and-r', cap: '24 V input step into 100 µF through cable L & R', cir: 'lesson11_inrush.cir' },
+                    { fig: 'lesson-11-p-channel-mosfet-reverse-polarity-protection-dc-sw', cap: 'P-channel MOSFET reverse-polarity protection', cir: 'lesson11_reverse.cir' }
+                ],
+                cirs: ['lesson11_inrush.cir', 'lesson11_inrush_lowr.cir', 'lesson11_inrush_ntc.cir', 'lesson11_hotplug.cir', 'lesson11_hotplug_tvs.cir', 'lesson11_reverse.cir']
+            },
+            {
+                n: 12, track: 'core', pathTag: 'Core', paths: ['A', 'B'],
+                title: 'Linear regulators, references, and capacitor selection',
+                question: 'Dropout, dissipation, PSRR, stability, MLCC derating, and the reference.',
+                tags: 'ldo linear regulator psrr dropout mlcc derating reference',
+                checkpoints: [
+                    ['LDO Vout (0 A / 0.1 A)', '3.3172 V / 3.3163 V'],
+                    ['Load reg. / dropout (0.1 A)', '0.9 mV / 94 mV'],
+                    ['Load-step droop (10 µF / 3 µF)', '20.8 mV / 40.0 mV'],
+                    ['PSRR (1 k / 100 k / 1 MHz)', '−49.72 / −19.05 / −28.00 dB']
+                ],
+                plates: [
+                    { fig: 'lesson-12-discrete-pnp-ldo-dc-load-sweep', cap: 'Discrete PNP LDO DC load sweep', cir: 'lesson12_ldo_dc.cir' }
+                ],
+                cirs: ['lesson12_ldo_dc.cir', 'lesson12_ldo_dropout.cir', 'lesson12_ldo_tran.cir', 'lesson12_ldo_derated.cir', 'lesson12_ldo_psrr.cir']
+            },
+            {
+                n: 13, track: 'core', pathTag: 'Core', paths: ['A', 'B'],
+                title: 'Switched-mode supplies: buck, boost, and magnetics',
+                question: 'Duty cycle, ripple, saturation, hot loop, feedback, and layout.',
+                tags: 'smps buck boost inductor ripple saturation hot loop switching',
+                checkpoints: [
+                    ['Buck Vout / ripple / Ipk', '5.0757 V / 16.8 mV / 2.448 A'],
+                    ['2.2 µH buck ripple / Ipk', '3.79 A / 3.937 A'],
+                    ['Boost Vout / ripple', '11.9475 V / 51.5 mV']
+                ],
+                plates: [
+                    { fig: 'lesson-13-open-loop-24-v-to-5-v-buck-500-khz-2-a', cap: 'Open-loop 24 V to 5 V buck (500 kHz, 2 A)', cir: 'lesson13_buck.cir' },
+                    { fig: 'lesson-13-open-loop-5-v-to-12-v-boost-500-khz-0-5-a', cap: 'Open-loop 5 V to 12 V boost (500 kHz, 0.5 A)', cir: 'lesson13_boost.cir' }
+                ],
+                cirs: ['lesson13_buck.cir', 'lesson13_buck_lowsat.cir', 'lesson13_boost.cir']
+            },
+            {
+                n: 14, track: 'core', pathTag: 'Core', paths: ['A', 'B'],
+                title: 'MCU minimum system: power, clock, reset, boot, debug',
+                question: 'What must be right before the first firmware line runs?',
+                tags: 'mcu reset nrst por bor vcap boot debug swd crystal',
+                checkpoints: [
+                    ['Reset to 1 V / recovery', '0.3611 ms / 0.3602 ms'],
+                    ['VCAP droop (2.2 µF / 1 µF)', '39.55 mV / 64.95 mV']
+                ],
+                plates: [
+                    { fig: 'lesson-14-nrst-reset-network-10k-pull-up-100-nf-button-and-s', cap: 'NRST reset network: 10 kΩ pull-up, 100 nF, button', cir: 'lesson14_reset.cir' },
+                    { fig: 'lesson-14-3-3-v-rail-ramp-with-a-brownout-dip-and-por-compar', cap: '3.3 V rail ramp with brownout dip & POR comparator', cir: 'lesson14_por.cir' }
+                ],
+                cirs: ['lesson14_reset.cir', 'lesson14_por.cir', 'lesson14_vcap.cir', 'lesson14_vcap_1u.cir']
+            },
+            {
+                n: 15, track: 'core', pathTag: 'Core', paths: ['A', 'B'],
+                title: 'ADC contract and error budget',
+                question: 'Resolution is not accuracy; build the error budget from the reference to the pin.',
+                tags: 'adc sar sampling kickback enob snr inl dnl reference error',
+                checkpoints: [
+                    ['Sampling error (10 kΩ / 100 kΩ)', '0.829 mV (1.03 LSB) / 1.435 V'],
+                    ['Kickback droop into 100 nF', '0.396 mV'],
+                    ['Time / FFT SNR', '75.39 dB / 72.45 dB (11.74 ENOB)']
+                ],
+                plates: [
+                    { fig: 'lesson-15-sar-sampling-rs-10k-cs-12p-1-us-acquisition', cap: 'SAR sampling: Rs = 10 kΩ, Cs = 12 pF, 1 µs acq.', cir: 'lesson15_sample_10k.cir' },
+                    { fig: 'lesson-15-charge-kickback-into-a-100-nf-source-capacitor-10k', cap: 'Charge kickback into 100 nF source capacitor', cir: 'lesson15_kickback.cir' }
+                ],
+                cirs: ['lesson15_sample_10k.cir', 'lesson15_sample_1k.cir', 'lesson15_sample_100k.cir', 'lesson15_kickback.cir']
+            },
+            {
+                n: 16, track: 'core', pathTag: 'Core', paths: ['A', 'B'],
+                title: 'Sensor front ends, buffering, and anti-aliasing',
+                question: 'Dividers, buffers, charge kickback, filters, and the SAR sampling network.',
+                tags: 'sensor bridge wheatstone sallen-key anti-alias butterworth cmrr',
+                checkpoints: [
+                    ['Bridge output (ΔR = 0.7 Ω)', '0.4995 V'],
+                    ['2nd- vs 1st-order @ 10 kHz', '−35.98 dB / −20.03 dB']
+                ],
+                plates: [
+                    { fig: 'lesson-16-350-ohm-wheatstone-bridge-one-active-gauge-gain-20', cap: '350 Ω Wheatstone bridge, single active gauge, G = 20', cir: 'lesson16_bridge.cir' },
+                    { fig: 'lesson-16-1-khz-2nd-order-butterworth-sallen-key-anti-alias-', cap: '1 kHz 2nd-order Butterworth Sallen-Key anti-alias', cir: 'lesson16_antialias.cir' }
+                ],
+                cirs: ['lesson16_bridge.cir', 'lesson16_bridge_zero.cir', 'lesson16_antialias.cir', 'lesson16_antialias_rc.cir']
+            },
+            {
+                n: 17, track: 'core', pathTag: 'Core', paths: ['A', 'B'],
+                title: 'Current sensing and signal conditioning',
+                question: 'Kelvin shunts, differential amps, common-mode range, CMRR, and isolated sensing.',
+                tags: 'current sense shunt kelvin common-mode cmrr mismatch',
+                checkpoints: [
+                    ['Shunt out @ 10 A (ideal / 1% mm.)', '4.9879 V / 4.5666 V'],
+                    ['1% mismatch offset @ 0 A', '−0.4708 V'],
+                    ['Kelvin ratio', '2.0']
+                ],
+                plates: [
+                    { fig: 'lesson-17-high-side-10-mohm-shunt-48-v-common-mode-gain-49-9', cap: 'High-side 10 mΩ shunt, 48 V CM, gain 49.9', cir: 'lesson17_shunt.cir' }
+                ],
+                cirs: ['lesson17_shunt.cir', 'lesson17_shunt_mismatch.cir', 'lesson17_kelvin.cir']
+            },
+            {
+                n: 18, track: 'core', pathTag: 'Core', paths: ['A', 'B'],
+                title: 'Relays, low-side gate drive, and inductive loads',
+                question: 'Coil current, flyback, gate charge, switching loss, and thermal.',
+                tags: 'relay inductive flyback zener clamp mosfet gate drive',
+                checkpoints: [
+                    ['Diode / Zener clamp peak', '24.414 V / 61.496 V'],
+                    ['Gate turn-on (10 Ω / 100 Ω)', '2.7 ns / 25.9 ns'],
+                    ['Gate turn-off (10 Ω / 100 Ω)', '274.6 ns / 181.8 ns']
+                ],
+                plates: [
+                    { fig: 'lesson-18-low-side-mosfet-24-v-1-a-10-mh-inductive-load-10-o', cap: 'Low-side MOSFET: 24 V, 1 A, 10 mH inductive load', cir: 'lesson18_gate_edge.cir' }
+                ],
+                cirs: ['lesson18_gate_edge.cir', 'lesson18_gate_edge_slow.cir', 'lesson18_gate.cir', 'lesson18_gate_slow.cir', 'lesson18_flyback_diode.cir', 'lesson18_flyback_zener.cir']
+            },
+            {
+                n: 19, track: 'core', pathTag: 'Core', paths: ['A', 'B'],
+                title: 'Digital interfaces, level translation, and protection',
+                question: 'I²C, SPI, UART, open-drain, bus capacitance, series damping, and ESD.',
+                tags: 'i2c spi uart open-drain pull-up level shift clamp esd damping',
+                checkpoints: [
+                    ['I²C rise (4.7k/100p, 2.2k/100p, 2.2k/400p)', '398 / 187 / 745 ns'],
+                    ['SPI overshoot (none / 33 Ω)', '+2.793 V / +0.291 V'],
+                    ['Clamp current (100 Ω / 1 kΩ)', '14.26 mA / 1.50 mA']
+                ],
+                plates: [
+                    { fig: 'lesson-19-i2c-open-drain-rise-time-rp-2-2k-cb-100p', cap: 'I²C open-drain rise time (Rp = 2.2 kΩ, Cb = 100 pF)', cir: 'lesson19_i2c_2k2.cir' },
+                    { fig: 'lesson-19-fast-3-3-v-driver-into-a-50-ohm-trace-33-ohm-serie', cap: 'Fast 3.3 V driver into 50 Ω trace (33 Ω series)', cir: 'lesson19_spi_33r.cir' },
+                    { fig: 'lesson-19-5-v-driver-into-a-3-3-v-input-100-ohm-series-clamp', cap: '5 V driver into 3.3 V input (100 Ω clamp)', cir: 'lesson19_clamp_100r.cir' }
+                ],
+                cirs: ['lesson19_i2c_2k2.cir', 'lesson19_i2c_4k7.cir', 'lesson19_i2c_2k2_400p.cir', 'lesson19_spi_33r.cir', 'lesson19_spi_noseries.cir', 'lesson19_clamp_100r.cir', 'lesson19_clamp_1k.cir']
+            },
+            {
+                n: 20, track: 'core', pathTag: 'Core', paths: ['A', 'B'],
+                title: 'Bring-up, debug, and pre-compliance',
+                question: 'Test points, current-limited startup, fault injection, scope technique, and EMC pre-scan.',
+                tags: 'bring-up debug probe loading scope current limit pi filter emc',
+                checkpoints: [
+                    ['Startup peak (ideal / 1 A limit)', '33.4 A / 1.00 A'],
+                    ['Time to 4.5 V (ideal / 1 A limit)', '0.030 ms / 0.596 ms'],
+                    ['Short current (no R / 100 Ω)', '131.9 mA / 26.4 mA'],
+                    ['Probe @ 1 MHz / 10 MHz', '−16.10 dB / −35.96 dB'],
+                    ['Input filter @ 500 kHz', '0.85 A → 23.8 mA (≈31 dB)']
+                ],
+                plates: [
+                    { fig: 'lesson-20-ideal-5-v-source-charging-100-uf-no-current-limit', cap: 'Ideal 5 V charging 100 µF (no current limit)', cir: 'lesson20_startup_ideal.cir' },
+                    { fig: 'lesson-20-5-v-1-a-current-limited-bench-supply-charging-100-', cap: '5 V / 1 A current-limited bench startup', cir: 'lesson20_startup_cc.cir' },
+                    { fig: 'lesson-20-3-3-v-cmos-output-shorted-to-ground-no-series-prot', cap: '3.3 V CMOS output shorted to GND', cir: 'lesson20_short.cir' },
+                    { fig: 'lesson-20-10-1-probe-loading-a-100k-source-10-pf-tip-capacit', cap: '10:1 probe loading 100 kΩ source (10 pF tip)', cir: 'lesson20_probe_loading.cir' },
+                    { fig: 'lesson-20-same-buck-with-a-2-2-uh-22-uf-input-pi-filter', cap: 'Buck with 2.2 µH / 22 µF input pi filter', cir: 'lesson20_emi_filter.cir' }
+                ],
+                cirs: ['lesson20_startup_cc.cir', 'lesson20_startup_ideal.cir', 'lesson20_short.cir', 'lesson20_short_100r.cir', 'lesson20_probe_loading.cir', 'lesson20_emi_filter.cir', 'lesson20_emi_nofilter.cir']
+            },
+            {
+                n: 21, track: 'motor', pathTag: 'Path A Ref + Full', paths: ['A', 'B'],
+                title: 'Galvanic isolation and isolated supplies',
+                question: 'Optocouplers, digital isolators, isolated DC-DC, CMTI, and barrier layout.',
+                tags: 'isolation cmti barrier iso7741 flyback leakage dcp010505 ldo',
+                checkpoints: [
+                    ['CMTI (3 pF, 20 kV/µs)', '0.5222 V diff, 52.22 mA, 130.44 V gnd bounce'],
+                    ['Barrier |Z| (1 GΩ ∥ 10 pF)', '302.7 MΩ @ 50 Hz / 15.915 kΩ @ 1 MHz'],
+                    ['Isolated module + LDO (0.37 A)', 'Raw 4.2600 V / LDO 3.2926 V'],
+                    ['Switched flyback mean (last 20 µs)', '4.58875 V / Ipri 0.3745 A']
+                ],
+                plates: [
+                    { fig: 'lesson-21-cmti-3-pf-barrier-20-kv-us-common-mode-step', cap: 'CMTI: 3 pF barrier, 20 kV/µs CM step', cir: 'lesson21_cmti_3p.cir' },
+                    { fig: 'lesson-21-cmti-1-pf-barrier-20-kv-us-common-mode-step', cap: 'CMTI: 1 pF barrier, 20 kV/µs CM step', cir: 'lesson21_cmti_1p.cir' },
+                    { fig: 'lesson-21-cmti-10-pf-barrier-20-kv-us-common-mode-step', cap: 'CMTI: 10 pF barrier, 20 kV/µs CM step', cir: 'lesson21_cmti_10p.cir' },
+                    { fig: 'lesson-21-cmti-3-pf-barrier-10-kv-us-common-mode-step', cap: 'CMTI: 3 pF barrier, 10 kV/µs CM step', cir: 'lesson21_cmti_3p_10k.cir' },
+                    { fig: 'lesson-21-cmti-3-pf-barrier-5-kv-us-common-mode-step', cap: 'CMTI: 3 pF barrier, 5 kV/µs CM step', cir: 'lesson21_cmti_3p_5k.cir' },
+                    { fig: 'lesson-21-barrier-impedance-versus-frequency-1-gohm-in-paral', cap: 'Barrier impedance vs freq (1 GΩ ∥ 10 pF)', cir: 'lesson21_leakage.cir' },
+                    { fig: 'lesson-21-barrier-impedance-versus-frequency-10-mohm-in-para', cap: 'Barrier impedance vs freq (10 MΩ ∥ 10 pF)', cir: 'lesson21_leakage_10m.cir' },
+                    { fig: 'lesson-21-behavioral-digital-isolator-25-mhz-asymmetric-dela', cap: 'Digital isolator 25 MHz asymmetric delay', cir: 'lesson21_isolator_25m.cir' },
+                    { fig: 'lesson-21-iso7741-timing-model-1-mbps-tplh-10-7-ns-tphl-11-2', cap: 'ISO7741 timing model (1 Mbps)', cir: 'lesson21_isolator_1m.cir' },
+                    { fig: 'lesson-21-iso7741-timing-model-10-mbps-tplh-10-7-ns-tphl-11-', cap: 'ISO7741 timing model (10 Mbps)', cir: 'lesson21_isolator_10m.cir' },
+                    { fig: 'lesson-21-iso7741-timing-model-100-mbps-tplh-10-7-ns-tphl-11', cap: 'ISO7741 timing model (100 Mbps)', cir: 'lesson21_isolator_100m.cir' },
+                    { fig: 'lesson-21-dcp010505dbp-equivalent-tps7a4901-post-regulator', cap: 'DCP010505DBP eq. + TPS7A4901 post-reg', cir: 'lesson21_isolated_supply.cir' },
+                    { fig: 'lesson-21-switched-flyback-24-v-to-5-v-1-a-fixed-duty', cap: 'Switched flyback 24 V to 5 V, 1 A fixed duty', cir: 'lesson21_flyback_ripple.cir' }
+                ],
+                cirs: ['lesson21_cmti_3p.cir', 'lesson21_leakage.cir', 'lesson21_isolated_supply.cir', 'lesson21_flyback_ripple.cir', 'lesson21_isolator_100m.cir']
+            },
+            {
+                n: 22, track: 'motor', pathTag: 'Path A Ref + Full', paths: ['A', 'B'],
+                title: 'High-side and 3-phase gate drive',
+                question: 'Bootstrap, dead time, dV/dt, negative transients, and shoot-through.',
+                tags: 'bootstrap dead time half-bridge shoot-through gate drive uvlo',
+                checkpoints: [
+                    ['Bootstrap droop (100 nF)', '10 V → 9.90 V (100 µs) → 8.598 V (1.2 ms)'],
+                    ['No dead time peaks (24 V)', '26.48 A first edge / 73.72 A later'],
+                    ['300 ns dead time peaks', '0.594 A first / 1.463 A LC peak']
+                ],
+                plates: [
+                    { fig: 'lesson-22-bootstrap-capacitor-droop-100-nf-100-ua-quiescent-', cap: 'Bootstrap capacitor droop (100 nF, 100 µA)', cir: 'lesson22_bootstrap.cir' },
+                    { fig: 'lesson-22-half-bridge-no-dead-time-100-ns-gate-edges', cap: 'Half-bridge: no dead time (shoot-through)', cir: 'lesson22_deadtime.cir' },
+                    { fig: 'lesson-22-half-bridge-300-ns-dead-time-100-ns-gate-edges', cap: 'Half-bridge: 300 ns dead time', cir: 'lesson22_deadtime_300n.cir' }
+                ],
+                cirs: ['lesson22_bootstrap.cir', 'lesson22_deadtime.cir', 'lesson22_deadtime_300n.cir']
+            },
+            {
+                n: 23, track: 'motor', pathTag: 'Path A Ref + Full', paths: ['A', 'B'],
+                title: 'Brushed DC motors and H-bridges',
+                question: 'PWM, current limit, braking, stall, and freewheel.',
+                tags: 'brushed dc motor h-bridge pwm brake coast freewheel',
+                checkpoints: [
+                    ['H-bridge PWM (50% duty)', '2.3633 A mean (0.303 A pp), 11.868 V avg'],
+                    ['Brake (both low sides on)', '2.400 → 0.876 A (200 µs) → 0.193 A (500 µs)'],
+                    ['Coast (all switches off)', '2.400 A → 0 in 80.48 µs']
+                ],
+                plates: [
+                    { fig: 'lesson-23-h-bridge-pwm-24-v-1-mh-5-ohm-motor-20-khz-d-0-5', cap: 'H-bridge PWM (24 V, 1 mH / 5 Ω, 20 kHz, D=0.5)', cir: 'lesson23_hbridge_pwm.cir' },
+                    { fig: 'lesson-23-h-bridge-brake-both-low-side-switches-on-initial-2', cap: 'H-bridge dynamic brake (low sides on)', cir: 'lesson23_brake.cir' },
+                    { fig: 'lesson-23-h-bridge-coast-all-switches-off-initial-2-4-a', cap: 'H-bridge coast (body-diode energy return)', cir: 'lesson23_coast.cir' }
+                ],
+                cirs: ['lesson23_hbridge_pwm.cir', 'lesson23_brake.cir', 'lesson23_coast.cir']
+            },
+            {
+                n: 24, track: 'motor', pathTag: 'Path A Ref + Full', paths: ['A', 'B'],
+                title: 'BLDC/PMSM and the 3-phase inverter',
+                question: 'Six-step, FOC hardware, Hall/encoder, and current sampling.',
+                tags: 'bldc pmsm 3-phase inverter foc shunt window pwm',
+                checkpoints: [
+                    ['Low-side shunt window (D=0.95)', '2.200 µs / phase avg 22.641 V'],
+                    ['Low-side shunt window (D=0.10)', '44.7 µs / phase avg 2.252 V']
+                ],
+                plates: [
+                    { fig: 'lesson-24-low-side-shunt-window-center-aligned-pwm-d-0-95', cap: 'Low-side shunt window (center-aligned, D=0.95)', cir: 'lesson24_shunt_95.cir' },
+                    { fig: 'lesson-24-low-side-shunt-window-center-aligned-pwm-d-0-10', cap: 'Low-side shunt window (center-aligned, D=0.10)', cir: 'lesson24_shunt_10.cir' }
+                ],
+                cirs: ['lesson24_shunt_95.cir', 'lesson24_shunt_10.cir']
+            },
+            {
+                n: 25, track: 'motor', pathTag: 'Path A Ref + Full', paths: ['A', 'B'],
+                title: 'Stepper drives',
+                question: 'H-bridge/chopper, microstepping, current control, and resonance.',
+                tags: 'stepper chopper microstepping slow decay resonance winding',
+                checkpoints: [
+                    ['Winding rise (2 mH / 1.5 Ω)', '1.5 A @ 131.3 µs / 8.405 A @ 1 ms'],
+                    ['Slow-decay chopper (1.5 A target)', '1.496 A mean (35.1 mA pp)']
+                ],
+                plates: [
+                    { fig: 'lesson-25-stepper-winding-current-rise-24-v-2-mh-1-5-ohm', cap: 'Stepper winding current rise (24 V, 2 mH, 1.5 Ω)', cir: 'lesson25_current_rise.cir' },
+                    { fig: 'lesson-25-stepper-phase-chopper-24-v-2-mh-1-5-ohm-30-khz-slo', cap: 'Stepper phase chopper (30 kHz slow decay)', cir: 'lesson25_chopper.cir' }
+                ],
+                cirs: ['lesson25_chopper.cir', 'lesson25_current_rise.cir']
+            },
+            {
+                n: 26, track: 'motor', pathTag: 'Path A Ref + Full', paths: ['A', 'B'],
+                title: 'Encoder, Hall, resolver, and position interfaces',
+                question: 'Differential encoders, sin/cos, interpolation, and noise.',
+                tags: 'encoder quadrature rs-422 hall resolver termination ringing',
+                checkpoints: [
+                    ['Terminated RS-422 line', '5.721 V peak → settles ≈4.545 V'],
+                    ['Unterminated RS-422 line', '10.310 V peak, sustained ringing']
+                ],
+                plates: [
+                    { fig: 'lesson-26-rs-422-encoder-line-100-ohm-5-ns-delay-terminated-', cap: 'RS-422 encoder line (100 Ω terminated)', cir: 'lesson26_encoder_terminated.cir' },
+                    { fig: 'lesson-26-rs-422-encoder-line-100-ohm-5-ns-delay-unterminate', cap: 'RS-422 encoder line (unterminated)', cir: 'lesson26_encoder_open.cir' }
+                ],
+                cirs: ['lesson26_encoder_terminated.cir', 'lesson26_encoder_open.cir']
+            },
+            {
+                n: 27, track: 'motor', pathTag: 'Path B Full', paths: ['B'],
+                title: 'Power-stage layout, thermal, and current-sense routing',
+                question: 'DC link, bus caps, loop inductance, Kelvin sense, thermal vias, and EMI.',
+                tags: 'hot loop inductance dc link kelvin shunt thermal via emi layout',
+                checkpoints: [
+                    ['20 nH bus ring (48 V, 10 A)', '44–52 V (8 V p-p)'],
+                    ['2 nH bus ring (reduced loop)', '47.6–48.4 V (0.8 V p-p)']
+                ],
+                plates: [
+                    { fig: 'lesson-27-hot-loop-inductance-48-v-10-a-pulsed-load-20-nh-bu', cap: 'Hot loop inductance: 20 nH bus (48 V, 10 A)', cir: 'lesson27_hot_loop.cir' },
+                    { fig: 'lesson-27-reduced-hot-loop-inductance-48-v-10-a-pulsed-load-', cap: 'Reduced hot loop: 2 nH bus (10× lower ring)', cir: 'lesson27_hot_loop_2n.cir' },
+                    { fig: 'lesson-27-kelvin-versus-shared-path-shunt-sensing-1-m-ohm-sh', cap: 'Kelvin vs shared-path 1 mΩ shunt sensing', cir: 'lesson27_kelvin.cir' }
+                ],
+                cirs: ['lesson27_hot_loop.cir', 'lesson27_hot_loop_2n.cir', 'lesson27_kelvin.cir']
+            },
+            {
+                n: 28, track: 'motor', pathTag: 'Path B Full', paths: ['B'],
+                title: 'Precharge, inrush, braking, regen, fuses, contactors',
+                question: 'The rest of the power system around the inverter.',
+                tags: 'precharge inrush brake chopper regen fuse contactor dc link',
+                checkpoints: [
+                    ['47 Ω precharge into 1000 µF', 'Precharges to 47.69 V before bypass'],
+                    ['Direct (no precharge) peak', '−479.5 A'],
+                    ['Brake chopper clamp', '≈54 V']
+                ],
+                plates: [
+                    { fig: 'lesson-28-48-v-precharge-47-ohm-into-1000-uf-bypass-at-300-m', cap: '48 V precharge: 47 Ω into 1000 µF, bypass', cir: 'lesson28_precharge.cir' },
+                    { fig: 'lesson-28-no-precharge-48-v-into-1000-uf-through-100-m-ohm-b', cap: 'No precharge: 48 V direct inrush fault', cir: 'lesson28_precharge_direct.cir' },
+                    { fig: 'lesson-28-48-v-regen-clamp-10-a-into-1000-uf-2-ohm-brake-cho', cap: '48 V regen clamp with 2 Ω brake chopper', cir: 'lesson28_brake_chopper.cir' }
+                ],
+                cirs: ['lesson28_precharge.cir', 'lesson28_precharge_direct.cir', 'lesson28_brake_chopper.cir']
+            },
+            {
+                n: 29, track: 'io', pathTag: 'Path A Ref + Full', paths: ['A', 'B'],
+                title: 'Comparator overcurrent, desaturation, and trip logic',
+                question: 'How hardware shuts down before firmware can react.',
+                tags: 'overcurrent desat desaturation trip blanking comparator latch',
+                checkpoints: [
+                    ['Direct trip (false / real)', '10.005 µs / 10.545 µs'],
+                    ['RC-blanked trip', '11.095 µs'],
+                    ['Desat fault trip', '26.4425 µs']
+                ],
+                plates: [
+                    { fig: 'lesson-29-overcurrent-trip-direct-versus-1-us-blanking', cap: 'Overcurrent trip: direct vs 1 µs blanking', cir: 'lesson29_trip.cir' },
+                    { fig: 'lesson-29-desaturation-detection-2-2-us-rc-filter-2-us-blank', cap: 'Desaturation detection (2.2 µs RC / 2 µs blank)', cir: 'lesson29_desat.cir' }
+                ],
+                cirs: ['lesson29_trip.cir', 'lesson29_desat.cir']
+            },
+            {
+                n: 30, track: 'io', pathTag: 'Path A Ref + Full', paths: ['A', 'B'],
+                title: 'UART, RS-485, Modbus',
+                question: 'Termination, bias, ground offset, protection, and fail-safe.',
+                tags: 'uart rs-485 rs485 modbus fail-safe bias termination de',
+                checkpoints: [
+                    ['680 Ω bias (1-term / 2-term)', '0.4017 V / 0.2103 V'],
+                    ['390 Ω bias (1-term / 2-term)', '0.6609 V / 0.3555 V']
+                ],
+                plates: [
+                    { fig: 'lesson-30-rs-485-fail-safe-bias-one-versus-two-terminations', cap: 'RS-485 fail-safe bias: 1 vs 2 terminations', cir: 'lesson30_rs485_bias.cir' },
+                    { fig: 'lesson-30-rs-485-de-release-timing-proper-versus-early-drive', cap: 'RS-485 DE release timing: proper vs early', cir: 'lesson30_rs485_de.cir' }
+                ],
+                cirs: ['lesson30_rs485_bias.cir', 'lesson30_rs485_de.cir']
+            },
+            {
+                n: 31, track: 'io', pathTag: 'Path A Ref + Full', paths: ['A', 'B'],
+                title: 'CAN and CAN FD',
+                question: 'Differential bus, termination, common mode, ESD, and choke.',
+                tags: 'can can-fd differential 120 ohm termination common mode choke',
+                checkpoints: [
+                    ['2-term far peak / settles', '1.162 V / 1.000 V'],
+                    ['1-term far peak / settles', '1.552 V / 1.333 V']
+                ],
+                plates: [
+                    { fig: 'lesson-31-can-bus-equivalent-120-ohm-at-both-ends', cap: 'CAN bus: 120 Ω termination at both ends', cir: 'lesson31_can_2term.cir' },
+                    { fig: 'lesson-31-can-bus-equivalent-120-ohm-at-the-far-end-only', cap: 'CAN bus: 120 Ω at far end only', cir: 'lesson31_can_1term.cir' }
+                ],
+                cirs: ['lesson31_can_2term.cir', 'lesson31_can_1term.cir']
+            },
+            {
+                n: 32, track: 'io', pathTag: 'Path B Full', paths: ['B'],
+                title: 'USB, Ethernet, and connector design',
+                question: 'Impedance, magnetics, ESD, shielding, and the return path through connectors.',
+                tags: 'usb ethernet bob smith choke esd capacitance connector shield',
+                checkpoints: [
+                    ['USB edge (0.5 pF / 10 pF ESD)', '276 ps / 726 ps rise'],
+                    ['Choke + Bob Smith peak', '5.076 (+14.11 dB) @ 501 kHz']
+                ],
+                plates: [
+                    { fig: 'lesson-32-usb-edge-with-0-5-pf-versus-10-pf-esd-capacitance', cap: 'USB edge: 0.5 pF vs 10 pF ESD capacitance', cir: 'lesson32_usb_esd.cir' },
+                    { fig: 'lesson-32-ethernet-common-mode-choke-and-bob-smith-terminati', cap: 'Ethernet CM choke & Bob Smith termination', cir: 'lesson32_bob_smith.cir' }
+                ],
+                cirs: ['lesson32_usb_esd.cir', 'lesson32_bob_smith.cir']
+            },
+            {
+                n: 33, track: 'io', pathTag: 'Path B Full', paths: ['B'],
+                title: 'System integration: grounding, shielding, filters, EMC, bring-up',
+                question: 'Make the whole board quiet, testable, and debuggable.',
+                tags: 'grounding shielding pigtail y-cap common-mode filter emc',
+                checkpoints: [
+                    ['CM filter @ 100 kHz / 10 MHz', '0.0397 (−28 dB) / 0.000121 (−78 dB)'],
+                    ['5 nH pigtail @ 100 kHz / 100 MHz', '3.14 mV / 3.14 V']
+                ],
+                plates: [
+                    { fig: 'lesson-33-common-mode-filter-choke-and-y-capacitors-cm-versu', cap: 'Common-mode choke & Y-capacitor filter', cir: 'lesson33_cm_filter.cir' },
+                    { fig: 'lesson-33-shield-pigtail-inductance-5-nh-versus-50-nh-at-1-a', cap: 'Shield pigtail inductance: 5 nH vs 50 nH', cir: 'lesson33_shield_pigtail.cir' }
+                ],
+                cirs: ['lesson33_cm_filter.cir', 'lesson33_shield_pigtail.cir']
+            },
+            {
+                n: 34, track: 'capstone', pathTag: 'Capstone · Path B', paths: ['B'],
+                title: 'Capstone: isolated MCU-based motor-drive interface',
+                question: 'Combine power input, current sense, gate drive, isolation, trip chain, thermal, and fault injection.',
+                tags: 'capstone motor drive dc-link ripple shunt trip chain latch',
+                checkpoints: [
+                    ['48 V DC-link ripple', '47.48–48.13 V (0.652 V p-p)'],
+                    ['30 A shunt trip chain', 'Gate off @ 16.10 µs, latch holds @ 50 µs']
+                ],
+                plates: [
+                    { fig: 'lesson-34-capstone-48-v-dc-link-10-a-pwm-load-esr-and-esl-ri', cap: '48 V DC-link, 10 A PWM load, ESR/ESL ripple', cir: 'lesson34_dc_link.cir' },
+                    { fig: 'lesson-34-capstone-shunt-trip-chain-30-a-threshold-rc-blanki', cap: 'Shunt trip chain: 30 A threshold & RC blanking', cir: 'lesson34_trip_chain.cir' }
+                ],
+                cirs: ['lesson34_dc_link.cir', 'lesson34_trip_chain.cir']
+            },
+            {
+                n: 35, track: 'capstone', pathTag: 'Capstone · Path B', paths: ['B'],
+                title: 'Capstone: USB-C powered STM32F411CEU6 handheld controller',
+                question: '4-layer PCB, TPS2116 power ORing, USB-C/FS, LDO/PTC, OLED I²C, and encoder debounce end to end.',
+                tags: 'capstone stm32f411 usb-c tps2116 oring ldo ptc oled i2c encoder debounce',
+                checkpoints: [
+                    ['ORing rail / inrush / rev. I', '3.277–3.396 V / 373 mA / −1.6 nA'],
+                    ['USB-C CC1 / D+ attach (good)', '0.417 V / 2.996 V, 168.5 ns'],
+                    ['LDO baseline / droop / overshoot', '3.317 V / 21.0 mV / 21.4 mV'],
+                    ['OLED I²C 2.2 kΩ / 4.7 kΩ (30–70%)', '186.4 ns / 398.2 ns'],
+                    ['Encoder 10 nF / 100 nF crossings', '10 (2.85 V) / 2 (0.60 V)']
+                ],
+                plates: [
+                    { fig: 'lesson-35-dual-3-3-v-oring-with-tps2116-switchover-backfeed', cap: 'Dual 3.3 V ORing with TPS2116 switchover', cir: 'lesson35_power_or.cir' },
+                    { fig: 'lesson-35-usb-c-cc-sink-and-usb-fs-d-1-5k-vs-10k', cap: 'USB-C CC sink & USB FS D+ (1.5 kΩ vs 10 kΩ)', cir: 'lesson35_usb_c.cir' },
+                    { fig: 'lesson-35-usb-5-v-to-3-3-v-ldo-load-step-ptc-drop', cap: 'USB 5 V to 3.3 V LDO load step & PTC drop', cir: 'lesson35_ldo.cir' },
+                    { fig: 'lesson-35-oled-i2c-pull-up-2-2k-vs-4-7k-at-100-pf', cap: 'OLED I²C pull-up: 2.2 kΩ vs 4.7 kΩ @ 100 pF', cir: 'lesson35_oled_i2c.cir' },
+                    { fig: 'lesson-35-encoder-button-rc-filter-10-nf-vs-100-nf', cap: 'Encoder/button RC filter: 10 nF vs 100 nF', cir: 'lesson35_encoder_debounce.cir' }
+                ],
+                cirs: ['lesson35_power_or.cir', 'lesson35_usb_c.cir', 'lesson35_ldo.cir', 'lesson35_oled_i2c.cir', 'lesson35_encoder_debounce.cir']
+            }
+        ];
+
+        const FEATURED = [
+            {
+                lesson: 1, label: 'PLATE 01.1', title: 'GPIO Driving a Red LED',
+                fig: 'lesson-1-3-3-v-gpio-driving-a-red-led', cir: 'lesson01_led.cir',
+                caption: 'The starting point: turning an idealized “HIGH” pin into real current and forward voltage.',
+                stat: 'I_LED = 6.190 mA @ 3.3 V, 220 Ω'
+            },
+            {
+                lesson: 3, label: 'PLATE 03.2', title: 'Ground Bounce Through 5 nH',
+                fig: 'lesson-3-ground-bounce-1-a-in-10-ns-through-5-nh', cir: 'lesson03_ground_bounce.cir',
+                caption: 'Fast edges turn a tiny return-path inductance into a logic-threshold-breaking voltage spike.',
+                stat: '0.500 V (5 nH) vs 0.050 V (0.5 nH)'
+            },
+            {
+                lesson: 10, label: 'PLATE 10.1', title: 'TVS Loop Inductance Under ESD',
+                fig: 'lesson-10-esd-clamp-with-15-nh-tvs-loop-inductance', cir: 'lesson10_esd_15n.cir',
+                caption: 'A great TVS diode still fails if routed 15 nH away from the connector pin.',
+                stat: '458.05 V (15 nH) vs 53.09 V (1.5 nH)'
+            },
+            {
+                lesson: 17, label: 'PLATE 17.1', title: 'High-Side 48 V Current Shunt',
+                fig: 'lesson-17-high-side-10-mohm-shunt-48-v-common-mode-gain-49-9', cir: 'lesson17_shunt.cir',
+                caption: 'Why 1% resistor mismatch ruins CMRR when sensing millivolts on a 48 V bus.',
+                stat: '4.9879 V @ 10 A · −0.4708 V error'
+            },
+            {
+                lesson: 27, label: 'PLATE 27.1', title: '48 V Power-Stage Hot Loop',
+                fig: 'lesson-27-hot-loop-inductance-48-v-10-a-pulsed-load-20-nh-bu', cir: 'lesson27_hot_loop.cir',
+                caption: 'Tightening bus-cap loop inductance from 20 nH to 2 nH cuts ringing by 10×.',
+                stat: '8 V p-p → 0.8 V p-p'
+            },
+            {
+                lesson: 32, label: 'PLATE 32.1', title: 'USB ESD Capacitance Penalty',
+                fig: 'lesson-32-usb-edge-with-0-5-pf-versus-10-pf-esd-capacitance', cir: 'lesson32_usb_esd.cir',
+                caption: 'Choosing a 10 pF clamp instead of 0.5 pF nearly triples the USB edge rise time.',
+                stat: '276 ps (0.5 pF) vs 726 ps (10 pF)'
+            }
+        ];
+
+        const trackLabel = {
+            foundations: 'Foundations',
+            core: 'Board Core',
+            motor: 'Isolation & Motor',
+            io: 'Industrial I/O & EMC',
+            capstone: 'Capstone'
+        };
+
+        const pad2 = n => String(n).padStart(2, '0');
+
+        /* Render Featured Gallery */
+        const featuredGrid = document.getElementById('featuredGrid');
+        featuredGrid.innerHTML = FEATURED.map(item => `
+            <article class="plate featured-card">
+                <div class="plate-head">
+                    <span class="plate-id">${item.label}</span>
+                    <span>${item.cir}</span>
+                </div>
+                <button class="plate-btn js-open-plate" type="button"
+                    data-src="figures/${item.fig}.png"
+                    data-kicker="Lesson ${item.lesson} · ${trackLabel[LESSONS[item.lesson - 1].track]}"
+                    data-title="${item.title}"
+                    data-note="${item.stat} — ${item.caption}"
+                    data-asc="schematics/${item.fig}.asc"
+                    data-cir="embedded_sim/${item.cir}"
+                    data-md="lessons/EMBEDDED_LESSON${item.lesson}.md">
+                    <img src="figures/${item.fig}.png" alt="${item.title}" loading="lazy">
+                </button>
+                <div class="featured-meta">
+                    <div>
+                        <h3 class="featured-title">${item.title}</h3>
+                        <p class="featured-caption">${item.caption}</p>
+                    </div>
+                    <span class="featured-val">${item.stat}</span>
+                </div>
+            </article>
+        `).join('');
+
+        /* Render Capstone Thumbnails */
+        function renderCapstoneThumbs(lessonNum, containerId) {
+            const lesson = LESSONS.find(l => l.n === lessonNum);
+            const el = document.getElementById(containerId);
+            el.innerHTML = lesson.plates.map((p, idx) => `
+                <button class="cap-thumb js-open-plate" type="button"
+                    data-src="figures/${p.fig}.png"
+                    data-kicker="Lesson ${lesson.n} · Plate ${lesson.n}.${idx + 1}"
+                    data-title="${p.cap}"
+                    data-note="${lesson.checkpoints.map(c => c[0] + ': ' + c[1]).join(' · ')}"
+                    data-asc="schematics/${p.fig}.asc"
+                    data-cir="embedded_sim/${p.cir}"
+                    data-md="lessons/EMBEDDED_LESSON${lesson.n}.md">
+                    <img src="figures/${p.fig}.png" alt="${p.cap}" loading="lazy">
+                    <span>${p.cap}</span>
+                </button>
+            `).join('');
+        }
+        renderCapstoneThumbs(34, 'cap34Thumbs');
+        renderCapstoneThumbs(35, 'cap35Thumbs');
+
+        /* Render 35-Lesson Interactive Atlas */
+        const state = { track: 'all', path: 'all', q: '' };
+        const openSet = new Set([1, 13, 35]);
+
+        const atlasList = document.getElementById('atlasList');
+        const atlasCount = document.getElementById('atlasCount');
+
+        function filteredLessons() {
+            const q = state.q.trim().toLowerCase();
+            return LESSONS.filter(l => {
+                if (state.track !== 'all' && l.track !== state.track) return false;
+                if (state.path !== 'all' && !l.paths.includes(state.path)) return false;
+                if (q) {
+                    const blob = [
+                        'l' + l.n, 'lesson ' + l.n, l.title, l.question, l.tags,
+                        ...l.checkpoints.flat(),
+                        ...l.plates.map(p => p.cap + ' ' + p.cir)
+                    ].join(' ').toLowerCase();
+                    if (!blob.includes(q)) return false;
+                }
+                return true;
+            });
+        }
+
+        function renderAtlas() {
+            const items = filteredLessons();
+            const plateSum = items.reduce((acc, l) => acc + l.plates.length, 0);
+            atlasCount.textContent = `Showing ${items.length} of ${LESSONS.length} lessons · ${plateSum} schematic plate${plateSum === 1 ? '' : 's'}`;
+
+            if (items.length === 0) {
+                atlasList.innerHTML = `<div class="empty-state">No lessons match that filter. Try clearing the search or switching tracks.</div>`;
+                return;
+            }
+
+            atlasList.innerHTML = items.map(l => {
+                const isOpen = openSet.has(l.n);
+                const badgeClass = l.track === 'capstone' ? 'badge-copper' : (l.paths.includes('A') ? 'badge-emerald' : '');
+                return `
+                <article class="lesson-card ${isOpen ? 'open' : ''}" data-lesson="${l.n}">
+                    <button class="lesson-summary" type="button" aria-expanded="${isOpen}" data-toggle-lesson="${l.n}">
+                        <span class="lesson-num ${l.track === 'capstone' ? 'capstone' : ''}">L${pad2(l.n)}</span>
+                        <div class="lesson-main">
+                            <h3 class="lesson-title">${l.title}</h3>
+                            <p class="lesson-q">${l.question}</p>
+                        </div>
+                        <div class="lesson-badges">
+                            <span class="badge ${badgeClass}">${l.pathTag}</span>
+                            <span class="badge">${l.plates.length} plate${l.plates.length === 1 ? '' : 's'}</span>
+                        </div>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6"></path>
+                        </svg>
+                    </button>
+                    <div class="lesson-body">
+                        <p class="body-section-label">Reference Checkpoints (ngspice 36 @ 27 °C)</p>
+                        <div class="checkpoint-grid">
+                            ${l.checkpoints.map(([k, v]) => `
+                                <div class="cp-item">
+                                    <div class="cp-label">${k}</div>
+                                    <div class="cp-val">${v}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <p class="body-section-label">Schematic Plates (${l.plates.length}) — click any plate to enlarge</p>
+                        <div class="plate-grid">
+                            ${l.plates.map((p, idx) => `
+                                <div class="mini-plate">
+                                    <div class="mini-plate-head">
+                                        <span>FIG ${l.n}.${idx + 1}</span>
+                                        <span style="color:var(--muted); font-weight:500;">${p.cir}</span>
+                                    </div>
+                                    <button class="mini-plate-btn js-open-plate" type="button"
+                                        data-src="figures/${p.fig}.png"
+                                        data-kicker="Lesson ${l.n} · ${trackLabel[l.track]} · Plate ${l.n}.${idx + 1}"
+                                        data-title="${p.cap}"
+                                        data-note="${l.checkpoints.map(c => c[0] + ': ' + c[1]).join(' · ')}"
+                                        data-asc="schematics/${p.fig}.asc"
+                                        data-cir="embedded_sim/${p.cir}"
+                                        data-md="lessons/EMBEDDED_LESSON${l.n}.md">
+                                        <img src="figures/${p.fig}.png" alt="${p.cap}" loading="lazy">
+                                    </button>
+                                    <div class="mini-plate-cap">${p.cap}</div>
+                                    <div class="mini-plate-links">
+                                        <a href="schematics/${p.fig}.asc">.asc</a>
+                                        <a href="embedded_sim/${p.cir}">.cir</a>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="lesson-links">
+                            <a class="file-chip primary" href="lessons/EMBEDDED_LESSON${l.n}.md">Lesson ${l.n} Notes (.md)</a>
+                            ${l.cirs.map(c => `<a class="file-chip" href="embedded_sim/${c}">${c}</a>`).join('')}
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        renderAtlas();
+
+        /* Atlas Controls */
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                state.track = btn.dataset.track;
+                renderAtlas();
+            });
+        });
+
+        document.querySelectorAll('.pill-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                state.path = btn.dataset.path;
+                renderAtlas();
+            });
+        });
+
+        document.getElementById('atlasSearch').addEventListener('input', e => {
+            state.q = e.target.value;
+            renderAtlas();
+        });
+
+        document.getElementById('expandAllBtn').addEventListener('click', () => {
+            filteredLessons().forEach(l => openSet.add(l.n));
+            renderAtlas();
+        });
+
+        document.getElementById('collapseAllBtn').addEventListener('click', () => {
+            openSet.clear();
+            renderAtlas();
+        });
+
+        atlasList.addEventListener('click', e => {
+            const toggle = e.target.closest('[data-toggle-lesson]');
+            if (!toggle) return;
+            const n = Number(toggle.dataset.toggleLesson);
+            if (openSet.has(n)) {
+                openSet.delete(n);
+            } else {
+                openSet.add(n);
+            }
+            const card = toggle.closest('.lesson-card');
+            card.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', openSet.has(n) ? 'true' : 'false');
+        });
+
+        /* Copy buttons */
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = document.getElementById(btn.dataset.copy);
+                const text = target.textContent;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        const prev = btn.textContent;
+                        btn.textContent = 'Copied';
+                        setTimeout(() => { btn.textContent = prev; }, 1400);
+                    });
+                }
+            });
+        });
+
+        /* Lightbox viewer — cycles through all unique rendered plates on the page */
+        const lb = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lbImg');
+        const lbKicker = document.getElementById('lbKicker');
+        const lbTitle = document.getElementById('lbTitle');
+        const lbNote = document.getElementById('lbNote');
+        const lbCounter = document.getElementById('lbCounter');
+        const lbLinks = document.getElementById('lbLinks');
+
+        const ALL_PLATES = [];
+        LESSONS.forEach(l => {
+            l.plates.forEach((p, idx) => {
+                ALL_PLATES.push({
+                    src: `figures/${p.fig}.png`,
+                    kicker: `Lesson ${l.n} · ${trackLabel[l.track]} · Plate ${l.n}.${idx + 1}`,
+                    title: p.cap,
+                    note: l.checkpoints.map(c => `${c[0]}: ${c[1]}`).join(' · '),
+                    asc: `schematics/${p.fig}.asc`,
+                    cir: `embedded_sim/${p.cir}`,
+                    md: `lessons/EMBEDDED_LESSON${l.n}.md`
+                });
+            });
+        });
+
+        let lbIndex = 0;
+
+        function showPlate(data) {
+            const foundIdx = ALL_PLATES.findIndex(p => p.src === data.src);
+            if (foundIdx >= 0) lbIndex = foundIdx;
+            lbImg.src = data.src;
+            lbImg.alt = data.title || 'Schematic plate';
+            lbKicker.textContent = data.kicker || '';
+            lbTitle.textContent = data.title || '';
+            lbNote.textContent = data.note || '';
+            lbCounter.textContent = `${lbIndex + 1} / ${ALL_PLATES.length}`;
+            lbLinks.innerHTML = [
+                data.md ? `<a class="file-chip primary" href="${data.md}">Lesson .md</a>` : '',
+                data.asc ? `<a class="file-chip" href="${data.asc}">aiSPICE .asc</a>` : '',
+                data.cir ? `<a class="file-chip" href="${data.cir}">ngspice .cir</a>` : '',
+                `<a class="file-chip" href="${data.src}" target="_blank" rel="noopener">Raw PNG</a>`
+            ].join('');
+            lb.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lb.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function stepPlate(delta) {
+            lbIndex = (lbIndex + delta + ALL_PLATES.length) % ALL_PLATES.length;
+            showPlate(ALL_PLATES[lbIndex]);
+        }
+
+        document.addEventListener('click', e => {
+            const trigger = e.target.closest('.js-open-plate');
+            if (!trigger) return;
+            showPlate({
+                src: trigger.dataset.src,
+                kicker: trigger.dataset.kicker,
+                title: trigger.dataset.title,
+                note: trigger.dataset.note,
+                asc: trigger.dataset.asc,
+                cir: trigger.dataset.cir,
+                md: trigger.dataset.md
+            });
+        });
+
+        document.getElementById('lbClose').addEventListener('click', closeLightbox);
+        document.getElementById('lbPrev').addEventListener('click', () => stepPlate(-1));
+        document.getElementById('lbNext').addEventListener('click', () => stepPlate(1));
+        lb.addEventListener('click', e => {
+            if (e.target === lb) closeLightbox();
+        });
+        document.addEventListener('keydown', e => {
+            if (!lb.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') stepPlate(-1);
+            if (e.key === 'ArrowRight') stepPlate(1);
+        });
+    </script>
+</body>
+</html>
