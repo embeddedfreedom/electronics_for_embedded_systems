@@ -2,6 +2,9 @@
 # Keep the .cir netlists; drop the .log/.txt waveforms they produce.
 embedded_sim/*.log
 embedded_sim/*.txt
+netlist/*.log
+netlist/*.txt
+.ngspice_temp/
 
 # OS noise
 .DS_Store

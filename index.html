@@ -337,6 +337,42 @@
             margin: 0 auto;
         }
 
+        /* ── Dark Oscilloscope Plate Frame ── */
+        .plate.scope-plate {
+            background: #0c1115;
+            border-color: #2b3c47;
+            box-shadow: 0 6px 22px rgba(12, 17, 21, 0.22);
+        }
+
+        .plate.scope-plate .plate-head {
+            background: #12191f;
+            border-bottom-color: #24333d;
+            color: #93a7b4;
+        }
+
+        .plate.scope-plate .plate-id {
+            color: #ffd23f;
+        }
+
+        .plate.scope-plate .plate-btn {
+            background: #0c1115;
+            padding: 6px;
+        }
+
+        .plate.scope-plate .plate-btn:hover {
+            background: #10171d;
+        }
+
+        .plate.scope-plate .plate-foot {
+            background: #12191f;
+            border-top-color: #24333d;
+            color: #b7c7d2;
+        }
+
+        .plate.scope-plate .plate-foot strong {
+            color: #38d9f5;
+        }
+
         .plate-foot {
             display: flex;
             align-items: center;
@@ -358,7 +394,7 @@
         /* ── Metrics Strip ── */
         .metrics {
             display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
+            grid-template-columns: repeat(6, minmax(0, 1fr));
             margin-top: 34px;
             background: var(--card);
             border: 1px solid var(--rule-strong);
@@ -935,6 +971,134 @@
             gap: 10px;
         }
 
+        /* ── Lesson View Switcher (Schematics / Waveforms) ── */
+        .view-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 0 0 12px;
+        }
+
+        .view-toggle {
+            display: inline-flex;
+            border: 1px solid var(--rule-strong);
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--paper);
+        }
+
+        .view-btn {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border: 0;
+            background: transparent;
+            color: var(--ink-soft);
+            cursor: pointer;
+            transition: background 0.14s ease, color 0.14s ease;
+        }
+
+        .view-btn:hover {
+            background: var(--paper-deep);
+            color: var(--ink);
+        }
+
+        .view-btn.active {
+            background: var(--emerald);
+            color: #fff;
+        }
+
+        .view-btn.wave-btn.active {
+            background: #101920;
+            color: #ffd23f;
+        }
+
+        .mini-plate.scope-mini {
+            background: #0c1115;
+            border-color: #2b3c47;
+        }
+
+        .mini-plate.scope-mini .mini-plate-head {
+            background: #12191f;
+            border-bottom-color: #24333d;
+            color: #ffd23f;
+        }
+
+        .mini-plate.scope-mini .mini-plate-btn {
+            background: #0c1115;
+            padding: 4px;
+            height: 150px;
+        }
+
+        .mini-plate.scope-mini .mini-plate-btn:hover {
+            background: #10171d;
+        }
+
+        .mini-plate.scope-mini .mini-plate-cap {
+            background: #12191f;
+            border-top-color: #24333d;
+            color: #d6e2ea;
+        }
+
+        .mini-plate.scope-mini .mini-plate-links {
+            background: #12191f;
+        }
+
+        .mini-plate.scope-mini .mini-plate-links a {
+            color: #38d9f5;
+        }
+
+        .view-panel {
+            display: block;
+        }
+
+        .view-panel[hidden] {
+            display: none;
+        }
+
+        .ref-waves-box {
+            margin-top: 22px;
+            background: var(--card);
+            border: 1px solid var(--rule-strong);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .ref-waves-summary {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 16px;
+            background: #12191f;
+            color: #e5edf2;
+            border: 0;
+            cursor: pointer;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .ref-waves-summary span.sub {
+            color: #38d9f5;
+            font-weight: 500;
+        }
+
+        .ref-waves-body {
+            padding: 14px;
+            background: #fbf9f4;
+            border-top: 1px solid var(--rule);
+        }
+
+        .ref-waves-body[hidden] {
+            display: none;
+        }
+
         .lesson-links {
             display: flex;
             flex-wrap: wrap;
@@ -1372,6 +1536,64 @@
             color: #fff;
         }
 
+        .lb-head-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .lb-mode-toggle {
+            display: inline-flex;
+            border: 1px solid var(--rule-strong);
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .lb-mode-toggle[hidden] {
+            display: none;
+        }
+
+        .lb-mode-btn {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 6px 10px;
+            border: 0;
+            background: transparent;
+            color: var(--ink-soft);
+            cursor: pointer;
+        }
+
+        .lb-mode-btn.active {
+            background: var(--emerald);
+            color: #fff;
+        }
+
+        .lb-mode-btn.wave.active {
+            background: #0c1115;
+            color: #ffd23f;
+        }
+
+        .lb-dialog.is-wave .lb-stage {
+            background: #0c1115;
+        }
+
+        .lb-dialog.is-wave .lb-nav {
+            background: rgba(18, 25, 31, 0.9);
+            border-color: #3c505e;
+            color: #e5edf2;
+        }
+
+        .lb-dialog.is-wave .lb-nav:hover {
+            background: #ffd23f;
+            border-color: #ffd23f;
+            color: #0c1115;
+        }
+
         .lb-stage {
             position: relative;
             background: #fff;
@@ -1449,7 +1671,8 @@
             .run-grid { grid-template-columns: 1fr; }
             .docs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-            .metric:nth-child(3) { border-right: none; }
+            .metric:nth-child(3),
+            .metric:nth-child(6) { border-right: none; }
             .metric:nth-child(1),
             .metric:nth-child(2),
             .metric:nth-child(3) { border-bottom: 1px solid var(--rule); }
@@ -1463,10 +1686,11 @@
             .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .metric { border-right: 1px solid var(--rule) !important; border-bottom: 1px solid var(--rule) !important; }
             .metric:nth-child(even) { border-right: none !important; }
-            .metric:last-child { grid-column: span 2; border-right: none !important; border-bottom: none !important; }
+            .metric:nth-last-child(-n+2) { border-bottom: none !important; }
             .lesson-summary { grid-template-columns: 46px minmax(0, 1fr) 22px; gap: 10px; padding: 12px; }
             .lesson-badges { display: none; }
             .lb-stage { padding: 14px 44px; }
+            .lb-head { flex-wrap: wrap; }
         }
     </style>
 </head>
@@ -1521,29 +1745,28 @@
                             <a class="btn btn-outline" href="#run">Run in ngspice</a>
                         </div>
                         <p class="hero-note">
-                            Click any schematic plate to inspect full resolution · All links use local relative paths
+                            Click any schematic or waveform to inspect full resolution · All links use local relative paths
                         </p>
                     </div>
 
-                    <figure class="plate" style="margin:0;">
+                    <figure class="plate scope-plate" style="margin:0;">
                         <div class="plate-head">
-                            <span class="plate-id">FIG 13.1 · BUCK CONVERTER</span>
-                            <span>lesson13_buck.cir</span>
+                            <span class="plate-id">SCOPE 18.2 · 60 V ZENER CLAMP</span>
+                            <span>lesson18_flyback_zener.cir</span>
                         </div>
-                        <button class="plate-btn js-open-plate" type="button"
-                            data-src="figures/lesson-13-open-loop-24-v-to-5-v-buck-500-khz-2-a.png"
-                            data-kicker="Lesson 13 · Switched-Mode Supplies"
-                            data-title="Open-loop 24 V to 5 V Buck (500 kHz, 2 A)"
-                            data-note="Vout = 5.0757 V · Ripple = 16.8 mV · Peak current = 2.448 A (2.2 µH variant: 3.79 A ripple)"
-                            data-asc="schematics/lesson-13-open-loop-24-v-to-5-v-buck-500-khz-2-a.asc"
-                            data-cir="embedded_sim/lesson13_buck.cir"
-                            data-md="lessons/EMBEDDED_LESSON13.md">
-                            <img src="figures/lesson-13-open-loop-24-v-to-5-v-buck-500-khz-2-a.png" alt="Open-loop 24 V to 5 V buck converter schematic at 500 kHz">
+                        <button class="plate-btn js-open-wave" type="button"
+                            data-src="graphs/lesson18_flyback_zener.png"
+                            data-kicker="Lesson 18 · Waveform Showcase · Oscilloscope"
+                            data-title="Same coil with a 60 V Zener clamp"
+                            data-note="Solid [L] = Voltage (V): drain node v(d) clamps at ~61.5 V. Dashed [R] = Current (A): coil current collapses from ~1.0 A to 0 A in ~0.21 ms (10× faster than a plain diode)."
+                            data-cir="embedded_sim/lesson18_flyback_zener.cir"
+                            data-md="lessons/EMBEDDED_LESSON18.md">
+                            <img src="graphs/lesson18_flyback_zener.png" alt="Dark oscilloscope waveform of a 24 V 10 mH coil clamped by a 60 V Zener diode">
                         </button>
                         <figcaption class="plate-foot">
-                            <span><strong>Vout:</strong> 5.0757 V</span>
-                            <span><strong>Ripple:</strong> 16.8 mV</span>
-                            <span><strong>Ipk:</strong> 2.448 A</span>
+                            <span><strong>Vclamp:</strong> 61.5 V</span>
+                            <span><strong>Decay:</strong> ~0.21 ms</span>
+                            <span><strong>Ipk:</strong> ~1.0 A</span>
                         </figcaption>
                     </figure>
                 </div>
@@ -1556,6 +1779,10 @@
                     <div class="metric">
                         <div class="metric-val">146</div>
                         <div class="metric-lbl">ngspice Netlists</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-val">146</div>
+                        <div class="metric-lbl">Scope Waveforms</div>
                     </div>
                     <div class="metric">
                         <div class="metric-val">88</div>
@@ -1618,7 +1845,7 @@
                     <div>
                         <p class="section-tag">Complete Curriculum · Lessons 1–35</p>
                         <h2>Interactive Circuit Atlas</h2>
-                        <p class="section-desc">Filter by track, study path, or keyword. Expand any lesson to view reference ngspice checkpoints, every rendered schematic plate, editable <code>.asc</code> sources, and runnable <code>.cir</code> netlists.</p>
+                        <p class="section-desc">Filter by track, study path, or keyword. Expand any lesson to switch between rendered <strong>Schematics</strong> and dark-oscilloscope <strong>Waveforms</strong>, inspect reference checkpoints, and open editable <code>.asc</code> or runnable <code>.cir</code> files.</p>
                     </div>
                 </div>
 
@@ -1657,6 +1884,16 @@
                 </div>
 
                 <div id="atlasList" class="atlas-list"></div>
+
+                <div class="ref-waves-box">
+                    <button id="refWavesToggle" class="ref-waves-summary" type="button" aria-expanded="false">
+                        <span>Reference Track 21–33 — Mechanism Waveforms (12 decks)</span>
+                        <span class="sub">Show waveforms ▾</span>
+                    </button>
+                    <div id="refWavesBody" class="ref-waves-body" hidden>
+                        <div id="refWavesGrid" class="plate-grid" style="margin-bottom:0;"></div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -1807,6 +2044,18 @@ done</pre>
                         <span class="doc-name">schematics/SCHEMATIC_CONVERSION.md</span>
                         <span class="doc-desc">aiSPICE netlist-to-schematic-to-PNG conversion procedure and roundtrip verification notes.</span>
                     </a>
+                    <a class="doc-card" href="graphs/README.md">
+                        <span class="doc-name">graphs/README.md</span>
+                        <span class="doc-desc">How all 146 dark oscilloscope waveform PNGs are generated and labeled via <code>generate_scope_graphs.py</code>.</span>
+                    </a>
+                    <a class="doc-card" href="figures/README.md">
+                        <span class="doc-name">figures/README.md</span>
+                        <span class="doc-desc">Index of all 88 rendered schematic PNG plates across Lessons 1–35.</span>
+                    </a>
+                    <a class="doc-card" href="schematics/README.md">
+                        <span class="doc-name">schematics/README.md</span>
+                        <span class="doc-desc">Index of all 88 editable aiSPICE <code>.asc</code> circuit sources.</span>
+                    </a>
                     <a class="doc-card" href="embedded_sim/README.md">
                         <span class="doc-name">embedded_sim/README.md</span>
                         <span class="doc-desc">Complete bench index, commands, and expected ngspice checkpoints across all 146 netlists.</span>
@@ -1858,7 +2107,13 @@ done</pre>
                     <div id="lbKicker" class="lb-kicker"></div>
                     <div id="lbTitle" class="lb-title"></div>
                 </div>
-                <button id="lbClose" class="lb-close" type="button" aria-label="Close schematic viewer">×</button>
+                <div class="lb-head-actions">
+                    <div id="lbModeToggle" class="lb-mode-toggle" hidden>
+                        <button id="lbModeSchem" class="lb-mode-btn" type="button">Schematic</button>
+                        <button id="lbModeWave" class="lb-mode-btn wave" type="button">Waveform</button>
+                    </div>
+                    <button id="lbClose" class="lb-close" type="button" aria-label="Close viewer">×</button>
+                </div>
             </div>
             <div class="lb-stage">
                 <button id="lbPrev" class="lb-nav lb-prev" type="button" aria-label="Previous plate">‹</button>
@@ -2546,9 +2801,891 @@ done</pre>
         renderCapstoneThumbs(34, 'cap34Thumbs');
         renderCapstoneThumbs(35, 'cap35Thumbs');
 
+        /* Verified waveform catalog (134 lesson graphs + 12 reference-track graphs = 146 total) */
+        const LESSON_GRAPHS = {
+  "1": [
+    {
+      "g": "lesson01_divider_dc",
+      "cap": "12 V divider with ADC leakage",
+      "cir": "lesson01_divider.cir"
+    },
+    {
+      "g": "lesson01_led_dc",
+      "cap": "3.3 V GPIO driving a red LED",
+      "cir": "lesson01_led.cir"
+    }
+  ],
+  "2": [
+    {
+      "g": "lesson02_bypass_5n",
+      "cap": "Decoupling loop with 5 nH ESL",
+      "cir": "lesson02_bypass.cir"
+    },
+    {
+      "g": "lesson02_bypass_05n",
+      "cap": "Decoupling loop with 0.5 nH ESL",
+      "cir": "lesson02_bypass_05n.cir"
+    },
+    {
+      "g": "lesson02_rc_tran",
+      "cap": "RC step and AC response (Transient)",
+      "cir": "lesson02_rc.cir"
+    },
+    {
+      "g": "lesson02_rc_ac",
+      "cap": "RC step and AC response (AC)",
+      "cir": "lesson02_rc.cir"
+    }
+  ],
+  "3": [
+    {
+      "g": "lesson03_gb_5n",
+      "cap": "Ground bounce, 1 A in 10 ns through 5 nH",
+      "cir": "lesson03_ground_bounce.cir"
+    },
+    {
+      "g": "lesson03_gb_05n",
+      "cap": "Ground bounce, 1 A in 10 ns through 0.5 nH",
+      "cir": "lesson03_ground_bounce_05n.cir"
+    },
+    {
+      "g": "lesson03_gb_20n",
+      "cap": "Ground bounce, 1 A in 10 ns through 20 nH",
+      "cir": "lesson03_ground_bounce_20n.cir"
+    },
+    {
+      "g": "lesson03_trace_dc",
+      "cap": "50 mil, 1 oz, 2 in trace at 2 A",
+      "cir": "lesson03_trace.cir"
+    }
+  ],
+  "4": [
+    {
+      "g": "lesson04_tline_10_open",
+      "cap": "50 ohm line, 1 ns delay, source 10 ohm, open load",
+      "cir": "lesson04_tline.cir"
+    },
+    {
+      "g": "lesson04_tline_10_50",
+      "cap": "50 ohm line, 10 ohm source, 50 ohm load",
+      "cir": "lesson04_tline_10_50.cir"
+    },
+    {
+      "g": "lesson04_tline_50_50",
+      "cap": "50 ohm line, 50 ohm source, 50 ohm load",
+      "cir": "lesson04_tline_50_50.cir"
+    },
+    {
+      "g": "lesson04_tline_50_open",
+      "cap": "50 ohm line, 1 ns delay, source 50 ohm, open load",
+      "cir": "lesson04_tline_50_open.cir"
+    }
+  ],
+  "5": [
+    {
+      "g": "lesson05_crystal",
+      "cap": "8 MHz crystal model, series and parallel resonance",
+      "cir": "lesson05_crystal.cir"
+    },
+    {
+      "g": "lesson05_crystal_cl10",
+      "cap": "8 MHz crystal with 10 pF load capacitance",
+      "cir": "lesson05_crystal_cl10.cir"
+    },
+    {
+      "g": "lesson05_crystal_cl10_5",
+      "cap": "8 MHz crystal with 10.5 pF effective load capacitance",
+      "cir": "lesson05_crystal_cl10_5.cir"
+    },
+    {
+      "g": "lesson05_crystal_cl15",
+      "cap": "8 MHz crystal with 15 pF load capacitance",
+      "cir": "lesson05_crystal_cl15.cir"
+    }
+  ],
+  "6": [
+    {
+      "g": "lesson06_mosfet_dc",
+      "cap": "Low-side power MOSFET, 24 V / 5 A static switch",
+      "cir": "lesson06_mosfet.cir"
+    },
+    {
+      "g": "lesson06_mosfet_sw",
+      "cap": "MOSFET switching with gate resistance and Miller capacitance",
+      "cir": "lesson06_mosfet_sw.cir"
+    },
+    {
+      "g": "lesson06_relay",
+      "cap": "12 V relay driver, 2N3904 low-side, flyback diode",
+      "cir": "lesson06_relay.cir"
+    },
+    {
+      "g": "lesson06_relay_nodiode",
+      "cap": "12 V relay driver, 2N3904 low-side, flyback diode",
+      "cir": "lesson06_relay_nodiode.cir"
+    }
+  ],
+  "7": [
+    {
+      "g": "lesson07_comparator",
+      "cap": "Comparator with positive feedback hysteresis",
+      "cir": "lesson07_comparator.cir"
+    },
+    {
+      "g": "lesson07_opamp_ac",
+      "cap": "Non-inverting op-amp, gain 10, 1 MHz GBW model",
+      "cir": "lesson07_opamp.cir"
+    },
+    {
+      "g": "lesson07_opamp_tran",
+      "cap": "Non-inverting op-amp step response, gain 10",
+      "cir": "lesson07_opamp_tran.cir"
+    }
+  ],
+  "8": [
+    {
+      "g": "lesson08_pdn",
+      "cap": "PDN impedance, 10 uF bulk + 100 nF ceramic",
+      "cir": "lesson08_pdn.cir"
+    },
+    {
+      "g": "lesson08_pdn_4x",
+      "cap": "PDN impedance, 10 uF + 4x 100 nF",
+      "cir": "lesson08_pdn_4x.cir"
+    },
+    {
+      "g": "lesson08_pdn_4x_esr",
+      "cap": "PDN impedance, 10 uF with 100 mOhm ESR + 4x 100 nF",
+      "cir": "lesson08_pdn_4x_esr.cir"
+    },
+    {
+      "g": "lesson08_pdn_tran",
+      "cap": "PDN transient, 1 A 100 ns pulse, 10 uF + 100 nF",
+      "cir": "lesson08_pdn_tran.cir"
+    },
+    {
+      "g": "lesson08_pdn_tran_4x",
+      "cap": "PDN transient, 1 A 100 ns pulse, 10 uF + 4x 100 nF",
+      "cir": "lesson08_pdn_tran_4x.cir"
+    },
+    {
+      "g": "lesson08_pdn_tran_4x_esr",
+      "cap": "PDN transient, 1 A 100 ns pulse, 10 uF + 4x 100 nF",
+      "cir": "lesson08_pdn_tran_4x_esr.cir"
+    }
+  ],
+  "9": [
+    {
+      "g": "lesson09_stub",
+      "cap": "Quarter-wave stub notch on a 50 ohm line",
+      "cir": "lesson09_stub.cir"
+    }
+  ],
+  "10": [
+    {
+      "g": "lesson10_esd_15n",
+      "cap": "ESD clamp with 15 nH TVS loop inductance",
+      "cir": "lesson10_esd_15n.cir"
+    },
+    {
+      "g": "lesson10_esd_1n5",
+      "cap": "ESD clamp with 1.5 nH TVS loop inductance",
+      "cir": "lesson10_esd_1n5.cir"
+    },
+    {
+      "g": "lesson10_esd_50n",
+      "cap": "ESD clamp with 50 nH TVS loop inductance",
+      "cir": "lesson10_esd_50n.cir"
+    },
+    {
+      "g": "lesson10_esd_rc10",
+      "cap": "ESD clamp plus 10 ohm series resistor and 100 pF IC input",
+      "cir": "lesson10_esd_rc10.cir"
+    },
+    {
+      "g": "lesson10_esd_rc100",
+      "cap": "ESD clamp plus 100 ohm series resistor and 100 pF IC input",
+      "cir": "lesson10_esd_rc100.cir"
+    },
+    {
+      "g": "lesson10_tvs",
+      "cap": "TVS reverse clamp voltage vs surge current",
+      "cir": "lesson10_tvs.cir"
+    }
+  ],
+  "11": [
+    {
+      "g": "lesson11_hotplug",
+      "cap": "Hot-plug into an undamped input LC, no TVS",
+      "cir": "lesson11_hotplug.cir"
+    },
+    {
+      "g": "lesson11_hotplug_tvs",
+      "cap": "Hot-plug with a 27 V TVS at the input capacitor",
+      "cir": "lesson11_hotplug_tvs.cir"
+    },
+    {
+      "g": "lesson11_inrush",
+      "cap": "24 V input step into 100 uF through cable L and R",
+      "cir": "lesson11_inrush.cir"
+    },
+    {
+      "g": "lesson11_inrush_lowr",
+      "cap": "Same inrush with only 10 mOhm cable resistance",
+      "cir": "lesson11_inrush_lowr.cir"
+    },
+    {
+      "g": "lesson11_inrush_ntc",
+      "cap": "Inrush with a 5 ohm NTC/limiter in series",
+      "cir": "lesson11_inrush_ntc.cir"
+    },
+    {
+      "g": "lesson11_reverse",
+      "cap": "P-channel MOSFET reverse-polarity protection, DC sweep",
+      "cir": "lesson11_reverse.cir"
+    }
+  ],
+  "12": [
+    {
+      "g": "lesson12_ldo_dc",
+      "cap": "Discrete PNP LDO, DC load sweep",
+      "cir": "lesson12_ldo_dc.cir"
+    },
+    {
+      "g": "lesson12_ldo_derated",
+      "cap": "Output capacitor derating, 3 uF effective",
+      "cir": "lesson12_ldo_derated.cir"
+    },
+    {
+      "g": "lesson12_ldo_dropout",
+      "cap": "LDO dropout curve, 100 mA load",
+      "cir": "lesson12_ldo_dropout.cir"
+    },
+    {
+      "g": "lesson12_ldo_psrr",
+      "cap": "LDO PSRR, AC sweep with 1 V AC on the input",
+      "cir": "lesson12_ldo_psrr.cir"
+    },
+    {
+      "g": "lesson12_ldo_tran",
+      "cap": "LDO load-step transient, 10 uF output capacitor",
+      "cir": "lesson12_ldo_tran.cir"
+    }
+  ],
+  "13": [
+    {
+      "g": "lesson13_boost",
+      "cap": "Open-loop 5 V to 12 V boost, 500 kHz, 0.5 A",
+      "cir": "lesson13_boost.cir"
+    },
+    {
+      "g": "lesson13_buck",
+      "cap": "Open-loop 24 V to 5 V buck, 500 kHz, 2 A",
+      "cir": "lesson13_buck.cir"
+    },
+    {
+      "g": "lesson13_buck_lowsat",
+      "cap": "Same buck with a 2.2 uH inductor (saturation proxy)",
+      "cir": "lesson13_buck_lowsat.cir"
+    }
+  ],
+  "14": [
+    {
+      "g": "lesson14_por",
+      "cap": "3.3 V rail ramp with a brownout dip and POR comparator",
+      "cir": "lesson14_por.cir"
+    },
+    {
+      "g": "lesson14_reset",
+      "cap": "NRST reset network, 10k pull-up, 100 nF, button and series R",
+      "cir": "lesson14_reset.cir"
+    },
+    {
+      "g": "lesson14_vcap",
+      "cap": "VCAP 2.2 uF with a 50 mA, 1 us load step",
+      "cir": "lesson14_vcap.cir"
+    },
+    {
+      "g": "lesson14_vcap_1u",
+      "cap": "VCAP derated to 1 uF, same 50 mA, 1 us load step",
+      "cir": "lesson14_vcap_1u.cir"
+    }
+  ],
+  "15": [
+    {
+      "g": "lesson15_kickback",
+      "cap": "Charge kickback into a 100 nF source capacitor, 10k source",
+      "cir": "lesson15_kickback.cir"
+    },
+    {
+      "g": "lesson15_sample_100k",
+      "cap": "SAR sampling, Rs=100k, Cs=12p, 1 us acquisition",
+      "cir": "lesson15_sample_100k.cir"
+    },
+    {
+      "g": "lesson15_sample_10k",
+      "cap": "SAR sampling, Rs=10k, Cs=12p, 1 us acquisition",
+      "cir": "lesson15_sample_10k.cir"
+    },
+    {
+      "g": "lesson15_sample_1k",
+      "cap": "SAR sampling, Rs=1k, Cs=12p, 1 us acquisition",
+      "cir": "lesson15_sample_1k.cir"
+    }
+  ],
+  "16": [
+    {
+      "g": "lesson16_antialias",
+      "cap": "1 kHz, 2nd-order Butterworth Sallen-Key anti-alias filter",
+      "cir": "lesson16_antialias.cir"
+    },
+    {
+      "g": "lesson16_antialias_rc",
+      "cap": "First-order RC anti-alias filter, 1 kHz",
+      "cir": "lesson16_antialias_rc.cir"
+    },
+    {
+      "g": "lesson16_bridge",
+      "cap": "350 ohm Wheatstone bridge, one active gauge, gain 200",
+      "cir": "lesson16_bridge.cir"
+    }
+  ],
+  "17": [
+    {
+      "g": "lesson17_kelvin",
+      "cap": "Kelvin sense versus sense after a 10 mOhm lead",
+      "cir": "lesson17_kelvin.cir"
+    },
+    {
+      "g": "lesson17_shunt",
+      "cap": "High-side 10 mOhm shunt, 48 V common mode, gain 49.9",
+      "cir": "lesson17_shunt.cir"
+    },
+    {
+      "g": "lesson17_shunt_mismatch",
+      "cap": "Same shunt and diff amp with R2 1% high",
+      "cir": "lesson17_shunt_mismatch.cir"
+    }
+  ],
+  "18": [
+    {
+      "g": "lesson18_flyback_diode",
+      "cap": "24 V, 1 A, 10 mH coil with a flyback diode",
+      "cir": "lesson18_flyback_diode.cir"
+    },
+    {
+      "g": "lesson18_flyback_zener",
+      "cap": "Same coil with a 60 V Zener clamp",
+      "cir": "lesson18_flyback_zener.cir"
+    },
+    {
+      "g": "lesson18_gate",
+      "cap": "Low-side MOSFET, 24 V / 1 A / 10 mH inductive load, 10 ohm gate",
+      "cir": "lesson18_gate.cir"
+    },
+    {
+      "g": "lesson18_gate_edge",
+      "cap": "Gate-edge detail, 10 ohm gate, turn-on and turn-off",
+      "cir": "lesson18_gate_edge.cir"
+    },
+    {
+      "g": "lesson18_gate_edge_slow",
+      "cap": "Gate-edge detail, 100 ohm gate, turn-on and turn-off",
+      "cir": "lesson18_gate_edge_slow.cir"
+    },
+    {
+      "g": "lesson18_gate_slow",
+      "cap": "Same load with 100 ohm gate resistor",
+      "cir": "lesson18_gate_slow.cir"
+    }
+  ],
+  "19": [
+    {
+      "g": "lesson19_clamp_100r",
+      "cap": "5 V driver into a 3.3 V input, 100 ohm series, clamp diodes",
+      "cir": "lesson19_clamp_100r.cir"
+    },
+    {
+      "g": "lesson19_clamp_1k",
+      "cap": "5 V driver into a 3.3 V input, 1k series, clamp diodes",
+      "cir": "lesson19_clamp_1k.cir"
+    },
+    {
+      "g": "lesson19_i2c_2k2",
+      "cap": "I2C open-drain rise time, Rp=2.2k, Cb=100p",
+      "cir": "lesson19_i2c_2k2.cir"
+    },
+    {
+      "g": "lesson19_i2c_2k2_400p",
+      "cap": "I2C open-drain rise time, Rp=2.2k, Cb=400p",
+      "cir": "lesson19_i2c_2k2_400p.cir"
+    },
+    {
+      "g": "lesson19_i2c_4k7",
+      "cap": "I2C open-drain rise time, Rp=4.7k, Cb=100p",
+      "cir": "lesson19_i2c_4k7.cir"
+    },
+    {
+      "g": "lesson19_spi_33r",
+      "cap": "Fast 3.3 V driver into a 50 ohm trace, 33 ohm series damping",
+      "cir": "lesson19_spi_33r.cir"
+    },
+    {
+      "g": "lesson19_spi_noseries",
+      "cap": "Fast 3.3 V driver into a 50 ohm trace, no series resistor",
+      "cir": "lesson19_spi_noseries.cir"
+    }
+  ],
+  "20": [
+    {
+      "g": "lesson20_emi_filter",
+      "cap": "Same buck with a 2.2 uH / 22 uF input pi filter",
+      "cir": "lesson20_emi_filter.cir"
+    },
+    {
+      "g": "lesson20_emi_nofilter",
+      "cap": "24 V to 5 V buck input current, no input filter",
+      "cir": "lesson20_emi_nofilter.cir"
+    },
+    {
+      "g": "lesson20_probe_loading",
+      "cap": "10:1 probe loading a 100k source, 10 pF tip capacitance",
+      "cir": "lesson20_probe_loading.cir"
+    },
+    {
+      "g": "lesson20_short",
+      "cap": "3.3 V CMOS output shorted to ground, no series protection",
+      "cir": "lesson20_short.cir"
+    },
+    {
+      "g": "lesson20_short_100r",
+      "cap": "Same pin with 100 ohm series protection",
+      "cir": "lesson20_short_100r.cir"
+    },
+    {
+      "g": "lesson20_startup_cc",
+      "cap": "5 V / 1 A current-limited bench supply charging 100 uF",
+      "cir": "lesson20_startup_cc.cir"
+    },
+    {
+      "g": "lesson20_startup_ideal",
+      "cap": "Ideal 5 V source charging 100 uF, no current limit",
+      "cir": "lesson20_startup_ideal.cir"
+    }
+  ],
+  "21": [
+    {
+      "g": "lesson21_cmti_10p",
+      "cap": "CMTI, 10 pF barrier, 20 kV/us common-mode step",
+      "cir": "lesson21_cmti_10p.cir"
+    },
+    {
+      "g": "lesson21_cmti_1p",
+      "cap": "CMTI, 1 pF barrier, 20 kV/us common-mode step",
+      "cir": "lesson21_cmti_1p.cir"
+    },
+    {
+      "g": "lesson21_cmti_3p",
+      "cap": "CMTI, 3 pF barrier, 20 kV/us common-mode step",
+      "cir": "lesson21_cmti_3p.cir"
+    },
+    {
+      "g": "lesson21_cmti_3p_10k",
+      "cap": "CMTI, 3 pF barrier, 10 kV/us common-mode step",
+      "cir": "lesson21_cmti_3p_10k.cir"
+    },
+    {
+      "g": "lesson21_cmti_3p_5k",
+      "cap": "CMTI, 3 pF barrier, 5 kV/us common-mode step",
+      "cir": "lesson21_cmti_3p_5k.cir"
+    },
+    {
+      "g": "lesson21_flyback_ripple",
+      "cap": "Switched flyback, 24 V to 5 V / 1 A, fixed duty",
+      "cir": "lesson21_flyback_ripple.cir"
+    },
+    {
+      "g": "lesson21_isolated_supply",
+      "cap": "DCP010505DBP equivalent + TPS7A4901 post-regulator",
+      "cir": "lesson21_isolated_supply.cir"
+    },
+    {
+      "g": "lesson21_isolator_100m",
+      "cap": "ISO7741 timing model, 100 Mbps, tPLH 10.7 ns, tPHL 11.2 ns",
+      "cir": "lesson21_isolator_100m.cir"
+    },
+    {
+      "g": "lesson21_isolator_10m",
+      "cap": "ISO7741 timing model, 10 Mbps, tPLH 10.7 ns, tPHL 11.2 ns",
+      "cir": "lesson21_isolator_10m.cir"
+    },
+    {
+      "g": "lesson21_isolator_1m",
+      "cap": "ISO7741 timing model, 1 Mbps, tPLH 10.7 ns, tPHL 11.2 ns",
+      "cir": "lesson21_isolator_1m.cir"
+    },
+    {
+      "g": "lesson21_isolator_25m",
+      "cap": "Behavioral digital isolator, 25 MHz, asymmetric delay",
+      "cir": "lesson21_isolator_25m.cir"
+    },
+    {
+      "g": "lesson21_leakage",
+      "cap": "Barrier impedance versus frequency, 1 Gohm in parallel with 10 pF",
+      "cir": "lesson21_leakage.cir"
+    },
+    {
+      "g": "lesson21_leakage_10m",
+      "cap": "Barrier impedance versus frequency, 10 Mohm in parallel with 10 pF",
+      "cir": "lesson21_leakage_10m.cir"
+    }
+  ],
+  "22": [
+    {
+      "g": "lesson22_bootstrap",
+      "cap": "Bootstrap capacitor droop, 100 nF, 100 uA quiescent + 20 nC gate charge",
+      "cir": "lesson22_bootstrap.cir"
+    },
+    {
+      "g": "lesson22_deadtime",
+      "cap": "Half-bridge, no dead time, 100 ns gate edges",
+      "cir": "lesson22_deadtime.cir"
+    },
+    {
+      "g": "lesson22_deadtime_300n",
+      "cap": "Half-bridge, 300 ns dead time, 100 ns gate edges",
+      "cir": "lesson22_deadtime_300n.cir"
+    }
+  ],
+  "23": [
+    {
+      "g": "lesson23_brake",
+      "cap": "H-bridge brake, both low-side switches on, initial 2.4 A",
+      "cir": "lesson23_brake.cir"
+    },
+    {
+      "g": "lesson23_coast",
+      "cap": "H-bridge coast (all switches off), initial 2.4 A",
+      "cir": "lesson23_coast.cir"
+    },
+    {
+      "g": "lesson23_hbridge_pwm",
+      "cap": "H-bridge PWM, 24 V, 1 mH / 5 ohm motor, 20 kHz, D = 0.5",
+      "cir": "lesson23_hbridge_pwm.cir"
+    }
+  ],
+  "24": [
+    {
+      "g": "lesson24_shunt_10",
+      "cap": "Low-side shunt window, center-aligned PWM, D = 0.10",
+      "cir": "lesson24_shunt_10.cir"
+    },
+    {
+      "g": "lesson24_shunt_95",
+      "cap": "Low-side shunt window, center-aligned PWM, D = 0.95",
+      "cir": "lesson24_shunt_95.cir"
+    }
+  ],
+  "25": [
+    {
+      "g": "lesson25_chopper",
+      "cap": "Stepper phase chopper, 24 V, 2 mH / 1.5 ohm, 30 kHz, slow decay",
+      "cir": "lesson25_chopper.cir"
+    },
+    {
+      "g": "lesson25_current_rise",
+      "cap": "Stepper winding current rise, 24 V, 2 mH, 1.5 ohm",
+      "cir": "lesson25_current_rise.cir"
+    }
+  ],
+  "26": [
+    {
+      "g": "lesson26_encoder_open",
+      "cap": "RS-422 encoder line, 100 ohm, 5 ns delay, unterminated receiver",
+      "cir": "lesson26_encoder_open.cir"
+    },
+    {
+      "g": "lesson26_encoder_terminated",
+      "cap": "RS-422 encoder line, 100 ohm, 5 ns delay, terminated 100 ohm",
+      "cir": "lesson26_encoder_terminated.cir"
+    }
+  ],
+  "27": [
+    {
+      "g": "lesson27_hot_loop",
+      "cap": "Hot-loop inductance, 48 V 10 A pulsed load, 20 nH bus loop",
+      "cir": "lesson27_hot_loop.cir"
+    },
+    {
+      "g": "lesson27_hot_loop_2n",
+      "cap": "Reduced hot-loop inductance, 48 V 10 A pulsed load, 2 nH bus loop",
+      "cir": "lesson27_hot_loop_2n.cir"
+    },
+    {
+      "g": "lesson27_kelvin",
+      "cap": "Kelvin versus shared-path shunt sensing, 1 m ohm shunt, 20 A",
+      "cir": "lesson27_kelvin.cir"
+    }
+  ],
+  "28": [
+    {
+      "g": "lesson28_brake_chopper",
+      "cap": "48 V regen clamp, 10 A into 1000 uF, 2 ohm brake chopper at 54 V",
+      "cir": "lesson28_brake_chopper.cir"
+    },
+    {
+      "g": "lesson28_precharge",
+      "cap": "48 V precharge, 47 ohm into 1000 uF, bypass at 300 ms",
+      "cir": "lesson28_precharge.cir"
+    },
+    {
+      "g": "lesson28_precharge_direct",
+      "cap": "No precharge, 48 V into 1000 uF through 100 m ohm battery path",
+      "cir": "lesson28_precharge_direct.cir"
+    }
+  ],
+  "29": [
+    {
+      "g": "lesson29_desat",
+      "cap": "Desaturation detection, 2.2 us RC filter, 2 us blanking mask",
+      "cir": "lesson29_desat.cir"
+    },
+    {
+      "g": "lesson29_trip",
+      "cap": "Overcurrent trip, direct versus 1 us blanking",
+      "cir": "lesson29_trip.cir"
+    }
+  ],
+  "30": [
+    {
+      "g": "lesson30_rs485_bias",
+      "cap": "RS-485 fail-safe bias, one versus two terminations",
+      "cir": "lesson30_rs485_bias.cir"
+    },
+    {
+      "g": "lesson30_rs485_de",
+      "cap": "RS-485 DE release timing, proper versus early driver disable",
+      "cir": "lesson30_rs485_de.cir"
+    }
+  ],
+  "31": [
+    {
+      "g": "lesson31_can_1term",
+      "cap": "CAN bus equivalent, 120 ohm at the far end only",
+      "cir": "lesson31_can_1term.cir"
+    },
+    {
+      "g": "lesson31_can_2term",
+      "cap": "CAN bus equivalent, 120 ohm at both ends",
+      "cir": "lesson31_can_2term.cir"
+    }
+  ],
+  "32": [
+    {
+      "g": "lesson32_bob_smith",
+      "cap": "Ethernet common-mode choke and Bob Smith termination",
+      "cir": "lesson32_bob_smith.cir"
+    },
+    {
+      "g": "lesson32_usb_esd",
+      "cap": "USB edge with 0.5 pF versus 10 pF ESD capacitance",
+      "cir": "lesson32_usb_esd.cir"
+    }
+  ],
+  "33": [
+    {
+      "g": "lesson33_cm_filter",
+      "cap": "Common-mode filter, choke and Y capacitors, CM versus DM",
+      "cir": "lesson33_cm_filter.cir"
+    },
+    {
+      "g": "lesson33_shield_pigtail",
+      "cap": "Shield pigtail inductance, 5 nH versus 50 nH at 1 A common-mode",
+      "cir": "lesson33_shield_pigtail.cir"
+    }
+  ],
+  "34": [
+    {
+      "g": "lesson34_dc_link",
+      "cap": "Capstone 48 V DC link, 10 A PWM load, ESR and ESL ripple",
+      "cir": "lesson34_dc_link.cir"
+    },
+    {
+      "g": "lesson34_trip_chain",
+      "cap": "Capstone shunt trip chain, 30 A threshold, RC blanking, latched gate shutdown",
+      "cir": "lesson34_trip_chain.cir"
+    }
+  ],
+  "35": [
+    {
+      "g": "lesson35_encoder_debounce",
+      "cap": "Encoder/button RC filter, 10 nF vs 100 nF",
+      "cir": "lesson35_encoder_debounce.cir"
+    },
+    {
+      "g": "lesson35_ldo",
+      "cap": "USB 5 V to 3.3 V LDO load step, PTC drop",
+      "cir": "lesson35_ldo.cir"
+    },
+    {
+      "g": "lesson35_oled_i2c",
+      "cap": "OLED I2C pull-up, 2.2k vs 4.7k at 100 pF",
+      "cir": "lesson35_oled_i2c.cir"
+    },
+    {
+      "g": "lesson35_power_or",
+      "cap": "Dual 3.3 V ORing with TPS2116, switchover, backfeed",
+      "cir": "lesson35_power_or.cir"
+    },
+    {
+      "g": "lesson35_usb_c",
+      "cap": "USB-C CC sink and USB FS D+ 1.5k vs 10k",
+      "cir": "lesson35_usb_c.cir"
+    }
+  ]
+};
+        const REF_GRAPHS = [
+  {
+    "lesson": 21,
+    "g": "ref21_cmti",
+    "cap": "CMTI, 3 pF barrier, 20 kV/us common-mode step",
+    "cir": "ref21_cmti.cir"
+  },
+  {
+    "lesson": 21,
+    "g": "ref21_isolated_supply",
+    "cap": "DCP010505DBP equivalent + TPS7A4901 post-regulator",
+    "cir": "ref21_isolated_supply.cir"
+  },
+  {
+    "lesson": 21,
+    "g": "ref21_leakage",
+    "cap": "Barrier impedance versus frequency, 1 Gohm in parallel with 10 pF",
+    "cir": "ref21_leakage.cir"
+  },
+  {
+    "lesson": 21,
+    "g": "ref21_leakage_10m",
+    "cap": "Barrier impedance versus frequency, 10 Mohm in parallel with 10 pF",
+    "cir": "ref21_leakage_10m.cir"
+  },
+  {
+    "lesson": 22,
+    "g": "ref22_deadtime",
+    "cap": "Half-bridge, no dead time, 100 ns gate edges",
+    "cir": "ref22_deadtime.cir"
+  },
+  {
+    "lesson": 22,
+    "g": "ref22_deadtime_300n",
+    "cap": "Half-bridge, 300 ns dead time, 100 ns gate edges",
+    "cir": "ref22_deadtime_300n.cir"
+  },
+  {
+    "lesson": 24,
+    "g": "ref24_shunt_10",
+    "cap": "Low-side shunt window, center-aligned PWM, D = 0.10",
+    "cir": "ref24_shunt_10.cir"
+  },
+  {
+    "lesson": 24,
+    "g": "ref24_shunt_95",
+    "cap": "Low-side shunt window, center-aligned PWM, D = 0.95",
+    "cir": "ref24_shunt_95.cir"
+  },
+  {
+    "lesson": 29,
+    "g": "ref29_trip",
+    "cap": "Overcurrent trip, direct versus 1 us blanking",
+    "cir": "ref29_trip.cir"
+  },
+  {
+    "lesson": 30,
+    "g": "ref30_rs485_bias",
+    "cap": "RS-485 fail-safe bias, one versus two terminations",
+    "cir": "ref30_rs485_bias.cir"
+  },
+  {
+    "lesson": 31,
+    "g": "ref31_can_1term",
+    "cap": "CAN bus equivalent, 120 ohm at the far end only",
+    "cir": "ref31_can_1term.cir"
+  },
+  {
+    "lesson": 31,
+    "g": "ref31_can_2term",
+    "cap": "CAN bus equivalent, 120 ohm at both ends",
+    "cir": "ref31_can_2term.cir"
+  }
+];
+
+        /* Quick lookup: cir filename -> primary waveform entry */
+        const CIR_TO_GRAPH = {};
+        Object.entries(LESSON_GRAPHS).forEach(([ln, list]) => {
+            list.forEach(item => {
+                if (!CIR_TO_GRAPH[item.cir]) {
+                    CIR_TO_GRAPH[item.cir] = { ...item, lesson: Number(ln) };
+                }
+            });
+        });
+
+        /* Quick lookup: graph src -> matching schematic plate (if one exists) */
+        const CIR_TO_PLATE = {};
+        LESSONS.forEach(l => {
+            l.plates.forEach((p, idx) => {
+                if (!CIR_TO_PLATE[p.cir]) {
+                    CIR_TO_PLATE[p.cir] = {
+                        src: `figures/${p.fig}.png`,
+                        kicker: `Lesson ${l.n} · ${trackLabel[l.track]} · Plate ${l.n}.${idx + 1}`,
+                        title: p.cap,
+                        note: l.checkpoints.map(c => `${c[0]}: ${c[1]}`).join(' · '),
+                        asc: `schematics/${p.fig}.asc`,
+                        cir: `embedded_sim/${p.cir}`,
+                        md: `lessons/EMBEDDED_LESSON${l.n}.md`,
+                        kind: 'schem'
+                    };
+                }
+            });
+        });
+
+        /* Render Reference Track Waveforms (12 decks) */
+        const refWavesGrid = document.getElementById('refWavesGrid');
+        const refWavesToggle = document.getElementById('refWavesToggle');
+        const refWavesBody = document.getElementById('refWavesBody');
+        refWavesGrid.innerHTML = REF_GRAPHS.map(w => `
+            <div class="mini-plate scope-mini">
+                <div class="mini-plate-head">
+                    <span>REF ${w.lesson}</span>
+                    <span style="color:#93a7b4; font-weight:500;">${w.cir}</span>
+                </div>
+                <button class="mini-plate-btn js-open-wave" type="button"
+                    data-src="graphs/${w.g}.png"
+                    data-kicker="Reference Track · Lesson ${w.lesson} · Waveform"
+                    data-title="${w.cap}"
+                    data-note="Solid [L] / Dashed [R] — dark oscilloscope plot generated by graphs/generate_scope_graphs.py"
+                    data-cir="embedded_sim/${w.cir}"
+                    data-md="lessons/EMBEDDED_REFERENCE_21-33.md">
+                    <img src="graphs/${w.g}.png" alt="${w.cap}" loading="lazy">
+                </button>
+                <div class="mini-plate-cap">${w.cap}</div>
+                <div class="mini-plate-links">
+                    <a href="embedded_sim/${w.cir}">.cir</a>
+                    <a href="graphs/${w.g}.png" target="_blank" rel="noopener">raw PNG</a>
+                </div>
+            </div>
+        `).join('');
+
+        refWavesToggle.addEventListener('click', () => {
+            const expanded = refWavesToggle.getAttribute('aria-expanded') === 'true';
+            refWavesToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+            refWavesBody.hidden = expanded;
+            refWavesToggle.querySelector('.sub').textContent = expanded ? 'Show waveforms ▾' : 'Hide waveforms ▴';
+        });
+
         /* Render 35-Lesson Interactive Atlas */
         const state = { track: 'all', path: 'all', q: '' };
         const openSet = new Set([1, 13, 35]);
+        const activeView = new Map(); /* lessonNum -> 'schem' | 'wave' */
 
         const atlasList = document.getElementById('atlasList');
         const atlasCount = document.getElementById('atlasCount');
@@ -2559,10 +3696,12 @@ done</pre>
                 if (state.track !== 'all' && l.track !== state.track) return false;
                 if (state.path !== 'all' && !l.paths.includes(state.path)) return false;
                 if (q) {
+                    const waves = LESSON_GRAPHS[l.n] || [];
                     const blob = [
                         'l' + l.n, 'lesson ' + l.n, l.title, l.question, l.tags,
                         ...l.checkpoints.flat(),
-                        ...l.plates.map(p => p.cap + ' ' + p.cir)
+                        ...l.plates.map(p => p.cap + ' ' + p.cir),
+                        ...waves.map(w => w.cap + ' ' + w.cir)
                     ].join(' ').toLowerCase();
                     if (!blob.includes(q)) return false;
                 }
@@ -2573,7 +3712,8 @@ done</pre>
         function renderAtlas() {
             const items = filteredLessons();
             const plateSum = items.reduce((acc, l) => acc + l.plates.length, 0);
-            atlasCount.textContent = `Showing ${items.length} of ${LESSONS.length} lessons · ${plateSum} schematic plate${plateSum === 1 ? '' : 's'}`;
+            const waveSum = items.reduce((acc, l) => acc + (LESSON_GRAPHS[l.n] || []).length, 0);
+            atlasCount.textContent = `Showing ${items.length} of ${LESSONS.length} lessons · ${plateSum} schematic plate${plateSum === 1 ? '' : 's'} · ${waveSum} waveform${waveSum === 1 ? '' : 's'}`;
 
             if (items.length === 0) {
                 atlasList.innerHTML = `<div class="empty-state">No lessons match that filter. Try clearing the search or switching tracks.</div>`;
@@ -2582,6 +3722,8 @@ done</pre>
 
             atlasList.innerHTML = items.map(l => {
                 const isOpen = openSet.has(l.n);
+                const waves = LESSON_GRAPHS[l.n] || [];
+                const view = activeView.get(l.n) || 'schem';
                 const badgeClass = l.track === 'capstone' ? 'badge-copper' : (l.paths.includes('A') ? 'badge-emerald' : '');
                 return `
                 <article class="lesson-card ${isOpen ? 'open' : ''}" data-lesson="${l.n}">
@@ -2594,6 +3736,7 @@ done</pre>
                         <div class="lesson-badges">
                             <span class="badge ${badgeClass}">${l.pathTag}</span>
                             <span class="badge">${l.plates.length} plate${l.plates.length === 1 ? '' : 's'}</span>
+                            <span class="badge">${waves.length} wave${waves.length === 1 ? '' : 's'}</span>
                         </div>
                         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                             <path d="m6 9 6 6 6-6"></path>
@@ -2610,31 +3753,67 @@ done</pre>
                             `).join('')}
                         </div>
 
-                        <p class="body-section-label">Schematic Plates (${l.plates.length}) — click any plate to enlarge</p>
-                        <div class="plate-grid">
-                            ${l.plates.map((p, idx) => `
-                                <div class="mini-plate">
-                                    <div class="mini-plate-head">
-                                        <span>FIG ${l.n}.${idx + 1}</span>
-                                        <span style="color:var(--muted); font-weight:500;">${p.cir}</span>
+                        <div class="view-bar">
+                            <div class="view-toggle" role="tablist" aria-label="Lesson ${l.n} media view">
+                                <button class="view-btn ${view === 'schem' ? 'active' : ''}" type="button" data-view-lesson="${l.n}" data-view="schem">Schematics (${l.plates.length})</button>
+                                <button class="view-btn wave-btn ${view === 'wave' ? 'active' : ''}" type="button" data-view-lesson="${l.n}" data-view="wave">Waveforms (${waves.length})</button>
+                            </div>
+                            <span class="body-section-label" style="margin:0;">Click any item to enlarge · Solid [L] / Dashed [R] on dual-axis scopes</span>
+                        </div>
+
+                        <div class="view-panel" data-panel-lesson="${l.n}" data-panel="schem" ${view === 'schem' ? '' : 'hidden'}>
+                            <div class="plate-grid">
+                                ${l.plates.map((p, idx) => `
+                                    <div class="mini-plate">
+                                        <div class="mini-plate-head">
+                                            <span>FIG ${l.n}.${idx + 1}</span>
+                                            <span style="color:var(--muted); font-weight:500;">${p.cir}</span>
+                                        </div>
+                                        <button class="mini-plate-btn js-open-plate" type="button"
+                                            data-src="figures/${p.fig}.png"
+                                            data-kicker="Lesson ${l.n} · ${trackLabel[l.track]} · Plate ${l.n}.${idx + 1}"
+                                            data-title="${p.cap}"
+                                            data-note="${l.checkpoints.map(c => c[0] + ': ' + c[1]).join(' · ')}"
+                                            data-asc="schematics/${p.fig}.asc"
+                                            data-cir="embedded_sim/${p.cir}"
+                                            data-md="lessons/EMBEDDED_LESSON${l.n}.md">
+                                            <img src="figures/${p.fig}.png" alt="${p.cap}" loading="lazy">
+                                        </button>
+                                        <div class="mini-plate-cap">${p.cap}</div>
+                                        <div class="mini-plate-links">
+                                            <a href="schematics/${p.fig}.asc">.asc</a>
+                                            <a href="embedded_sim/${p.cir}">.cir</a>
+                                        </div>
                                     </div>
-                                    <button class="mini-plate-btn js-open-plate" type="button"
-                                        data-src="figures/${p.fig}.png"
-                                        data-kicker="Lesson ${l.n} · ${trackLabel[l.track]} · Plate ${l.n}.${idx + 1}"
-                                        data-title="${p.cap}"
-                                        data-note="${l.checkpoints.map(c => c[0] + ': ' + c[1]).join(' · ')}"
-                                        data-asc="schematics/${p.fig}.asc"
-                                        data-cir="embedded_sim/${p.cir}"
-                                        data-md="lessons/EMBEDDED_LESSON${l.n}.md">
-                                        <img src="figures/${p.fig}.png" alt="${p.cap}" loading="lazy">
-                                    </button>
-                                    <div class="mini-plate-cap">${p.cap}</div>
-                                    <div class="mini-plate-links">
-                                        <a href="schematics/${p.fig}.asc">.asc</a>
-                                        <a href="embedded_sim/${p.cir}">.cir</a>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="view-panel" data-panel-lesson="${l.n}" data-panel="wave" ${view === 'wave' ? '' : 'hidden'}>
+                            <div class="plate-grid">
+                                ${waves.map((w, idx) => `
+                                    <div class="mini-plate scope-mini">
+                                        <div class="mini-plate-head">
+                                            <span>SCOPE ${l.n}.${idx + 1}</span>
+                                            <span style="color:#93a7b4; font-weight:500;">${w.cir}</span>
+                                        </div>
+                                        <button class="mini-plate-btn js-open-wave" type="button"
+                                            data-src="graphs/${w.g}.png"
+                                            data-kicker="Lesson ${l.n} · ${trackLabel[l.track]} · Waveform ${l.n}.${idx + 1}"
+                                            data-title="${w.cap}"
+                                            data-note="${l.checkpoints.map(c => c[0] + ': ' + c[1]).join(' · ')}"
+                                            data-cir="embedded_sim/${w.cir}"
+                                            data-md="lessons/EMBEDDED_LESSON${l.n}.md">
+                                            <img src="graphs/${w.g}.png" alt="${w.cap}" loading="lazy">
+                                        </button>
+                                        <div class="mini-plate-cap">${w.cap}</div>
+                                        <div class="mini-plate-links">
+                                            <a href="embedded_sim/${w.cir}">.cir</a>
+                                            <a href="graphs/${w.g}.png" target="_blank" rel="noopener">raw PNG</a>
+                                        </div>
                                     </div>
-                                </div>
-                            `).join('')}
+                                `).join('')}
+                            </div>
                         </div>
 
                         <div class="lesson-links">
@@ -2683,6 +3862,16 @@ done</pre>
         });
 
         atlasList.addEventListener('click', e => {
+            const viewBtn = e.target.closest('[data-view-lesson]');
+            if (viewBtn) {
+                const ln = Number(viewBtn.dataset.viewLesson);
+                const view = viewBtn.dataset.view;
+                activeView.set(ln, view);
+                const card = viewBtn.closest('.lesson-card');
+                card.querySelectorAll('[data-view-lesson]').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+                card.querySelectorAll('[data-panel-lesson]').forEach(p => { p.hidden = (p.dataset.panel !== view); });
+                return;
+            }
             const toggle = e.target.closest('[data-toggle-lesson]');
             if (!toggle) return;
             const n = Number(toggle.dataset.toggleLesson);
@@ -2711,14 +3900,18 @@ done</pre>
             });
         });
 
-        /* Lightbox viewer — cycles through all unique rendered plates on the page */
+        /* Dual-mode Lightbox viewer (Schematics <-> Dark Oscilloscope Waveforms) */
         const lb = document.getElementById('lightbox');
+        const lbDialog = lb.querySelector('.lb-dialog');
         const lbImg = document.getElementById('lbImg');
         const lbKicker = document.getElementById('lbKicker');
         const lbTitle = document.getElementById('lbTitle');
         const lbNote = document.getElementById('lbNote');
         const lbCounter = document.getElementById('lbCounter');
         const lbLinks = document.getElementById('lbLinks');
+        const lbModeToggle = document.getElementById('lbModeToggle');
+        const lbModeSchem = document.getElementById('lbModeSchem');
+        const lbModeWave = document.getElementById('lbModeWave');
 
         const ALL_PLATES = [];
         LESSONS.forEach(l => {
@@ -2730,22 +3923,89 @@ done</pre>
                     note: l.checkpoints.map(c => `${c[0]}: ${c[1]}`).join(' · '),
                     asc: `schematics/${p.fig}.asc`,
                     cir: `embedded_sim/${p.cir}`,
-                    md: `lessons/EMBEDDED_LESSON${l.n}.md`
+                    md: `lessons/EMBEDDED_LESSON${l.n}.md`,
+                    kind: 'schem'
                 });
             });
         });
 
-        let lbIndex = 0;
+        const ALL_GRAPHS = [];
+        LESSONS.forEach(l => {
+            (LESSON_GRAPHS[l.n] || []).forEach((w, idx) => {
+                ALL_GRAPHS.push({
+                    src: `graphs/${w.g}.png`,
+                    kicker: `Lesson ${l.n} · ${trackLabel[l.track]} · Waveform ${l.n}.${idx + 1}`,
+                    title: w.cap,
+                    note: l.checkpoints.map(c => `${c[0]}: ${c[1]}`).join(' · '),
+                    cir: `embedded_sim/${w.cir}`,
+                    md: `lessons/EMBEDDED_LESSON${l.n}.md`,
+                    kind: 'wave'
+                });
+            });
+        });
+        REF_GRAPHS.forEach(w => {
+            ALL_GRAPHS.push({
+                src: `graphs/${w.g}.png`,
+                kicker: `Reference Track · Lesson ${w.lesson} · Waveform`,
+                title: w.cap,
+                note: 'Solid [L] / Dashed [R] — dark oscilloscope plot generated by graphs/generate_scope_graphs.py',
+                cir: `embedded_sim/${w.cir}`,
+                md: 'lessons/EMBEDDED_REFERENCE_21-33.md',
+                kind: 'wave'
+            });
+        });
 
-        function showPlate(data) {
-            const foundIdx = ALL_PLATES.findIndex(p => p.src === data.src);
+        let lbList = ALL_PLATES;
+        let lbIndex = 0;
+        let currentItem = null;
+        let pairedSchem = null;
+        let pairedWave = null;
+
+        function cirBase(cirPath) {
+            return cirPath ? cirPath.split('/').pop() : '';
+        }
+
+        function showItem(data) {
+            currentItem = data;
+            const isWave = data.kind === 'wave';
+            lbList = isWave ? ALL_GRAPHS : ALL_PLATES;
+            const foundIdx = lbList.findIndex(p => p.src === data.src);
             if (foundIdx >= 0) lbIndex = foundIdx;
+
+            lbDialog.classList.toggle('is-wave', isWave);
             lbImg.src = data.src;
-            lbImg.alt = data.title || 'Schematic plate';
+            lbImg.alt = data.title || (isWave ? 'Waveform graph' : 'Schematic plate');
             lbKicker.textContent = data.kicker || '';
             lbTitle.textContent = data.title || '';
             lbNote.textContent = data.note || '';
-            lbCounter.textContent = `${lbIndex + 1} / ${ALL_PLATES.length}`;
+            lbCounter.textContent = `${lbIndex + 1} / ${lbList.length}`;
+
+            const cbase = cirBase(data.cir);
+            if (isWave) {
+                pairedWave = data;
+                pairedSchem = CIR_TO_PLATE[cbase] || null;
+            } else {
+                pairedSchem = data;
+                const gw = CIR_TO_GRAPH[cbase];
+                pairedWave = gw ? {
+                    src: `graphs/${gw.g}.png`,
+                    kicker: `Lesson ${gw.lesson} · ${trackLabel[LESSONS[gw.lesson - 1].track]} · Waveform`,
+                    title: gw.cap,
+                    note: data.note,
+                    cir: `embedded_sim/${gw.cir}`,
+                    md: `lessons/EMBEDDED_LESSON${gw.lesson}.md`,
+                    kind: 'wave'
+                } : null;
+            }
+
+            if (pairedSchem && pairedWave) {
+                lbModeToggle.hidden = false;
+                lbModeSchem.classList.toggle('active', !isWave);
+                lbModeWave.classList.toggle('active', isWave);
+            } else {
+                lbModeToggle.hidden = true;
+            }
+
             lbLinks.innerHTML = [
                 data.md ? `<a class="file-chip primary" href="${data.md}">Lesson .md</a>` : '',
                 data.asc ? `<a class="file-chip" href="${data.asc}">aiSPICE .asc</a>` : '',
@@ -2761,36 +4021,57 @@ done</pre>
             document.body.style.overflow = '';
         }
 
-        function stepPlate(delta) {
-            lbIndex = (lbIndex + delta + ALL_PLATES.length) % ALL_PLATES.length;
-            showPlate(ALL_PLATES[lbIndex]);
+        function stepItem(delta) {
+            lbIndex = (lbIndex + delta + lbList.length) % lbList.length;
+            showItem(lbList[lbIndex]);
         }
 
         document.addEventListener('click', e => {
-            const trigger = e.target.closest('.js-open-plate');
-            if (!trigger) return;
-            showPlate({
-                src: trigger.dataset.src,
-                kicker: trigger.dataset.kicker,
-                title: trigger.dataset.title,
-                note: trigger.dataset.note,
-                asc: trigger.dataset.asc,
-                cir: trigger.dataset.cir,
-                md: trigger.dataset.md
-            });
+            const pTrigger = e.target.closest('.js-open-plate');
+            if (pTrigger) {
+                showItem({
+                    src: pTrigger.dataset.src,
+                    kicker: pTrigger.dataset.kicker,
+                    title: pTrigger.dataset.title,
+                    note: pTrigger.dataset.note,
+                    asc: pTrigger.dataset.asc,
+                    cir: pTrigger.dataset.cir,
+                    md: pTrigger.dataset.md,
+                    kind: 'schem'
+                });
+                return;
+            }
+            const wTrigger = e.target.closest('.js-open-wave');
+            if (wTrigger) {
+                showItem({
+                    src: wTrigger.dataset.src,
+                    kicker: wTrigger.dataset.kicker,
+                    title: wTrigger.dataset.title,
+                    note: wTrigger.dataset.note,
+                    cir: wTrigger.dataset.cir,
+                    md: wTrigger.dataset.md,
+                    kind: 'wave'
+                });
+            }
         });
 
+        lbModeSchem.addEventListener('click', () => {
+            if (pairedSchem) showItem(pairedSchem);
+        });
+        lbModeWave.addEventListener('click', () => {
+            if (pairedWave) showItem(pairedWave);
+        });
         document.getElementById('lbClose').addEventListener('click', closeLightbox);
-        document.getElementById('lbPrev').addEventListener('click', () => stepPlate(-1));
-        document.getElementById('lbNext').addEventListener('click', () => stepPlate(1));
+        document.getElementById('lbPrev').addEventListener('click', () => stepItem(-1));
+        document.getElementById('lbNext').addEventListener('click', () => stepItem(1));
         lb.addEventListener('click', e => {
             if (e.target === lb) closeLightbox();
         });
         document.addEventListener('keydown', e => {
             if (!lb.classList.contains('open')) return;
             if (e.key === 'Escape') closeLightbox();
-            if (e.key === 'ArrowLeft') stepPlate(-1);
-            if (e.key === 'ArrowRight') stepPlate(1);
+            if (e.key === 'ArrowLeft') stepItem(-1);
+            if (e.key === 'ArrowRight') stepItem(1);
         });
     </script>
 </body>
