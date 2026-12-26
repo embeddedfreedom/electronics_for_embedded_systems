@@ -45,6 +45,89 @@ python3 graphs/generate_scope_graphs.py --data-dir /path/to/txt_outputs
 
 ---
 
+## Manual Steps (Single Output Diagram, Without the Script)
+
+If you want to generate one waveform PNG completely by hand (for example, `lesson18_flyback_zener.cir`):
+
+### Step 1 — Run the netlist in `ngspice`
+
+```bash
+cd embedded_sim
+ngspice -b lesson18_flyback_zener.cir
+```
+
+This writes `lesson18_flyback_zener.txt` (because the netlist contains `wrdata lesson18_flyback_zener.txt v(d) i(Lcoil) v(gate)`).
+
+### Step 2 — Check the column layout
+
+Because `wrdata` repeats the X-axis before **every** variable:
+
+- **Real DC / transient (`2 × N` columns):** `v(d)` is `col 1:2`, `i(Lcoil)` is `col 3:4`, `v(gate)` is `col 5:6`.
+- **Complex AC (`3 × N` columns):** `col 1` = frequency, `col 2` = `Re`, `col 3` = `Im` (compute magnitude as `sqrt(Re² + Im²)`).
+
+Confirm quickly with:
+
+```bash
+head -n 2 lesson18_flyback_zener.txt
+```
+
+### Step 3A — Plot one diagram with `gnuplot` (dual V/I axes)
+
+```bash
+gnuplot -e "
+  set terminal pngcairo noenhanced size 1024,640 background rgb '#0c1115';
+  set output '../graphs/lesson18_flyback_zener_manual.png';
+  set border lc rgb '#3c505e';
+  set tics tc rgb '#8fa3b0';
+  set grid lc rgb '#23323c';
+  set title 'Lesson 18: 60 V Zener clamp' tc rgb '#e5edf2';
+  set xlabel 'Time (s)' tc rgb '#e5edf2';
+  set ylabel 'Voltage (V)' tc rgb '#e5edf2';
+  set y2label 'Current (A)' tc rgb '#e5edf2';
+  set y2tics tc rgb '#8fa3b0';
+  set key top left tc rgb '#e5edf2';
+  plot 'lesson18_flyback_zener.txt' using 1:2 with lines lc rgb '#ffd23f' title 'v(d) [L]', \
+       '' using 5:6 with lines lc rgb '#ff5ea8' title 'v(gate) [L]', \
+       '' using 3:4 axes x1y2 with lines dt 2 lc rgb '#38d9f5' title 'i(Lcoil) [R]'
+"
+```
+
+*(Notice `noenhanced` so underscores never turn into subscripts, and `using 1:2`, `3:4`, `5:6` instead of `1:2`, `1:3`, `1:4`.)*
+
+For a **complex AC** file (e.g., `lesson02_rc_ac.txt` with `freq, Re, Im`):
+
+```bash
+gnuplot -e "
+  set terminal pngcairo noenhanced size 1024,640 background rgb '#0c1115';
+  set output '../graphs/lesson02_rc_ac_manual.png';
+  set logscale xy;
+  set border lc rgb '#3c505e'; set tics tc rgb '#8fa3b0'; set grid lc rgb '#23323c';
+  set xlabel 'Frequency (Hz)' tc rgb '#e5edf2';
+  set ylabel '|v(out)| (V)' tc rgb '#e5edf2';
+  plot 'lesson02_rc_ac.txt' using 1:(sqrt(\$2*\$2 + \$3*\$3)) with lines lc rgb '#ffd23f' title '|v(out)|'
+"
+```
+
+### Step 3B — Or inspect/plot with a quick Python snippet
+
+```bash
+python3 -c "
+import numpy as np, matplotlib.pyplot as plt
+a = np.loadtxt('lesson18_flyback_zener.txt')
+fig, ax = plt.subplots()
+ax2 = ax.twinx()
+ax.plot(a[:,0], a[:,1], label='v(d)')
+ax.plot(a[:,4], a[:,5], label='v(gate)')
+ax2.plot(a[:,2], a[:,3], '--', color='tab:cyan', label='i(Lcoil)')
+ax.set_xlabel('Time (s)'); ax.set_ylabel('Voltage (V)'); ax2.set_ylabel('Current (A)')
+plt.savefig('../graphs/lesson18_flyback_zener_manual.png', dpi=120, bbox_inches='tight')
+"
+```
+
+When done, delete the generated `.txt`/`.log` files (they are git-ignored by `.gitignore`).
+
+---
+
 ## End-to-End Process
 
 ### 1. Discover metadata from every `.cir` file

@@ -67,7 +67,21 @@ This folder is the new embedded/PCB course. The target is an embedded hardware e
 | `embedded_sim/`                       | 146 validated ngspice netlists total: Lessons 1–35 plus the twelve reference-track benches. Each `.cir` writes data files and a `.log`; expected values are in `embedded_sim/README.md`.                                                         |
 | `netlist/`                            | 80 standalone `.cir` files extracted from the lesson netlist blocks, with `netlist/README.md` and `netlist/BOM.md`.                                                                                                                              |
 | `figures/`                            | 88 rendered schematic PNGs (Lessons 1–35), with `figures/README.md`.                                                                                                                                                                             |
+| `graphs/`                             | 146 dark oscilloscope waveform PNGs covering all simulation decks (Lessons 1–35 + 12 reference-track decks), with `graphs/generate_scope_graphs.py` and `graphs/README.md`.                                                                    |
 | `schematics/`                         | 88 editable aiSPICE `.asc` circuit sources corresponding to the rendered schematic PNGs, with `schematics/README.md` and `schematics/SCHEMATIC_CONVERSION.md`.                                                                                   |
+
+## Prerequisites
+
+- **Just reading / browsing (`index.html`, `lessons/`, `figures/`, `graphs/`):** No extra tools required — open in any browser or Markdown viewer.
+- **Running simulations (`embedded_sim/`, `netlist/`):** `ngspice` (validated with ngspice 36 at 27 °C).
+- **Regenerating waveform graphs (`graphs/generate_scope_graphs.py`):** Python 3, `numpy`, `matplotlib`, and `ngspice` (see `graphs/README.md` for manual single-graph steps too).
+- **Editing / re-rendering `.asc` schematics (optional):** `aiSPICE` or `LTspice` (see `schematics/SCHEMATIC_CONVERSION.md`).
+
+Example install on Debian/Ubuntu:
+
+```bash
+sudo apt install ngspice python3-numpy python3-matplotlib
+```
 
 ## Run the simulations
 
