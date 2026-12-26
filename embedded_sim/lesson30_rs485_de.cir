@@ -1,3 +1,19 @@
+* Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <https://www.gnu.org/licenses/>.
+*
+
 * Lesson 30: RS-485 DE release timing, proper versus early driver disable
 * 115200 baud, 0x55 (LSB first) with one start bit and one stop bit
 Vtx tx 0 PWL(18.6786u 0 18.6826u 1 27.3591u 1 27.3631u 0 36.0397u 0 36.0437u 1 44.7202u 1 44.7242u 0 53.4008u 0 53.4048u 1 62.0813u 1 62.0853u 0 70.7619u 0 70.7659u 1 79.4424u 1 79.4464u 0 88.1230u 0 88.1270u 1 110u 1)

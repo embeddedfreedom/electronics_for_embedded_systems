@@ -1,3 +1,19 @@
+* Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <https://www.gnu.org/licenses/>.
+*
+
 * Lesson 31: CAN bus equivalent, 120 ohm at both ends
 * 5-section 120 ohm ladder, 2 ns per section, 60 ohm source, 2 V step
 Vsrc src 0 PULSE(0 2 10n 1n 1n 200n 400n)

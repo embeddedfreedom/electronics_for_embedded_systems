@@ -1,3 +1,19 @@
+* Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <https://www.gnu.org/licenses/>.
+*
+
 * Lesson 29: overcurrent trip, direct versus 1 us blanking
 * 10 m ohm shunt, gain 10, threshold 1.0 V (= 10 A)
 * 12 A / 200 ns noise spike at 10.05 us; real 15 A step at 10.6 us

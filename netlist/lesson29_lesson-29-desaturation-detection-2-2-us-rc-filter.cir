@@ -1,3 +1,19 @@
+* Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <https://www.gnu.org/licenses/>.
+*
+
 * Lesson 29: desaturation detection, 2.2 us RC filter, 2 us blanking mask
 * Collector model: off-state 12 V, on-state 1.5 V after 200 ns, fault at 25 us
 Vce c 0 PWL(0 12 5u 12 5.2u 1.5 24.99u 1.5 25.05u 12 60u 12)

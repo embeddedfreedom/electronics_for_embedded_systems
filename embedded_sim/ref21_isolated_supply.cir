@@ -1,3 +1,19 @@
+* Copyright (C) 2026 Diptopal Basu <embeddedfreedom>
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*
+* You should have received a copy of the GNU General Public License
+* along with this program.  If not, see <https://www.gnu.org/licenses/>.
+*
+
 * Lesson 21: DCP010505DBP equivalent + TPS7A4901 post-regulator
 * Module: 5 V/0.2 A out, 2 ohm output resistance; load step 0.185 to 0.37 A
 * LDO: 3.3 V out, 40 dB rejection at 400 kHz (calculated, not simulated here)
