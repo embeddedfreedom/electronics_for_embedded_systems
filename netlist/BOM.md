@@ -45,7 +45,7 @@ That is why the kit is small. Most of the money is in reusable passives, a few m
 | 1 | Now | Breadboard core, passives, jellybean semiconductors, basic ICs, MCU, test aids | $70–110 |
 | 2 | When the board is specified | Board power/protection, connectors, sensor/actuator, PCB or perfboard | $30–60 |
 
-Prices are AliExpress/LCSC-class, before shipping and customs. Local retail is often 1.5–3× more. Shipping and import charges can add 20–40%; consolidate orders.
+Prices are online-marketplace class, before shipping and customs. Local retail is often 1.5–3× more. Shipping and import charges can add 20–40%; consolidate orders.
 
 **Already owned:** DS1054Z, two signal generators, current-limited supplies, DMM, soldering tools. Do not rebuy them.
 
@@ -82,7 +82,7 @@ Prices are AliExpress/LCSC-class, before shipping and customs. Local retail is o
 - [ ] 1N5819 or SS34 Schottky ×20
 - [ ] Zener assortment: 3.3, 5.1, 12, 24 V ×10 each
 - [ ] LED assortment ×50
-- [ ] BC547 NPN ×50 (Asia-common; pinout C-B-E)
+- [ ] BC547 NPN ×50 (pinout C-B-E)
 - [ ] BC557 PNP ×50
 - [ ] 2N7000 or BSS138 small-signal N-MOSFET ×20
 - [ ] IRF540N N-MOSFET, TO-220 ×5 (not logic-level; needs ~10 V gate drive)
@@ -307,16 +307,13 @@ This excludes the lab you already own. It also excludes the later specialization
 - **AliExpress** — modules, kits, dev boards, logic analyzers. Cheap but slow; buy two of critical items and choose stores with real photos and high ratings.
 - **Taobao via an agent** — often the widest module selection and lowest price, if you can use an agent.
 
-### 11.2 South and Southeast Asia examples
+### 11.2 Regional and local examples
 
 Verify current stock and shipping before ordering; shops change.
 
-- **India** — Robu.in, Quartz Components, Sunrom, ElectronicsComp, Element14 India, Mouser India. Local markets: Lamington Road (Mumbai), Chandni Chowk (Delhi), S.P. Road (Bengaluru), Ritchie Street (Chennai).
-- **Bangladesh** — TechshopBD, RoboticsBD; local component markets in Dhaka.
-- **Pakistan** — Digi-Kit; Hall Road (Lahore) and Rainbow Centre (Karachi) for local parts.
-- **Sri Lanka** — LankaTronics; Pettah market for local parts.
-- **Nepal** — local Kathmandu electronics shops; import for modules.
-- **Southeast Asia** — Shopee and Lazada for modules; Sim Lim Tower (Singapore), Ban Mo (Bangkok), Glodok (Jakarta), Low Yat (Kuala Lumpur).
+- **Global/China** — LCSC for passives and common ICs; AliExpress for modules, kits, dev boards, and logic analyzers. Choose stores with real photos and high ratings; buy two of critical items.
+- **Regional marketplaces** — Look for established regional electronics marketplaces with seller ratings and real product photos. Consolidate orders to save on shipping and customs.
+- **Local buying** — Buy passives, connectors, wire, and enclosures locally; they are bulky and cheap. ICs and modules are usually better from one consolidated online order. University labs, makerspaces, and local repair shops may have salvageable heatsinks, connectors, transformers, and enclosures — do not salvage safety-critical parts.
 
 ### 11.3 Local buying strategy
 
