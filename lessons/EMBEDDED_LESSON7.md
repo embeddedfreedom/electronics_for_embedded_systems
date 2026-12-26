@@ -250,7 +250,7 @@ Vin ────┴───────────┤ +   │
 
 The feedback divider is $R_F$ from output to inverting input and $R_G$ from inverting input to ground. The non-inverting input is driven by $V_{in}$.
 
-**Netlist (`embedded_sim/lesson07_opamp.cir`):**
+**Netlist (`../embedded_sim/lesson07_opamp.cir`):**
 
 ```ngspice
 * Lesson 7: non-inverting op-amp, gain 10, 1 MHz GBW model
@@ -269,7 +269,7 @@ wrdata lesson07_opamp_ac.txt v(out)
 .end
 ```
 
-![Schematic — Lesson 7: non-inverting op-amp, gain 10, 1 MHz GBW model](figures/lesson-7-non-inverting-op-amp-gain-10-1-mhz-gbw-model.png)
+![Schematic — Lesson 7: non-inverting op-amp, gain 10, 1 MHz GBW model](../figures/lesson-7-non-inverting-op-amp-gain-10-1-mhz-gbw-model.png)
 
 The B-source is a behavioral op-amp with open-loop gain $10^5$. The $R_1C_1$ network makes the open-loop pole at 10 Hz, so the gain-bandwidth product is approximately $10^5\times10\,\text{Hz}=1\,\text{MHz}$. This is a mathematical model, not a transistor-level op-amp.
 
@@ -292,7 +292,7 @@ wrdata lesson07_opamp_tran.txt v(out) v(in)
 .end
 ```
 
-![Schematic — Lesson 7: non-inverting op-amp step response, gain 10](figures/lesson-7-non-inverting-op-amp-step-response-gain-10.png)
+![Schematic — Lesson 7: non-inverting op-amp step response, gain 10](../figures/lesson-7-non-inverting-op-amp-step-response-gain-10.png)
 
 ### 4.2 Comparator with hysteresis
 
@@ -308,7 +308,7 @@ Vref 1.65 V ─────┴── V−
 
 The comparator drives $V_{out}$ to the positive or negative rail. $R_2$ feeds a fraction of the output back to $V_+$, creating the hysteresis.
 
-**Netlist (`embedded_sim/lesson07_comparator.cir`):**
+**Netlist (`../embedded_sim/lesson07_comparator.cir`):**
 
 ```ngspice
 * Lesson 7: comparator with positive feedback hysteresis
@@ -326,7 +326,7 @@ wrdata lesson07_comparator.txt v(in) v(out) v(p)
 .end
 ```
 
-![Schematic — Lesson 7: comparator with positive feedback hysteresis](figures/lesson-7-comparator-with-positive-feedback-hysteresis.png)
+![Schematic — Lesson 7: comparator with positive feedback hysteresis](../figures/lesson-7-comparator-with-positive-feedback-hysteresis.png)
 
 The $\tanh$ gives a smooth, high-gain transfer with a 0–3.3 V output. A real comparator has a propagation delay, an offset, and a specified output type; the behavioral model isolates the hysteresis math.
 

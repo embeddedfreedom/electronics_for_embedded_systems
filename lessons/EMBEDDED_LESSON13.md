@@ -339,7 +339,7 @@ Vin ── S1 ── sw ── L1 ── Vout
               0           0
 ```
 
-**Netlist (`embedded_sim/lesson13_buck.cir`):**
+**Netlist (`../embedded_sim/lesson13_buck.cir`):**
 
 ```ngspice
 * Lesson 13: open-loop 24 V to 5 V buck, 500 kHz, 2 A
@@ -363,7 +363,7 @@ wrdata lesson13_buck.txt v(out) i(L1) v(sw) i(Vin)
 .end
 ```
 
-![Schematic — Lesson 13: open-loop 24 V to 5 V buck, 500 kHz, 2 A](figures/lesson-13-open-loop-24-v-to-5-v-buck-500-khz-2-a.png)
+![Schematic — Lesson 13: open-loop 24 V to 5 V buck, 500 kHz, 2 A](../figures/lesson-13-open-loop-24-v-to-5-v-buck-500-khz-2-a.png)
 
 The switch is a behavioral voltage-controlled switch, not a real MOSFET. The diode has a 0.5 ideality factor and 10 mΩ series resistance. The initial conditions `ic=2` on the inductor and `ic=5` on the capacitor start the bench near steady state, so the first cycles are not a full startup transient.
 
@@ -381,7 +381,7 @@ Vin ── L1 ── sw ── D1 ── Vout
               0           0
 ```
 
-**Netlist (`embedded_sim/lesson13_boost.cir`):**
+**Netlist (`../embedded_sim/lesson13_boost.cir`):**
 
 ```ngspice
 * Lesson 13: open-loop 5 V to 12 V boost, 500 kHz, 0.5 A
@@ -405,7 +405,7 @@ wrdata lesson13_boost.txt v(out) i(L1) v(sw) v(gate)
 .end
 ```
 
-![Schematic — Lesson 13: open-loop 5 V to 12 V boost, 500 kHz, 0.5 A](figures/lesson-13-open-loop-5-v-to-12-v-boost-500-khz-0-5-a.png)
+![Schematic — Lesson 13: open-loop 5 V to 12 V boost, 500 kHz, 0.5 A](../figures/lesson-13-open-loop-5-v-to-12-v-boost-500-khz-0-5-a.png)
 
 The boost's output capacitor starts at 12 V, but the input inductor starts at 1.2 A. The `uic` and initial conditions avoid a long startup transient and let the bench focus on the steady-state ripple. A real boost's startup is a separate problem: the output capacitor charges through the inductor and diode, and the controller must limit the inrush.
 

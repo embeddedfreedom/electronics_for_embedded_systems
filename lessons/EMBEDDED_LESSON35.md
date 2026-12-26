@@ -488,7 +488,7 @@ f_{\text{USB}} = \frac{336}{7}=48\ \text{MHz}.$$
 
 ### 4.1 Dual 3.3 V ORing with TPS2116: switchover and back-feed
 
-**Netlist (`embedded_sim/lesson35_power_or.cir`):**
+**Netlist (`../embedded_sim/lesson35_power_or.cir`):**
 
 ```ngspice
 * Lesson 35: dual 3.3 V ORing with TPS2116, switchover, backfeed
@@ -523,7 +523,7 @@ wrdata lesson35_power_or.txt v(vout) v(usb) v(swd) i(Vsen_u) i(Vsen_w)
 .end
 ```
 
-![Schematic — Lesson 35: dual 3.3 V ORing with TPS2116 switchover/backfeed](figures/lesson-35-dual-3-3-v-oring-with-tps2116-switchover-backfeed.png)
+![Schematic — Lesson 35: dual 3.3 V ORing with TPS2116 switchover/backfeed](../figures/lesson-35-dual-3-3-v-oring-with-tps2116-switchover-backfeed.png)
 
 This bench is the behavioral equivalent of the two-source power mux, not a TPS2116 vendor model. `Vusb` is 3.30 V behind 0.15 Ω and 4.7 µF; `Vswd` is 3.40 V behind 0.15 Ω and 1 µF, falling to 3.20 V during 100–101 µs, returning to 3.40 V during 200–201 µs, and turning off during 400–401 µs; USB turns off during 300–301 µs. `S1` and `S2` are 40 mΩ switches controlled by the sign of `usb − vout` and `swd − vout`, so the higher source conducts and the lower source is reverse-blocked. `Cout` is 10 µF with 50 mΩ ESR plus 100 nF; `Iload` steps 20 → 120 mA at 41 µs, back to 20 mA at 141 µs, to 120 mA at 251 µs, and back to 20 mA at 351 µs. The data file has five vectors, so columns are `time, v(vout), t, v(usb), t, v(swd), t, i(Vsen_u), t, i(Vsen_w)`; the values are columns 1, 3, 5, 7, and 9.
 
@@ -531,7 +531,7 @@ Key results: `vout` minimum is 3.2772002 V at 139.925 µs and maximum is 3.3962 
 
 ### 4.2 USB-C CC sink and USB FS D+ 1.5 kΩ vs 10 kΩ
 
-**Netlist (`embedded_sim/lesson35_usb_c.cir`):**
+**Netlist (`../embedded_sim/lesson35_usb_c.cir`):**
 
 ```ngspice
 * Lesson 35: USB-C CC sink and USB FS D+ 1.5k vs 10k
@@ -566,7 +566,7 @@ wrdata lesson35_usb_c.txt v(cc1) v(cc2) v(dpc_good) v(dpc_bad)
 .end
 ```
 
-![Schematic — Lesson 35: USB-C CC sink and USB FS D+ 1.5k vs 10k](figures/lesson-35-usb-c-cc-sink-and-usb-fs-d-1-5k-vs-10k.png)
+![Schematic — Lesson 35: USB-C CC sink and USB FS D+ 1.5k vs 10k](../figures/lesson-35-usb-c-cc-sink-and-usb-fs-d-1-5k-vs-10k.png)
 
 `Vvbus` applies 5 V at 5 µs. `Rp` is the 56 kΩ source pull-up to VBUS on CC1 with the board's 5.1 kΩ `Rd1`; CC2 has only the board's 5.1 kΩ `Rd2` (passive single-CC cable), and each CC node has 10 pF to ground. The two D+ branches compare the correct 1.5 kΩ pull-up against the wrong 10 kΩ pull-up, each through 22 Ω into 55.5 pF. At 10 µs `Vhost` closes the 15 kΩ host pulldowns through 1 Ω switches. The data file has four vectors, so the values are columns 1, 3, 5, and 7: `v(cc1)`, `v(cc2)`, `v(dpc_good)`, and `v(dpc_bad)`.
 
@@ -574,7 +574,7 @@ Key results: CC1 settles to 0.417348609 V and CC2 to 0 V; CC1's 10–90% rise is
 
 ### 4.3 USB 5 V to 3.3 V LDO load step and PTC drop
 
-**Netlist (`embedded_sim/lesson35_ldo.cir`):**
+**Netlist (`../embedded_sim/lesson35_ldo.cir`):**
 
 ```ngspice
 * Lesson 35: USB 5 V to 3.3 V LDO load step, PTC drop
@@ -606,7 +606,7 @@ wrdata lesson35_ldo.txt v(out) v(vin) v(vbus) i(Vvbus)
 .end
 ```
 
-![Schematic — Lesson 35: USB 5 V to 3.3 V LDO load step, PTC drop](figures/lesson-35-usb-5-v-to-3-3-v-ldo-load-step-ptc-drop.png)
+![Schematic — Lesson 35: USB 5 V to 3.3 V LDO load step, PTC drop](../figures/lesson-35-usb-5-v-to-3-3-v-ldo-load-step-ptc-drop.png)
 
 `Vvbus` is 5 V; `Rptc` is the 0.5 Ω lumped PTC + wiring; `Cin`/`Cinv` are 4.7 µF + 100 nF at the LDO input; `Cout`/`Resr`/`Cbyp` model 10 µF with 0.1 Ω ESR plus 100 nF at the output. This is the Lesson 12 discrete PNP LDO with a behavioral gm error amplifier, not an AP2112K vendor model: it tests the scale, ESR step, PTC drop, and loop recovery, not the real regulator's stability, PSRR, or current limit. `Iload` steps 20 → 120 mA at 200 µs with 1 µs edges and returns at 700 µs; the run is 1.5 ms. The data file has four vectors, so the values are columns 1, 3, 5, and 7: `v(out)`, `v(vin)`, `v(vbus)`, and `i(Vvbus)`.
 
@@ -614,7 +614,7 @@ Key results: baseline `v(out)` is 3.31677383 V; the minimum is 3.29573663 V at 2
 
 ### 4.4 OLED I²C pull-up: 2.2 kΩ vs 4.7 kΩ at 100 pF
 
-**Netlist (`embedded_sim/lesson35_oled_i2c.cir`):**
+**Netlist (`../embedded_sim/lesson35_oled_i2c.cir`):**
 
 ```ngspice
 * Lesson 35: OLED I2C pull-up, 2.2k vs 4.7k at 100 pF
@@ -636,7 +636,7 @@ wrdata lesson35_oled_i2c.txt v(fast) v(slow)
 .end
 ```
 
-![Schematic — Lesson 35: OLED I²C pull-up 2.2 kΩ vs 4.7 kΩ at 100 pF](figures/lesson-35-oled-i2c-pull-up-2-2k-vs-4-7k-at-100-pf.png)
+![Schematic — Lesson 35: OLED I²C pull-up 2.2 kΩ vs 4.7 kΩ at 100 pF](../figures/lesson-35-oled-i2c-pull-up-2-2k-vs-4-7k-at-100-pf.png)
 
 `Vcc` is 3.3 V. `fast` has a 2.2 kΩ pull-up and `slow` has 4.7 kΩ, each into 100 pF. `Vdrive` pulses high for 5 µs starting at 1 µs; the 1.5 V switches with 20 Ω on-resistance pull each line low (open-drain sink) and release it at 6 µs, so the falling edge and the rising edge both appear in the 12 µs run. The data file has two vectors, so the values are columns 1 and 3: `v(fast)` and `v(slow)`.
 
@@ -644,7 +644,7 @@ Key results: the 2.2 kΩ branch has a 30–70% rise of 186.405 ns, a 10–90% ri
 
 ### 4.5 Encoder and button RC filter: 10 nF vs 100 nF
 
-**Netlist (`embedded_sim/lesson35_encoder_debounce.cir`):**
+**Netlist (`../embedded_sim/lesson35_encoder_debounce.cir`):**
 
 ```ngspice
 * Lesson 35: encoder/button RC filter, 10 nF vs 100 nF
@@ -671,7 +671,7 @@ wrdata lesson35_encoder_debounce.txt v(raw) v(enc) v(btn)
 .end
 ```
 
-![Schematic — Lesson 35: encoder/button RC filter 10 nF vs 100 nF](figures/lesson-35-encoder-button-rc-filter-10-nf-vs-100-nf.png)
+![Schematic — Lesson 35: encoder/button RC filter 10 nF vs 100 nF](../figures/lesson-35-encoder-button-rc-filter-10-nf-vs-100-nf.png)
 
 All three branches have the same 10 kΩ pull-up and the same behavioral bounce switch controlled by `vb`; the only difference is the capacitor: 100 pF raw, 10 nF encoder, 100 nF button. `Vbounce` switches the contacts at 1.005, 1.2, 1.405, 1.6, 1.805, 5.005, 5.2, 5.405, 5.6, and 5.805 ms, producing 200 µs class open/closed intervals with a final press at 1.8 ms and final release at 5.8 ms. The data file has three vectors, so values are columns 1, 3, and 5: `v(raw)`, `v(enc)`, `v(btn)`.
 

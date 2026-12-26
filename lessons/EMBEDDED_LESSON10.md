@@ -350,7 +350,7 @@ Iesd (0 -> 30 A, 1 ns edge, 60 ns)
 
 The current source injects a positive surge into `in`. `Ltrace` is the connector-to-TVS trace inductance; `Lgnd` is the TVS-to-ground return inductance. The TVS is reverse-biased, so its cathode is at `tvsv` and its anode at `gnd_tvs`.
 
-**Netlist (`embedded_sim/lesson10_esd_15n.cir`):**
+**Netlist (`../embedded_sim/lesson10_esd_15n.cir`):**
 
 ```ngspice
 * Lesson 10: ESD clamp with 15 nH TVS loop inductance
@@ -369,7 +369,7 @@ wrdata lesson10_esd_15n.txt v(in) v(tvsv) v(gnd_tvs) i(Ltrace)
 .end
 ```
 
-![Schematic — Lesson 10: ESD clamp with 15 nH TVS loop inductance](figures/lesson-10-esd-clamp-with-15-nh-tvs-loop-inductance.png)
+![Schematic — Lesson 10: ESD clamp with 15 nH TVS loop inductance](../figures/lesson-10-esd-clamp-with-15-nh-tvs-loop-inductance.png)
 
 The 1.5 nH variant uses `Ltrace=1n`, `Lgnd=0.5n`; the 50 nH variant uses `Ltrace=35n`, `Lgnd=15n`. The file names are `lesson10_esd_1n5.cir` and `lesson10_esd_50n.cir`.
 
@@ -381,7 +381,7 @@ in ── Rseries ── ic ──┬── Cic 100 pF
                       GND
 ```
 
-**Netlist (`embedded_sim/lesson10_esd_rc10.cir`):**
+**Netlist (`../embedded_sim/lesson10_esd_rc10.cir`):**
 
 ```ngspice
 * Lesson 10: ESD clamp plus 10 ohm series resistor and 100 pF IC input
@@ -402,7 +402,7 @@ wrdata lesson10_esd_rc10.txt v(in) v(ic)
 .end
 ```
 
-![Schematic — Lesson 10: ESD clamp plus 10 ohm series resistor and 100 pF IC input](figures/lesson-10-esd-clamp-plus-10-ohm-series-resistor-and-100-pf-i.png)
+![Schematic — Lesson 10: ESD clamp plus 10 ohm series resistor and 100 pF IC input](../figures/lesson-10-esd-clamp-plus-10-ohm-series-resistor-and-100-pf-i.png)
 
 The 100 Ω variant is `lesson10_esd_rc100.cir`.
 

@@ -308,7 +308,7 @@ The capacitor's ESR adds $I_{ripple,ac}R_{ESR}$, and the cable/connector resista
 
 ### 4.1 Hot-loop inductance bench, 20 nH
 
-**Netlist (`embedded_sim/lesson27_hot_loop.cir`):**
+**Netlist (`../embedded_sim/lesson27_hot_loop.cir`):**
 
 ```ngspice
 * Lesson 27: hot-loop inductance, 48 V 10 A pulsed load, 20 nH bus loop
@@ -324,13 +324,13 @@ wrdata lesson27_hot_loop.txt v(bus) i(Vbus) v(src)
 .end
 ```
 
-![Schematic — Lesson 27: hot-loop inductance, 48 V 10 A pulsed load, 20 nH bus loop](figures/lesson-27-hot-loop-inductance-48-v-10-a-pulsed-load-20-nh-bu.png)
+![Schematic — Lesson 27: hot-loop inductance, 48 V 10 A pulsed load, 20 nH bus loop](../figures/lesson-27-hot-loop-inductance-48-v-10-a-pulsed-load-20-nh-bu.png)
 
 The bench replaces the half-bridge with a 10 A pulsed current load so the bus loop is isolated from switch timing. The 1000 µF bulk capacitor is behind the 20 nH loop; the load steps 0→10 A at 20 µs and returns at 40 µs with 50 ns edges. The bus moves between 44.0 V and 52.0 V. The data file has three vectors (`v(bus)`, `i(Vbus)`, `v(src)`), so the bus voltage is column 1 and the source current is column 3 in Python.
 
 ### 4.2 Reduced hot-loop inductance bench, 2 nH
 
-**Netlist (`embedded_sim/lesson27_hot_loop_2n.cir`):**
+**Netlist (`../embedded_sim/lesson27_hot_loop_2n.cir`):**
 
 ```ngspice
 * Lesson 27: reduced hot-loop inductance, 48 V 10 A pulsed load, 2 nH bus loop
@@ -346,13 +346,13 @@ wrdata lesson27_hot_loop_2n.txt v(bus) i(Vbus) v(src)
 .end
 ```
 
-![Schematic — Lesson 27: reduced hot-loop inductance, 48 V 10 A pulsed load, 2 nH bus loop](figures/lesson-27-reduced-hot-loop-inductance-48-v-10-a-pulsed-load-.png)
+![Schematic — Lesson 27: reduced hot-loop inductance, 48 V 10 A pulsed load, 2 nH bus loop](../figures/lesson-27-reduced-hot-loop-inductance-48-v-10-a-pulsed-load-.png)
 
 Only the loop inductance changes. The bus now moves between 47.6 V and 48.4 V: a 10× reduction in inductance gives a 10× reduction in the $L\,di/dt$ excursion. The same load current and capacitor produce the same average behavior; the high-frequency transient is entirely set by the loop.
 
 ### 4.3 Kelvin versus shared-path shunt sensing
 
-**Netlist (`embedded_sim/lesson27_kelvin.cir`):**
+**Netlist (`../embedded_sim/lesson27_kelvin.cir`):**
 
 ```ngspice
 * Lesson 27: Kelvin versus shared-path shunt sensing, 1 m ohm shunt, 20 A
@@ -371,7 +371,7 @@ wrdata lesson27_kelvin.txt v(p) v(n) v(k) v(s)
 .end
 ```
 
-![Schematic — Lesson 27: Kelvin versus shared-path shunt sensing, 1 m ohm shunt](figures/lesson-27-kelvin-versus-shared-path-shunt-sensing-1-m-ohm-sh.png)
+![Schematic — Lesson 27: Kelvin versus shared-path shunt sensing, 1 m ohm shunt](../figures/lesson-27-kelvin-versus-shared-path-shunt-sensing-1-m-ohm-sh.png)
 
 The load current flows from node `p` through the 1 mΩ shunt to node `n`, then through the 2 mΩ load trace to ground. The Kelvin sense `Ek` measures `v(p,n)` only: 20 mV × 100 = 2.0 V. The shared sense `Es` measures `v(p)` relative to ground, which includes the 2 mΩ trace: 60 mV × 100 = 6.0 V. The operating-point `wrdata` file has a repeated scale column before each vector; read columns 1, 3, 5, and 7 for `v(p)`, `v(n)`, `v(k)`, and `v(s)`. The measured values are 0.06 V, 0.04 V, 2.0 V, and 6.0 V.
 

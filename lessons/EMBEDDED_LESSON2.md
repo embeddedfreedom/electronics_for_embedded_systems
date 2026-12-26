@@ -207,7 +207,7 @@ V1 ───────/\/\/\───────┬──── V(out)
                        GND
 ```
 
-**Netlist (`embedded_sim/lesson02_rc.cir`):**
+**Netlist (`../embedded_sim/lesson02_rc.cir`):**
 
 ```ngspice
 * Lesson 2: RC step and AC response
@@ -226,7 +226,7 @@ wrdata lesson02_rc_ac.txt v(out)
 .end
 ```
 
-![Schematic — Lesson 2: RC step and AC response](figures/lesson-2-rc-step-and-ac-response.png)
+![Schematic — Lesson 2: RC step and AC response](../figures/lesson-2-rc-step-and-ac-response.png)
 
 The pulse starts at 10 ns with a 100 ps edge, stays high for 1 µs, and repeats every 2 µs. The transient run is 1 µs, so it sees one edge and the settled high level.
 
@@ -244,7 +244,7 @@ V1 3.3 V ── L_trace 1 µH ──┬── V(vdd_ic) ── Iload step 0→1 
                            GND
 ```
 
-**Netlist (`embedded_sim/lesson02_bypass.cir`):**
+**Netlist (`../embedded_sim/lesson02_bypass.cir`):**
 
 ```ngspice
 * Lesson 2: decoupling loop with 5 nH ESL
@@ -263,7 +263,7 @@ wrdata lesson02_bypass_5n.txt v(vdd_ic) i(Lesl)
 .end
 ```
 
-![Schematic — Lesson 2: decoupling loop with 5 nH ESL](figures/lesson-2-decoupling-loop-with-5-nh-esl.png)
+![Schematic — Lesson 2: decoupling loop with 5 nH ESL](../figures/lesson-2-decoupling-loop-with-5-nh-esl.png)
 
 For the 0.5 nH case, change `Lesl c2 0 5n` to `Lesl c2 0 0.5n` and change the output filename.
 

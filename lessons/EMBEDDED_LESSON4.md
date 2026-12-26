@@ -216,7 +216,7 @@ V1 ── R1 ── line ── T1 (Z0=50, TD=1 ns) ── out ── R2 ── 
 
 `R1` is the source resistance; `R2` is the load. The line is a lossless ngspice `T` element.
 
-**Netlist (`embedded_sim/lesson04_tline.cir`):**
+**Netlist (`../embedded_sim/lesson04_tline.cir`):**
 
 ```ngspice
 * Lesson 4: 50 ohm line, 1 ns delay, source 10 ohm, open load
@@ -233,7 +233,7 @@ wrdata lesson04_tline_10_open.txt v(out) v(line)
 .end
 ```
 
-![Schematic — Lesson 4: 50 ohm line, 1 ns delay, source 10 ohm, open load](figures/lesson-4-50-ohm-line-1-ns-delay-source-10-ohm-open-load.png)
+![Schematic — Lesson 4: 50 ohm line, 1 ns delay, source 10 ohm, open load](../figures/lesson-4-50-ohm-line-1-ns-delay-source-10-ohm-open-load.png)
 
 Variants:
 

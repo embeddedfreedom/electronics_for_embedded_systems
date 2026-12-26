@@ -228,7 +228,7 @@ The direct connection is 11.52 A²s—about 470× larger. A fuse that survives t
 
 ### 4.1 Direct connection into the DC link (no precharge)
 
-**Netlist (`embedded_sim/lesson28_precharge_direct.cir`):**
+**Netlist (`../embedded_sim/lesson28_precharge_direct.cir`):**
 
 ```ngspice
 * Lesson 28: no precharge, 48 V into 1000 uF through 100 m ohm battery path
@@ -244,13 +244,13 @@ wrdata lesson28_precharge_direct.txt v(cap) i(Vbat)
 .end
 ```
 
-![Schematic — Lesson 28: no precharge, 48 V into 1000 uF through 100 m ohm battery path](figures/lesson-28-no-precharge-48-v-into-1000-uf-through-100-m-ohm-b.png)
+![Schematic — Lesson 28: no precharge, 48 V into 1000 uF through 100 m ohm battery path](../figures/lesson-28-no-precharge-48-v-into-1000-uf-through-100-m-ohm-b.png)
 
 The bench starts with `IC=0` and `uic`, so the capacitor is discharged at $t=0$. The 100 mΩ path limits the peak to 479.52 A, and the capacitor reaches 48 V within about 1 ms. The file has two vectors (`v(cap)`, `i(Vbat)`), so current is column 3 in Python; the negative sign is the source current convention.
 
 ### 4.2 Precharge with 47 Ω and bypass at 300 ms
 
-**Netlist (`embedded_sim/lesson28_precharge.cir`):**
+**Netlist (`../embedded_sim/lesson28_precharge.cir`):**
 
 ```ngspice
 * Lesson 28: 48 V precharge, 47 ohm into 1000 uF, bypass at 300 ms
@@ -272,13 +272,13 @@ wrdata lesson28_precharge.txt v(cap) i(Vbat) v(gbyp)
 .end
 ```
 
-![Schematic — Lesson 28: 48 V precharge, 47 ohm into 1000 uF, bypass at 300 ms](figures/lesson-28-48-v-precharge-47-ohm-into-1000-uf-bypass-at-300-m.png)
+![Schematic — Lesson 28: 48 V precharge, 47 ohm into 1000 uF, bypass at 300 ms](../figures/lesson-28-48-v-precharge-47-ohm-into-1000-uf-bypass-at-300-m.png)
 
 The precharge switch closes at 1 ms, and the bypass switch closes at 300 ms. The bench has three vectors (`v(cap)`, `i(Vbat)`, `v(gbyp)`), so capacitor voltage is column 1, battery current column 3, and bypass gate column 5. At 150 ms the capacitor is 45.78 V; at 300 ms it is 47.69 V, and the bypass inrush peaks at 2.757 A at 300.05 ms. The final bus is 47.9995 V.
 
 ### 4.3 Regenerative clamp with a 2 Ω brake chopper
 
-**Netlist (`embedded_sim/lesson28_brake_chopper.cir`):**
+**Netlist (`../embedded_sim/lesson28_brake_chopper.cir`):**
 
 ```ngspice
 * Lesson 28: 48 V regen clamp, 10 A into 1000 uF, 2 ohm brake chopper at 54 V
@@ -296,7 +296,7 @@ wrdata lesson28_brake_chopper.txt v(bus) i(Vbrk)
 .end
 ```
 
-![Schematic — Lesson 28: 48 V regen clamp, 10 A into 1000 uF, 2 ohm brake chopper at 54 V](figures/lesson-28-48-v-regen-clamp-10-a-into-1000-uf-2-ohm-brake-cho.png)
+![Schematic — Lesson 28: 48 V regen clamp, 10 A into 1000 uF, 2 ohm brake chopper at 54 V](../figures/lesson-28-48-v-regen-clamp-10-a-into-1000-uf-2-ohm-brake-cho.png)
 
 The current source ramps from 0 to 10 A over 0.1 ms and holds 10 A. The behavioral brake branch draws an averaged current that approaches $v_{bus}/2$ above 54 V; this is a smooth model of a hysteretic/PWM chopper with a 2 Ω brake resistor. The bus reaches 53.9867 V at 0.70 ms and stays there; the brake current is 9.9946 A at 2 ms. The `Vbrk` source is a 0 V current-sense source for the brake branch, so the file has two vectors (`v(bus)`, `i(Vbrk)`), with current in column 3.
 

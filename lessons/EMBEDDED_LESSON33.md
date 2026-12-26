@@ -318,7 +318,7 @@ A shield bonded at both ends between two enclosures with a 1 V/50 Hz ground diff
 
 ### 4.1 Common-mode filter: choke and Y capacitors, CM versus DM
 
-**Netlist (`embedded_sim/lesson33_cm_filter.cir`):**
+**Netlist (`../embedded_sim/lesson33_cm_filter.cir`):**
 
 ```ngspice
 * Lesson 33: common-mode filter, choke and Y capacitors, CM versus DM
@@ -341,7 +341,7 @@ wrdata lesson33_cm_filter.txt v(cm2) v(dm2)
 .end
 ```
 
-![Schematic — Lesson 33: common-mode filter, choke and Y capacitors, CM versus DM](figures/lesson-33-common-mode-filter-choke-and-y-capacitors-cm-versu.png)
+![Schematic — Lesson 33: common-mode filter, choke and Y capacitors, CM versus DM](../figures/lesson-33-common-mode-filter-choke-and-y-capacitors-cm-versu.png)
 
 The CM branch is a 1 V AC source with 25 Ω source resistance driving a 1 mH common-mode choke into a 25 Ω load in parallel with 2 nF of total Y capacitance to chassis (`cm2`). The DM branch is a separate 1 V AC source with 50 Ω source resistance driving the 2 µH differential leakage inductance into a 100 Ω load (`dm2`). The two branches are independent AC subcircuits; `wrdata` writes two complex vectors, so the file has six columns: `frequency, v(cm2) real, v(cm2) imag, frequency, v(dm2) real, v(dm2) imag`. Use columns 0–2 for CM and 3–5 for DM.
 
@@ -349,7 +349,7 @@ The CM response is 0.03969 (−28.03 dB) at 100 kHz, 0.003800 (−48.40 dB) at 1
 
 ### 4.2 Shield pigtail inductance: 5 nH versus 50 nH at 1 A common-mode
 
-**Netlist (`embedded_sim/lesson33_shield_pigtail.cir`):**
+**Netlist (`../embedded_sim/lesson33_shield_pigtail.cir`):**
 
 ```ngspice
 * Lesson 33: shield pigtail inductance, 5 nH versus 50 nH at 1 A common-mode
@@ -365,7 +365,7 @@ wrdata lesson33_shield_pigtail.txt v(s1) v(s2)
 .end
 ```
 
-![Schematic — Lesson 33: shield pigtail inductance, 5 nH versus 50 nH at 1 A common-mode](figures/lesson-33-shield-pigtail-inductance-5-nh-versus-50-nh-at-1-a.png)
+![Schematic — Lesson 33: shield pigtail inductance, 5 nH versus 50 nH at 1 A common-mode](../figures/lesson-33-shield-pigtail-inductance-5-nh-versus-50-nh-at-1-a.png)
 
 Two independent AC current sources each inject 1 A through a 5 nH (`s1`) or 50 nH (`s2`) inductor to ground. The voltage across the inductor is the common-mode voltage developed by the shield bond inductance: $V=j\omega LI$. The AC file has two complex vectors and six columns: `frequency, v(s1) real, v(s1) imag, frequency, v(s2) real, v(s2) imag`. The 5 nH branch gives 3.142 mV at 100 kHz, 31.42 mV at 1 MHz, 0.3142 V at 10 MHz, and 3.142 V at 100 MHz; the 50 nH branch is exactly 10× larger. In dB relative to 1 V, the 5 nH branch is −50.06 dB at 100 kHz and +9.94 dB at 100 MHz; the 50 nH branch is −30.06 dB to +29.94 dB. Because the current is 1 A, the dB values are dBV for this excitation; scale linearly for other currents. The model is two ideal inductors, not a real pigtail/cable shield; it shows why the shield bond inductance must be minimized and why a long wire pigtail defeats high-frequency shielding.
 

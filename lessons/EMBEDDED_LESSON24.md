@@ -290,7 +290,7 @@ If only phases A and B have valid low-side windows, measure $i_A$ and $i_B$ and 
 
 ### 4.1 Low-side shunt window at D = 0.95
 
-**Netlist (`embedded_sim/lesson24_shunt_95.cir`):**
+**Netlist (`../embedded_sim/lesson24_shunt_95.cir`):**
 
 ```ngspice
 * Lesson 24: low-side shunt window, center-aligned PWM, D = 0.95
@@ -318,13 +318,13 @@ wrdata lesson24_shunt_95.txt v(phase) v(ls) v(g2) v(tri)
 .end
 ```
 
-![Schematic — Lesson 24: low-side shunt window, center-aligned PWM, D = 0.95](figures/lesson-24-low-side-shunt-window-center-aligned-pwm-d-0-95.png)
+![Schematic — Lesson 24: low-side shunt window, center-aligned PWM, D = 0.95](../figures/lesson-24-low-side-shunt-window-center-aligned-pwm-d-0-95.png)
 
 The PWL carrier is a triangle: 0 V at 0, 1 V at 25 µs, 0 V at 50 µs, 1 V at 75 µs, 0 V at 100 µs. The behavioral gate sources compare the triangle with thresholds around $1-D=0.05$; the 0.006 offset in each comparator creates the dead time around the valley. The low-side gate `g2` is high from about 48.9 µs to 51.1 µs—2.20 µs—and the phase average over 50–100 µs is 22.641 V. The 1 mΩ shunt voltage `v(ls)` is near −1.0 mV at the first valley; the data file has four vectors (`v(phase)`, `v(ls)`, `v(g2)`, `v(tri)`), so `v(g2)` is column 5 and `v(ls)` is column 3.
 
 ### 4.2 Low-side shunt window at D = 0.10
 
-**Netlist (`embedded_sim/lesson24_shunt_10.cir`):**
+**Netlist (`../embedded_sim/lesson24_shunt_10.cir`):**
 
 ```ngspice
 * Lesson 24: low-side shunt window, center-aligned PWM, D = 0.10
@@ -352,7 +352,7 @@ wrdata lesson24_shunt_10.txt v(phase) v(ls) v(g2) v(tri)
 .end
 ```
 
-![Schematic — Lesson 24: low-side shunt window, center-aligned PWM, D = 0.10](figures/lesson-24-low-side-shunt-window-center-aligned-pwm-d-0-10.png)
+![Schematic — Lesson 24: low-side shunt window, center-aligned PWM, D = 0.10](../figures/lesson-24-low-side-shunt-window-center-aligned-pwm-d-0-10.png)
 
 At D=0.10 the high-side pulse is narrow around the triangle peaks; the low-side is on around the valley for about 44.7 µs per 50 µs period. The phase average is 2.252 V instead of the ideal 2.4 V; the 0.148 V loss is the same dead-time/switch-drop mechanism as the D=0.95 case. The shunt voltage at the valley is about 0.1 mV, reflecting the low current in this short transient run, not the final steady current.
 

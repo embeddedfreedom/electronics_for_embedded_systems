@@ -312,7 +312,7 @@ At 2 Mbps data phase, $t_{bit}=500$ ns and an 80% sample point is at 400 ns. Sup
 
 ### 4.1 Matched bus: 120 Ω at both ends
 
-**Netlist (`embedded_sim/lesson31_can_2term.cir`):**
+**Netlist (`../embedded_sim/lesson31_can_2term.cir`):**
 
 ```ngspice
 * Lesson 31: CAN bus equivalent, 120 ohm at both ends
@@ -339,13 +339,13 @@ wrdata lesson31_can_2term.txt v(n0) v(far)
 .end
 ```
 
-![Schematic — Lesson 31: CAN bus equivalent, 120 Ω at both ends](figures/lesson-31-can-bus-equivalent-120-ohm-at-both-ends.png)
+![Schematic — Lesson 31: CAN bus equivalent, 120 Ω at both ends](../figures/lesson-31-can-bus-equivalent-120-ohm-at-both-ends.png)
 
 The source is a 2 V step with a 60 Ω source resistance, matching the 60 Ω differential load of two 120 Ω terminators. The ladder is five 240 nH/16.7 pF sections; each section is a 120 Ω line with about 2 ns delay, so the full model is 10 ns long. `Rt2` is the near-end 120 Ω terminator and `Rt1` is the far-end terminator. The output file has two vectors, so the data columns are `time, v(n0), time, v(far)`; use columns 0, 1, and 3. The far end peaks at 1.162 V around 25.35 ns and settles to 1.000 V; the near node peaks at 1.230 V. The small ring and peak come from the lumped LC ladder and the finite source/termination tolerance, not from a missing terminator.
 
 ### 4.2 One missing terminator: far end only
 
-**Netlist (`embedded_sim/lesson31_can_1term.cir`):**
+**Netlist (`../embedded_sim/lesson31_can_1term.cir`):**
 
 ```ngspice
 * Lesson 31: CAN bus equivalent, 120 ohm at the far end only
@@ -371,7 +371,7 @@ wrdata lesson31_can_1term.txt v(n0) v(far)
 .end
 ```
 
-![Schematic — Lesson 31: CAN bus equivalent, 120 Ω at the far end only](figures/lesson-31-can-bus-equivalent-120-ohm-at-the-far-end-only.png)
+![Schematic — Lesson 31: CAN bus equivalent, 120 Ω at the far end only](../figures/lesson-31-can-bus-equivalent-120-ohm-at-the-far-end-only.png)
 
 This is the same ladder with `Rt2` removed. At the near end, the 60 Ω source now drives the 120 Ω line input directly, so the launch is 1.333 V instead of 1.000 V. The far-end termination still matches the line, so the far end settles to 1.333 V—not 1.000 V. The far-end peak is 1.552 V around 25.25 ns; the near node peaks at 1.774 V. The ratio of the far peaks is $1.552/1.162=1.335$, close to the ideal $4/3=1.333$; the ratio of the steady levels is 1.333/1.000. The bench demonstrates the amplitude error of a missing terminator; in a real bus, the missing terminator also creates a reflection at the sample point and can cause bit errors that a simple amplitude check may miss.
 

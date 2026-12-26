@@ -326,7 +326,7 @@ Vout ── R2 ── fb ── R3 ── GND
 
 The error amplifier is a transconductance stage: it converts the feedback error into a current, and $R_1$, $C_1$ set the compensation. The buffer drives the PNP base. The feedback must be inverting: when $V_{fb}<V_{ref}$, the error current pulls the base down and turns the PNP on harder.
 
-**Netlist (`embedded_sim/lesson12_ldo_dc.cir`):**
+**Netlist (`../embedded_sim/lesson12_ldo_dc.cir`):**
 
 ```ngspice
 * Lesson 12: discrete PNP LDO, DC load sweep
@@ -353,7 +353,7 @@ wrdata lesson12_ldo_dc.txt v(out) v(base) i(Vcc)
 .end
 ```
 
-![Schematic — Lesson 12: discrete PNP LDO, DC load sweep](figures/lesson-12-discrete-pnp-ldo-dc-load-sweep.png)
+![Schematic — Lesson 12: discrete PNP LDO, DC load sweep](../figures/lesson-12-discrete-pnp-ldo-dc-load-sweep.png)
 
 The full model parameters are in the file. The 2N3906 is a teaching model, not a vendor model; its beta, Early voltage, and saturation behavior are representative but not guaranteed.
 

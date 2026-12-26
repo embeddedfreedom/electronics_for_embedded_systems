@@ -306,7 +306,7 @@ Vbat ── Lcable ── Rcable ──┬── C1 ── Resr ── 0
                            0
 ```
 
-**Netlist (`embedded_sim/lesson11_inrush.cir`):**
+**Netlist (`../embedded_sim/lesson11_inrush.cir`):**
 
 ```ngspice
 * Lesson 11: 24 V input step into 100 uF through cable L and R
@@ -325,7 +325,7 @@ wrdata lesson11_inrush.txt v(n2) i(Lcable)
 .end
 ```
 
-![Schematic — Lesson 11: 24 V input step into 100 uF through cable L and R](figures/lesson-11-24-v-input-step-into-100-uf-through-cable-l-and-r.png)
+![Schematic — Lesson 11: 24 V input step into 100 uF through cable L and R](../figures/lesson-11-24-v-input-step-into-100-uf-through-cable-l-and-r.png)
 
 The 1 µH cable and 100 µF capacitor set the resonant frequency at 15.9 kHz. The 0.1 Ω cable resistance and 0.05 Ω ESR set the damping. Change `Rcable` to 0.01 Ω for the low-resistance case, or add a 5 Ω series resistor for the NTC case.
 
@@ -341,7 +341,7 @@ battery ── drain ── PMOS ── source ── load
 
 The body diode is drawn from drain (anode) to source (cathode), so it blocks a reversed battery. The gate pull-down turns the FET on when the battery is correct.
 
-**Netlist (`embedded_sim/lesson11_reverse.cir`):**
+**Netlist (`../embedded_sim/lesson11_reverse.cir`):**
 
 ```ngspice
 * Lesson 11: P-channel MOSFET reverse-polarity protection, DC sweep
@@ -364,7 +364,7 @@ wrdata lesson11_reverse.txt v(load) i(Vbat) v(gate) @m1[id]
 .end
 ```
 
-![Schematic — Lesson 11: P-channel MOSFET reverse-polarity protection, DC sweep](figures/lesson-11-p-channel-mosfet-reverse-polarity-protection-dc-sw.png)
+![Schematic — Lesson 11: P-channel MOSFET reverse-polarity protection, DC sweep](../figures/lesson-11-p-channel-mosfet-reverse-polarity-protection-dc-sw.png)
 
 The PMOS model is a teaching model. A real FET's $V_{th}$, $R_{DS(on)}$, body-diode drop, and safe operating area are datasheet values. The Zener must be sized for the gate current and the reverse-battery voltage.
 

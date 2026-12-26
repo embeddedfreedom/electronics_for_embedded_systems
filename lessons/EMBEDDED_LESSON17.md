@@ -339,7 +339,7 @@ At 20 kHz, the attenuation is −8.6 dB. For a 20 kHz current loop, use 1 kΩ/1 
         op-amp diff amp ── Vout
 ```
 
-**Netlist (`embedded_sim/lesson17_shunt.cir`):**
+**Netlist (`../embedded_sim/lesson17_shunt.cir`):**
 
 ```ngspice
 * Lesson 17: high-side 10 mOhm shunt, 48 V common mode, gain 49.9
@@ -361,7 +361,7 @@ wrdata lesson17_shunt.txt v(out) v(load) v(cm)
 .end
 ```
 
-![Schematic — Lesson 17: high-side 10 mOhm shunt, 48 V common mode, gain 49.9](figures/lesson-17-high-side-10-mohm-shunt-48-v-common-mode-gain-49-9.png)
+![Schematic — Lesson 17: high-side 10 mOhm shunt, 48 V common mode, gain 49.9](../figures/lesson-17-high-side-10-mohm-shunt-48-v-common-mode-gain-49-9.png)
 
 The op-amp is a behavioral high-gain block. The input nodes `p` and `n1` are the difference amplifier's summing nodes; the resistors set the gain and the common-mode rejection. The 48 V common mode is applied to the `cm` node, and the load current flows through the shunt.
 

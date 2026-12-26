@@ -292,7 +292,7 @@ A 10 pF ESD load at 1 GHz has $|Z|=1/(2\pi\times10^9\times10\times10^{-12})=15.9
 
 ### 4.1 USB edge with 0.5 pF versus 10 pF ESD capacitance
 
-**Netlist (`embedded_sim/lesson32_usb_esd.cir`):**
+**Netlist (`../embedded_sim/lesson32_usb_esd.cir`):**
 
 ```ngspice
 * Lesson 32: USB edge with 0.5 pF versus 10 pF ESD capacitance
@@ -312,7 +312,7 @@ wrdata lesson32_usb_esd.txt v(good) v(bad)
 .end
 ```
 
-![Schematic — Lesson 32: USB edge with 0.5 pF versus 10 pF ESD capacitance](figures/lesson-32-usb-edge-with-0-5-pf-versus-10-pf-esd-capacitance.png)
+![Schematic — Lesson 32: USB edge with 0.5 pF versus 10 pF ESD capacitance](../figures/lesson-32-usb-edge-with-0-5-pf-versus-10-pf-esd-capacitance.png)
 
 Both branches have the same 3.3 V pulse source, 22 Ω series resistor, and 5 pF receiver capacitor. The only difference is the ESD capacitor: 0.5 pF (`good`) versus 10 pF (`bad`). The data file has two vectors, so the columns are `time, v(good), time, v(bad)`; use columns 0, 1, and 3. The source starts at 20 ns with a 100 ps edge; the 10–90% rise is 276.4 ps for the good case and 726.4 ps for the bad case (raw grid values; interpolated crossings are 279.3 ps and 726.4 ps). The final value is 3.3 V after the 20 ns pulse; the pulse returns low at 60 ns.
 
@@ -320,7 +320,7 @@ The model is an RC edge-budget model, not a USB transceiver/PHY. It omits driver
 
 ### 4.2 Ethernet common-mode choke and Bob Smith termination
 
-**Netlist (`embedded_sim/lesson32_bob_smith.cir`):**
+**Netlist (`../embedded_sim/lesson32_bob_smith.cir`):**
 
 ```ngspice
 * Lesson 32: Ethernet common-mode choke and Bob Smith termination
@@ -343,7 +343,7 @@ wrdata lesson32_bob_smith.txt v(n3) v(p2)
 .end
 ```
 
-![Schematic — Lesson 32: Ethernet common-mode choke and Bob Smith termination](figures/lesson-32-ethernet-common-mode-choke-and-bob-smith-terminati.png)
+![Schematic — Lesson 32: Ethernet common-mode choke and Bob Smith termination](../figures/lesson-32-ethernet-common-mode-choke-and-bob-smith-terminati.png)
 
 The full branch models a common-mode source (1 V AC, 25 Ω source impedance) driving a 100 µH common-mode choke, a 37.5 Ω Bob Smith equivalent (two 75 Ω in parallel for the two-pair common-mode path), and a 1 nF capacitor to chassis. `v(n3)` is the voltage across the capacitor. The plain branch removes the choke and keeps the 25 Ω source, 37.5 Ω resistor, and 1 nF capacitor; `v(p2)` is the capacitor voltage. The AC sweep has two complex vectors, so the file has six columns: `frequency, v(n3) real, v(n3) imag, frequency, v(p2) real, v(p2) imag`. Use the first three columns for the full branch and the last three for the plain branch; do not read only one block for both.
 

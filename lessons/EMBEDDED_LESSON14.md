@@ -298,7 +298,7 @@ VDD ── Rpu 10k ──┬── NRST ── Rser 100 ── pin
               button ── GND
 ```
 
-**Netlist (`embedded_sim/lesson14_reset.cir`):**
+**Netlist (`../embedded_sim/lesson14_reset.cir`):**
 
 ```ngspice
 * Lesson 14: NRST reset network, 10k pull-up, 100 nF, button and series R
@@ -319,7 +319,7 @@ wrdata lesson14_reset.txt v(nrst) v(pin) v(btn)
 .end
 ```
 
-![Schematic — Lesson 14: NRST reset network, 10k pull-up, 100 nF, button and series R](figures/lesson-14-nrst-reset-network-10k-pull-up-100-nf-button-and-s.png)
+![Schematic — Lesson 14: NRST reset network, 10k pull-up, 100 nF, button and series R](../figures/lesson-14-nrst-reset-network-10k-pull-up-100-nf-button-and-s.png)
 
 The switch models the button with 10 Ω on-resistance. The 100 Ω series resistor and 10 pF pin capacitance are a simplified IC input. The 5 ms run shows the initial power-on rise and the button press at 2 ms.
 
@@ -342,7 +342,7 @@ wrdata lesson14_por.txt v(vcc) v(por) v(nrst)
 .end
 ```
 
-![Schematic — Lesson 14: 3.3 V rail ramp with a brownout dip and POR comparator](figures/lesson-14-3-3-v-rail-ramp-with-a-brownout-dip-and-por-compar.png)
+![Schematic — Lesson 14: 3.3 V rail ramp with a brownout dip and POR comparator](../figures/lesson-14-3-3-v-rail-ramp-with-a-brownout-dip-and-por-compar.png)
 
 The comparator is a behavioral switch: when the rail is above 2.4 V, the switch pulls the POR node high; when the rail falls below 2.2 V, the switch opens and the 10 kΩ pull-down asserts the POR. The 10 kΩ/1 nF filter on NRST is a 10 µs low-pass.
 

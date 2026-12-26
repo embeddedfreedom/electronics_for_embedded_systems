@@ -365,7 +365,7 @@ V+ ── in-amp + ── Vout
 V− ── in-amp −
 ```
 
-**Netlist (`embedded_sim/lesson16_bridge.cir`):**
+**Netlist (`../embedded_sim/lesson16_bridge.cir`):**
 
 ```ngspice
 * Lesson 16: 350 ohm Wheatstone bridge, one active gauge, gain 200
@@ -387,7 +387,7 @@ wrdata lesson16_bridge.txt v(out) v(r) v(l)
 .end
 ```
 
-![Schematic — Lesson 16: 350 ohm Wheatstone bridge, one active gauge, gain 200](figures/lesson-16-350-ohm-wheatstone-bridge-one-active-gauge-gain-20.png)
+![Schematic — Lesson 16: 350 ohm Wheatstone bridge, one active gauge, gain 200](../figures/lesson-16-350-ohm-wheatstone-bridge-one-active-gauge-gain-20.png)
 
 The behavioral gain block `Eamp` has infinite input impedance, so it does not load the bridge. A real in-amp has a input impedance of GΩ to TΩ, but its bias current and capacitance still matter. The 10 kΩ load is a stand-in for the next stage.
 
@@ -401,7 +401,7 @@ Vin ── R1 ── a ── R2 ── b ──┬── op-amp + ── Vout
              Vout          0
 ```
 
-**Netlist (`embedded_sim/lesson16_antialias.cir`):**
+**Netlist (`../embedded_sim/lesson16_antialias.cir`):**
 
 ```ngspice
 * Lesson 16: 1 kHz, 2nd-order Butterworth Sallen-Key anti-alias filter
@@ -420,7 +420,7 @@ wrdata lesson16_antialias.txt vdb(out) vp(out)
 .end
 ```
 
-![Schematic — Lesson 16: 1 kHz, 2nd-order Butterworth Sallen-Key anti-alias filter](figures/lesson-16-1-khz-2nd-order-butterworth-sallen-key-anti-alias-.png)
+![Schematic — Lesson 16: 1 kHz, 2nd-order Butterworth Sallen-Key anti-alias filter](../figures/lesson-16-1-khz-2nd-order-butterworth-sallen-key-anti-alias-.png)
 
 The op-amp is an ideal behavioral gain block. A real op-amp's finite bandwidth, slew rate, and output impedance add phase shift and limit the high-frequency attenuation. For a 1 kHz filter, a 1 MHz op-amp is adequate; for a 100 kHz filter, check the gain-bandwidth and the slew rate.
 

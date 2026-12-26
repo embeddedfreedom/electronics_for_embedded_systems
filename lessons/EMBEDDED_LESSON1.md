@@ -212,7 +212,7 @@ Those are the entire budgets. A 0.5 V ground bounce on the receiver's ground con
                GND
 ```
 
-**Netlist (`embedded_sim/lesson01_led.cir`):**
+**Netlist (`../embedded_sim/lesson01_led.cir`):**
 
 ```ngspice
 * Lesson 1: 3.3 V GPIO driving a red LED
@@ -231,7 +231,7 @@ wrdata lesson01_led_dc.txt v(a) i(V1)
 .end
 ```
 
-![Schematic — Lesson 1: 3.3 V GPIO driving a red LED](figures/lesson-1-3-3-v-gpio-driving-a-red-led.png)
+![Schematic — Lesson 1: 3.3 V GPIO driving a red LED](../figures/lesson-1-3-3-v-gpio-driving-a-red-led.png)
 
 `i(V1)` is the current supplied by the source; it is negative because the source delivers current. The LED current is $-i(V1)$.
 
@@ -247,7 +247,7 @@ wrdata lesson01_led_dc.txt v(a) i(V1)
 ADC leakage: a 3.3 MΩ resistor to ground approximates 1 µA at 3.3 V.
 ```
 
-**Netlist (`embedded_sim/lesson01_divider.cir`):**
+**Netlist (`../embedded_sim/lesson01_divider.cir`):**
 
 ```ngspice
 * Lesson 1: 12 V divider with ADC leakage
@@ -264,7 +264,7 @@ print all
 .end
 ```
 
-![Schematic — Lesson 1: 12 V divider with ADC leakage](figures/lesson-1-12-v-divider-with-adc-leakage.png)
+![Schematic — Lesson 1: 12 V divider with ADC leakage](../figures/lesson-1-12-v-divider-with-adc-leakage.png)
 
 Remove `Rleak` for the unloaded case. Change `V1` to 14.4 V to see the overvoltage trap.
 

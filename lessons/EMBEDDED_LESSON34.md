@@ -465,7 +465,7 @@ A command timeout of a few milliseconds to tens of milliseconds is typical for a
 
 ### 4.1 Capstone DC link: 48 V, 10 A PWM load, ESR and ESL
 
-**Netlist (`embedded_sim/lesson34_dc_link.cir`):**
+**Netlist (`../embedded_sim/lesson34_dc_link.cir`):**
 
 ```ngspice
 * Lesson 34: capstone 48 V DC link, 10 A PWM load, ESR and ESL ripple
@@ -486,7 +486,7 @@ wrdata lesson34_dc_link.txt v(bus) i(Vbat) v(b2)
 .end
 ```
 
-![Schematic — Lesson 34: capstone 48 V DC link, 10 A PWM load, ESR and ESL ripple](figures/lesson-34-capstone-48-v-dc-link-10-a-pwm-load-esr-and-esl-ri.png)
+![Schematic — Lesson 34: capstone 48 V DC link, 10 A PWM load, ESR and ESL ripple](../figures/lesson-34-capstone-48-v-dc-link-10-a-pwm-load-esr-and-esl-ri.png)
 
 `Vbat` is a 48 V ideal source behind 50 mΩ cable resistance `Rcab`. The bulk branch is a 10 nH/20 mΩ/1 mF series model to ground through node `b2`; the ceramic branch is a 2 nH/5 mΩ/200 nF model to ground through node `c2`. `Iload` is a 0–10 A pulse starting at 20 µs, with 100 ns edges, 24.9 µs on-time, and 50 µs period. The output file has three vectors, so the columns are `time, v(bus), time, i(Vbat), time, v(b2)`: `v(bus)` is column 1, `i(Vbat)` is column 3, and `v(b2)` is column 5 in Python. The source current is negative when it delivers current to the bus; use the magnitude and state the sign convention.
 
@@ -496,7 +496,7 @@ The bench is a lumped equivalent, not a full 3-phase inverter or a capacitor ven
 
 ### 4.2 Capstone shunt trip chain: 30 A threshold, RC filtering, latched gate shutdown
 
-**Netlist (`embedded_sim/lesson34_trip_chain.cir`):**
+**Netlist (`../embedded_sim/lesson34_trip_chain.cir`):**
 
 ```ngspice
 * Lesson 34: capstone shunt trip chain, 30 A threshold, RC blanking, latched gate shutdown
@@ -520,7 +520,7 @@ wrdata lesson34_trip_chain.txt v(amp) v(filt) v(cmp) v(gate) v(latch)
 .end
 ```
 
-![Schematic — Lesson 34: capstone shunt trip chain, 30 A threshold, RC blanking, latched gate shutdown](figures/lesson-34-capstone-shunt-trip-chain-30-a-threshold-rc-blanki.png)
+![Schematic — Lesson 34: capstone shunt trip chain, 30 A threshold, RC blanking, latched gate shutdown](../figures/lesson-34-capstone-shunt-trip-chain-30-a-threshold-rc-blanki.png)
 
 `Ifault` drives a 1 mΩ shunt with a 0–60 A ramp (10–20 µs), a 60 A plateau (20–40 µs), and a 2 µs fall (40–42 µs). The controlled source `Eamp` models a 50× differential sense amplifier across the shunt; `Rf`/`Cf` form a 1 kΩ/1 nF filter (τ=1 µs). `Bcmp` is an ideal 3.3 V comparator with a 1.5 V threshold; `Blatch`, `Clatch`, and `Rleak` model a 1 mA charging source into 100 pF with a 1 GΩ leak; `Bgate` is an ideal 10 V gate enable that turns on at 5 µs and off once the latch exceeds 1 V. The data file has five vectors, so the columns are `time, v(amp), t, v(filt), t, v(cmp), t, v(gate), t, v(latch)`; in Python the values are columns 1, 3, 5, 7, and 9.
 

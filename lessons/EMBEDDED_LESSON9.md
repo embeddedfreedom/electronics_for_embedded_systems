@@ -208,7 +208,7 @@ V1 ── R1 50 Ω ── line ── T1 (50 Ω, 1 ns) ── mid ── T3 (50 
 
 `T1` and `T3` are the main line; `T2` is the stub. The 1 MΩ resistor gives the open stub a DC path for the simulator; at RF it is effectively an open.
 
-**Netlist (`embedded_sim/lesson09_stub.cir`):**
+**Netlist (`../embedded_sim/lesson09_stub.cir`):**
 
 ```ngspice
 * Lesson 9: quarter-wave stub notch on a 50 ohm line
@@ -228,7 +228,7 @@ wrdata lesson09_stub.txt v(out) v(mid)
 .end
 ```
 
-![Schematic — Lesson 9: quarter-wave stub notch on a 50 ohm line](figures/lesson-9-quarter-wave-stub-notch-on-a-50-ohm-line.png)
+![Schematic — Lesson 9: quarter-wave stub notch on a 50 ohm line](../figures/lesson-9-quarter-wave-stub-notch-on-a-50-ohm-line.png)
 
 The source is 1 V AC with a 50 Ω source resistance. At low frequency, the load sees 0.5 V; the normalized $S_{21}$ is $2v(out)$.
 

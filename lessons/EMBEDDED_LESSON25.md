@@ -237,7 +237,7 @@ At $I_{rms}=1.5$ A and $R=1.5\,\Omega$ per phase, $P=2(1.5)^2(1.5)=6.75$ W. At 5
 
 ### 4.1 Winding current rise bench
 
-**Netlist (`embedded_sim/lesson25_current_rise.cir`):**
+**Netlist (`../embedded_sim/lesson25_current_rise.cir`):**
 
 ```ngspice
 * Lesson 25: stepper winding current rise, 24 V, 2 mH, 1.5 ohm
@@ -256,13 +256,13 @@ wrdata lesson25_current_rise.txt v(a) i(Vsense)
 .end
 ```
 
-![Schematic — Lesson 25: stepper winding current rise, 24 V, 2 mH, 1.5 ohm](figures/lesson-25-stepper-winding-current-rise-24-v-2-mh-1-5-ohm.png)
+![Schematic — Lesson 25: stepper winding current rise, 24 V, 2 mH, 1.5 ohm](../figures/lesson-25-stepper-winding-current-rise-24-v-2-mh-1-5-ohm.png)
 
 The switch applies 24 V to the series 2 mH + 1.5 Ω winding for the whole 1 ms run; the 20 mΩ switch resistance adds a small drop. The 0 V source `Vsense` measures winding current without affecting the loop. `wrdata` with two vectors writes `time, v(a), time, i(Vsense)`, so in numpy `d[:,1]` is `v(a)` and `d[:,3]` is the winding current. The gate pulse width of 2 ms is longer than the run, so the switch stays on; the pulse is only there to define a clean switching instant and a model that can be reused at longer times.
 
 ### 4.2 Slow-decay chopper bench
 
-**Netlist (`embedded_sim/lesson25_chopper.cir`):**
+**Netlist (`../embedded_sim/lesson25_chopper.cir`):**
 
 ```ngspice
 * Lesson 25: stepper phase chopper, 24 V, 2 mH / 1.5 ohm, 30 kHz, slow decay
@@ -294,7 +294,7 @@ wrdata lesson25_chopper.txt v(a) v(b) i(Vsense)
 .end
 ```
 
-![Schematic — Lesson 25: stepper phase chopper, 24 V, 2 mH / 1.5 ohm, 30 kHz, slow decay](figures/lesson-25-stepper-phase-chopper-24-v-2-mh-1-5-ohm-30-khz-slo.png)
+![Schematic — Lesson 25: stepper phase chopper, 24 V, 2 mH / 1.5 ohm, 30 kHz, slow decay](../figures/lesson-25-stepper-phase-chopper-24-v-2-mh-1-5-ohm-30-khz-slo.png)
 
 S1 is the high-side drive on the A side; S4 is the always-on low-side return on the B side. S2 is the low-side slow-decay switch on the A side, and S3 is off. The gate drive makes S1 and S2 complementary with 200 ns dead time, and the run captures only the last 200 µs (`tran ... 7.8m 100n`) after the current has settled to the 1.5 A region. During S1 on-time, bus current flows through winding A; during S2 on-time, the winding current circulates through S2, the winding, and S4, with the current decaying slowly through the 1.5 Ω winding and 40 mΩ switches. The data file has three vectors, so columns are `time, v(a), time, v(b), time, i(Vsense)`; current is column 5 (0-based), not column 3. Use a time-weighted average for the nonuniform transient grid.
 

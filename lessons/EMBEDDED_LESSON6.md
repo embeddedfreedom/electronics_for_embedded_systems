@@ -268,7 +268,7 @@ The hand estimate with 50 ns edges gave 0.6 W at 100 kHz, much higher because th
 
 The diode is reverse-biased while the transistor is on. At turn-off, the coil current circulates through the diode and the coil resistance.
 
-**Netlist (`embedded_sim/lesson06_relay.cir`):**
+**Netlist (`../embedded_sim/lesson06_relay.cir`):**
 
 ```ngspice
 * Lesson 6: 12 V relay driver, 2N3904 low-side, flyback diode
@@ -290,7 +290,7 @@ wrdata lesson06_relay.txt v(c) v(b) i(Vcc) i(Lcoil)
 .end
 ```
 
-![Schematic — Lesson 6: 12 V relay driver, 2N3904 low-side, flyback diode](figures/lesson-6-12-v-relay-driver-2n3904-low-side-flyback-diode.png)
+![Schematic — Lesson 6: 12 V relay driver, 2N3904 low-side, flyback diode](../figures/lesson-6-12-v-relay-driver-2n3904-low-side-flyback-diode.png)
 
 For the no-diode comparison, comment out `D1` and change the output file to `lesson06_relay_nodiode.txt`. The simulation will produce a kilovolt spike that the model cannot physically survive.
 
@@ -306,7 +306,7 @@ For the no-diode comparison, comment out `D1` and change the output file to `les
                          source ── GND
 ```
 
-**Netlist (`embedded_sim/lesson06_mosfet.cir`):**
+**Netlist (`../embedded_sim/lesson06_mosfet.cir`):**
 
 ```ngspice
 * Lesson 6: low-side power MOSFET, 24 V / 5 A static switch
@@ -326,7 +326,7 @@ wrdata lesson06_mosfet_dc.txt v(d) i(Vdd)
 .end
 ```
 
-![Schematic — Lesson 6: low-side power MOSFET, 24 V / 5 A static switch](figures/lesson-6-low-side-power-mosfet-24-v-5-a-static-switch.png)
+![Schematic — Lesson 6: low-side power MOSFET, 24 V / 5 A static switch](../figures/lesson-6-low-side-power-mosfet-24-v-5-a-static-switch.png)
 
 The fourth node of `M1` is the bulk; it is tied to the source for a low-side switch.
 
@@ -344,7 +344,7 @@ gate ── Cgd 100 pF ── drain
 drain ── M1 ── GND
 ```
 
-**Netlist (`embedded_sim/lesson06_mosfet_sw.cir`):**
+**Netlist (`../embedded_sim/lesson06_mosfet_sw.cir`):**
 
 ```ngspice
 * Lesson 6: MOSFET switching with gate resistance and Miller capacitance
@@ -365,7 +365,7 @@ wrdata lesson06_mosfet_sw.txt v(g) v(d) i(Vdd)
 .end
 ```
 
-![Schematic — Lesson 6: MOSFET switching with gate resistance and Miller capacitance](figures/lesson-6-mosfet-switching-with-gate-resistance-and-miller-ca.png)
+![Schematic — Lesson 6: MOSFET switching with gate resistance and Miller capacitance](../figures/lesson-6-mosfet-switching-with-gate-resistance-and-miller-ca.png)
 
 The external capacitors approximate the gate charge; the Level-1 model has no internal $C_{iss}$ or $C_{oss}$.
 

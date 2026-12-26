@@ -238,7 +238,7 @@ I1 1 mA AC ── a ── Lm ── Cm ── Rm ── GND
 Optional: CL from a to GND (the effective load capacitance)
 ```
 
-**Netlist (`embedded_sim/lesson05_crystal.cir`):**
+**Netlist (`../embedded_sim/lesson05_crystal.cir`):**
 
 ```ngspice
 * Lesson 5: 8 MHz crystal model, series and parallel resonance
@@ -256,7 +256,7 @@ wrdata lesson05_crystal.txt v(a)
 .end
 ```
 
-![Schematic — Lesson 5: 8 MHz crystal model, series and parallel resonance](figures/lesson-5-8-mhz-crystal-model-series-and-parallel-resonance.png)
+![Schematic — Lesson 5: 8 MHz crystal model, series and parallel resonance](../figures/lesson-5-8-mhz-crystal-model-series-and-parallel-resonance.png)
 
 For the loaded case, add:
 
