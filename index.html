@@ -1887,11 +1887,23 @@
 
                 <div class="ref-waves-box">
                     <button id="refWavesToggle" class="ref-waves-summary" type="button" aria-expanded="false">
-                        <span>Reference Track 21–33 — Mechanism Waveforms (12 decks)</span>
-                        <span class="sub">Show waveforms ▾</span>
+                        <span>Reference Track 21–33 — Mechanism Schematics &amp; Waveforms (12 decks)</span>
+                        <span class="sub">Show decks ▾</span>
                     </button>
                     <div id="refWavesBody" class="ref-waves-body" hidden>
-                        <div id="refWavesGrid" class="plate-grid" style="margin-bottom:0;"></div>
+                        <div class="view-bar">
+                            <div class="view-toggle" role="tablist" aria-label="Reference Track media view">
+                                <button class="view-btn active" type="button" data-ref-view="schem">Schematics (12)</button>
+                                <button class="view-btn wave-btn" type="button" data-ref-view="wave">Waveforms (12)</button>
+                            </div>
+                            <span class="body-section-label" style="margin:0;">Compact Path A mechanism demos matching Lessons 21, 22, 24, 29–31 · Click any item to enlarge</span>
+                        </div>
+                        <div id="refSchemGrid" class="plate-grid" style="margin-bottom:14px;"></div>
+                        <div id="refWavesGrid" class="plate-grid" style="margin-bottom:14px;" hidden></div>
+                        <div class="lesson-links">
+                            <a class="file-chip primary" href="lessons/EMBEDDED_REFERENCE_21-33.md">Reference Track Notes (.md)</a>
+                            <a class="file-chip" href="embedded_sim/README.md#reference-track-2133">Bench Checkpoints</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -3690,10 +3702,71 @@ done</pre>
             });
         });
 
-        /* Render Reference Track Waveforms (12 decks) */
+        /* Map each ref*.cir deck to its matching lesson*.cir schematic source */
+        const REF_TO_LESSON_CIR = {
+            'ref21_cmti.cir': 'lesson21_cmti_3p.cir',
+            'ref21_isolated_supply.cir': 'lesson21_isolated_supply.cir',
+            'ref21_leakage.cir': 'lesson21_leakage.cir',
+            'ref21_leakage_10m.cir': 'lesson21_leakage_10m.cir',
+            'ref22_deadtime.cir': 'lesson22_deadtime.cir',
+            'ref22_deadtime_300n.cir': 'lesson22_deadtime_300n.cir',
+            'ref24_shunt_10.cir': 'lesson24_shunt_10.cir',
+            'ref24_shunt_95.cir': 'lesson24_shunt_95.cir',
+            'ref29_trip.cir': 'lesson29_trip.cir',
+            'ref30_rs485_bias.cir': 'lesson30_rs485_bias.cir',
+            'ref31_can_1term.cir': 'lesson31_can_1term.cir',
+            'ref31_can_2term.cir': 'lesson31_can_2term.cir'
+        };
+
+        /* Register matching schematic plates for ref*.cir so lightbox toggle pairs them */
+        REF_GRAPHS.forEach(w => {
+            const lessonPlate = CIR_TO_PLATE[REF_TO_LESSON_CIR[w.cir]];
+            if (lessonPlate) {
+                CIR_TO_PLATE[w.cir] = {
+                    ...lessonPlate,
+                    kicker: `Reference Track · Lesson ${w.lesson} · Schematic`,
+                    title: w.cap,
+                    note: `Equivalent schematic for ${w.cir} (matches ${REF_TO_LESSON_CIR[w.cir]})`,
+                    cir: `embedded_sim/${w.cir}`,
+                    md: 'lessons/EMBEDDED_REFERENCE_21-33.md',
+                    kind: 'schem'
+                };
+            }
+        });
+
+        /* Render Reference Track Schematics & Waveforms (12 decks) */
+        const refSchemGrid = document.getElementById('refSchemGrid');
         const refWavesGrid = document.getElementById('refWavesGrid');
         const refWavesToggle = document.getElementById('refWavesToggle');
         const refWavesBody = document.getElementById('refWavesBody');
+
+        refSchemGrid.innerHTML = REF_GRAPHS.map(w => {
+            const p = CIR_TO_PLATE[w.cir];
+            if (!p) return '';
+            return `
+            <div class="mini-plate">
+                <div class="mini-plate-head">
+                    <span>REF ${w.lesson}</span>
+                    <span style="color:var(--muted); font-weight:500;">${w.cir}</span>
+                </div>
+                <button class="mini-plate-btn js-open-plate" type="button"
+                    data-src="${p.src}"
+                    data-kicker="Reference Track · Lesson ${w.lesson} · Schematic"
+                    data-title="${w.cap}"
+                    data-note="${p.note}"
+                    data-asc="${p.asc}"
+                    data-cir="embedded_sim/${w.cir}"
+                    data-md="lessons/EMBEDDED_REFERENCE_21-33.md">
+                    <img src="${p.src}" alt="${w.cap} schematic" loading="lazy">
+                </button>
+                <div class="mini-plate-cap">${w.cap}</div>
+                <div class="mini-plate-links">
+                    <a href="${p.asc}">.asc</a>
+                    <a href="embedded_sim/${w.cir}">.cir</a>
+                </div>
+            </div>`;
+        }).join('');
+
         refWavesGrid.innerHTML = REF_GRAPHS.map(w => `
             <div class="mini-plate scope-mini">
                 <div class="mini-plate-head">
@@ -3717,11 +3790,20 @@ done</pre>
             </div>
         `).join('');
 
+        refWavesBody.addEventListener('click', e => {
+            const btn = e.target.closest('[data-ref-view]');
+            if (!btn) return;
+            const view = btn.dataset.refView;
+            refWavesBody.querySelectorAll('[data-ref-view]').forEach(b => b.classList.toggle('active', b.dataset.refView === view));
+            refSchemGrid.hidden = (view !== 'schem');
+            refWavesGrid.hidden = (view !== 'wave');
+        });
+
         refWavesToggle.addEventListener('click', () => {
             const expanded = refWavesToggle.getAttribute('aria-expanded') === 'true';
             refWavesToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
             refWavesBody.hidden = expanded;
-            refWavesToggle.querySelector('.sub').textContent = expanded ? 'Show waveforms ▾' : 'Hide waveforms ▴';
+            refWavesToggle.querySelector('.sub').textContent = expanded ? 'Show decks ▾' : 'Hide decks ▴';
         });
 
         /* Render 35-Lesson Interactive Atlas */
@@ -4084,16 +4166,29 @@ done</pre>
                 pairedSchem = CIR_TO_PLATE[cbase] || null;
             } else {
                 pairedSchem = data;
-                const gw = CIR_TO_GRAPH[cbase];
-                pairedWave = gw ? {
-                    src: `graphs/${gw.g}.png`,
-                    kicker: `Lesson ${gw.lesson} · ${trackLabel[LESSONS[gw.lesson - 1].track]} · Waveform`,
-                    title: gw.cap,
-                    note: data.note,
-                    cir: `embedded_sim/${gw.cir}`,
-                    md: `lessons/EMBEDDED_LESSON${gw.lesson}.md`,
-                    kind: 'wave'
-                } : null;
+                const refW = REF_GRAPHS.find(w => w.cir === cbase);
+                if (refW) {
+                    pairedWave = {
+                        src: `graphs/${refW.g}.png`,
+                        kicker: `Reference Track · Lesson ${refW.lesson} · Waveform`,
+                        title: refW.cap,
+                        note: 'Dark oscilloscope plot generated by graphs/generate_scope_graphs.py (line plots: solid [L] / dashed [R]; OP plots: labeled bars)',
+                        cir: `embedded_sim/${refW.cir}`,
+                        md: 'lessons/EMBEDDED_REFERENCE_21-33.md',
+                        kind: 'wave'
+                    };
+                } else {
+                    const gw = CIR_TO_GRAPH[cbase];
+                    pairedWave = gw ? {
+                        src: `graphs/${gw.g}.png`,
+                        kicker: `Lesson ${gw.lesson} · ${trackLabel[LESSONS[gw.lesson - 1].track]} · Waveform`,
+                        title: gw.cap,
+                        note: data.note,
+                        cir: `embedded_sim/${gw.cir}`,
+                        md: `lessons/EMBEDDED_LESSON${gw.lesson}.md`,
+                        kind: 'wave'
+                    } : null;
+                }
             }
 
             if (pairedSchem && pairedWave) {
