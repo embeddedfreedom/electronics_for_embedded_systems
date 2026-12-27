@@ -233,6 +233,8 @@ wrdata lesson01_led_dc.txt v(a) i(V1)
 
 ![Schematic — Lesson 1: 3.3 V GPIO driving a red LED](../figures/lesson-1-3-3-v-gpio-driving-a-red-led.png)
 
+![Waveform — Lesson 1: 3.3 V GPIO driving a red LED](../graphs/lesson01_led_dc.png)
+
 `i(V1)` is the current supplied by the source; it is negative because the source delivers current. The LED current is $-i(V1)$.
 
 ### 4.2 Divider bench
@@ -265,6 +267,8 @@ print all
 ```
 
 ![Schematic — Lesson 1: 12 V divider with ADC leakage](../figures/lesson-1-12-v-divider-with-adc-leakage.png)
+
+![Waveform — Lesson 1: 12 V divider with ADC leakage](../graphs/lesson01_divider_dc.png)
 
 Remove `Rleak` for the unloaded case. Change `V1` to 14.4 V to see the overvoltage trap.
 

@@ -258,6 +258,8 @@ wrdata lesson05_crystal.txt v(a)
 
 ![Schematic — Lesson 5: 8 MHz crystal model, series and parallel resonance](../figures/lesson-5-8-mhz-crystal-model-series-and-parallel-resonance.png)
 
+![Waveform — Lesson 5: 8 MHz crystal model, series and parallel resonance](../graphs/lesson05_crystal.png)
+
 For the loaded case, add:
 
 ```ngspice

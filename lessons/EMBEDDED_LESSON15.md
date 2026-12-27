@@ -343,6 +343,8 @@ wrdata lesson15_sample_10k.txt v(cs) v(s) v(acq)
 
 ![Schematic — Lesson 15: SAR sampling, Rs=10k, Cs=12p, 1 us acquisition](../figures/lesson-15-sar-sampling-rs-10k-cs-12p-1-us-acquisition.png)
 
+![Waveform — Lesson 15: SAR sampling, Rs=10k, Cs=12p, 1 us acquisition](../graphs/lesson15_sample_10k.png)
+
 The 1 kΩ and 100 kΩ variants are `lesson15_sample_1k.cir` and `lesson15_sample_100k.cir`. The switch's on-resistance is 50 Ω; the source resistance is the parameter under test.
 
 ### 4.2 Kickback bench
@@ -374,6 +376,8 @@ wrdata lesson15_kickback.txt v(cs) v(n) v(src)
 ```
 
 ![Schematic — Lesson 15: charge kickback into a 100 nF source capacitor, 10k source](../figures/lesson-15-charge-kickback-into-a-100-nf-source-capacitor-10k.png)
+
+![Waveform — Lesson 15: charge kickback into a 100 nF source capacitor, 10k source](../graphs/lesson15_kickback.png)
 
 The 100 nF source capacitor is a stand-in for a sensor's cable capacitance or a local bypass. A real sensor may have much less capacitance and a much higher source impedance.
 

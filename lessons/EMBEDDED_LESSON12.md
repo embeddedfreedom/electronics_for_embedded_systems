@@ -355,6 +355,8 @@ wrdata lesson12_ldo_dc.txt v(out) v(base) i(Vcc)
 
 ![Schematic — Lesson 12: discrete PNP LDO, DC load sweep](../figures/lesson-12-discrete-pnp-ldo-dc-load-sweep.png)
 
+![Waveform — Lesson 12: discrete PNP LDO, DC load sweep](../graphs/lesson12_ldo_dc.png)
+
 The full model parameters are in the file. The 2N3906 is a teaching model, not a vendor model; its beta, Early voltage, and saturation behavior are representative but not guaranteed.
 
 ### 4.2 Load-step bench

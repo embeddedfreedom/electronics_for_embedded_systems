@@ -240,6 +240,8 @@ wrdata lesson21_cmti_3p.txt v(rx,ig) i(Vsense) v(ig)
 
 ![Schematic — Lesson 21: CMTI, 3 pF barrier, 20 kV/us common-mode step](../figures/lesson-21-cmti-3-pf-barrier-20-kv-us-common-mode-step.png)
 
+![Waveform — Lesson 21: CMTI, 3 pF barrier, 20 kV/us common-mode step](../graphs/lesson21_cmti_3p.png)
+
 The 0 V sense source measures the barrier current without breaking the loop. `wrdata` with three vectors writes `time, v(rx,ig), time, i(Vsense), time, v(ig)`—so the data columns are 1, 3, and 5 (0-based 0, 2, 4). Variants `lesson21_cmti_1p.cir`, `lesson21_cmti_10p.cir`, `lesson21_cmti_3p_5k.cir`, and `lesson21_cmti_3p_10k.cir` change only the barrier capacitor and/or step amplitude.
 
 ### 4.2 Barrier impedance versus frequency
@@ -261,6 +263,8 @@ wrdata lesson21_leakage.txt i(Vsense) v(src)
 ```
 
 ![Schematic — Lesson 21: barrier impedance versus frequency, 1 Gohm in parallel with 10 pF](../figures/lesson-21-barrier-impedance-versus-frequency-1-gohm-in-paral.png)
+
+![Waveform — Lesson 21: barrier impedance versus frequency, 1 Gohm in parallel with 10 pF](../graphs/lesson21_leakage.png)
 
 `lesson21_leakage_10m.cir` repeats the sweep with 10 MΩ. The AC file has one complex vector, so it writes `frequency, real(i), imag(i)`; $|I|$ and $|Z|=1/|I|$ are computed from the real/imaginary columns.
 
@@ -290,6 +294,8 @@ wrdata lesson21_isolated_supply.txt v(raw) v(ldo)
 
 ![Schematic — Lesson 21: DCP010505DBP equivalent + TPS7A4901 post-regulator](../figures/lesson-21-dcp010505dbp-equivalent-tps7a4901-post-regulator.png)
 
+![Waveform — Lesson 21: DCP010505DBP equivalent + TPS7A4901 post-regulator](../graphs/lesson21_isolated_supply.png)
+
 The behavioral load steps from 0.185 A to 0.37 A at 2 ms. The 10 µF module capacitor is charged through the 2 Ω output resistance; the 100 Ω on the LDO output is a light load. The behavioral LDO senses `v(raw)` but does not draw its current from `raw`, so the bench is a DC/load-step model, not a power/headroom model. It intentionally omits the module's 400 kHz switching ripple, the LDO's dropout, and its frequency-dependent PSRR.
 
 ### 4.4 Isolator timing model
@@ -314,6 +320,8 @@ wrdata lesson21_isolator_1m.txt v(src) v(out)
 ```
 
 ![Schematic — Lesson 21: ISO7741 timing model, 1 Mbps, tPLH 10.7 ns, tPHL 11.2 ns](../figures/lesson-21-iso7741-timing-model-1-mbps-tplh-10-7-ns-tphl-11-2.png)
+
+![Waveform — Lesson 21: ISO7741 timing model, 1 Mbps, tPLH 10.7 ns, tPHL 11.2 ns](../graphs/lesson21_isolator_1m.png)
 
 The two lossless lines model the rising and falling delays; the behavioral output selects the appropriate delayed edge. The model's threshold quantisation gives about 10.95 ns for both edges at 1, 10, and 100 Mbps; the datasheet's 10.7/11.2 ns and 0.5 ns PWD remain the numbers for the timing budget. The 10 and 100 Mbps decks are `lesson21_isolator_10m.cir` and `lesson21_isolator_100m.cir`.
 
@@ -349,6 +357,8 @@ wrdata lesson21_flyback_ripple.txt v(out) i(Lp) i(Vsd)
 ```
 
 ![Schematic — Lesson 21: switched flyback, 24 V to 5 V / 1 A, fixed duty](../figures/lesson-21-switched-flyback-24-v-to-5-v-1-a-fixed-duty.png)
+
+![Waveform — Lesson 21: switched flyback, 24 V to 5 V / 1 A, fixed duty](../graphs/lesson21_flyback_ripple.png)
 
 The 60 V Zener and 10 Ω resistor model a primary clamp; the coupled inductors are 47 µH and 2.94 µH with $k=0.98$. The diode model has 100 pF junction capacitance and 20 mΩ series resistance. The bench is a switching-mechanism model, not a production flyback: the ideal switch, clamp, and coupling produce a switching spike, and the 1000 µF/5 Ω output is not fully settled at 2 ms.
 

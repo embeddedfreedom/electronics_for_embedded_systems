@@ -433,6 +433,8 @@ wrdata lesson20_startup_ideal.txt v(out) i(V5)
 
 ![Schematic — Lesson 20: ideal 5 V source charging 100 uF, no current limit](../figures/lesson-20-ideal-5-v-source-charging-100-uf-no-current-limit.png)
 
+![Waveform — Lesson 20: ideal 5 V source charging 100 uF, no current limit](../graphs/lesson20_startup_ideal.png)
+
 **Netlist (`../embedded_sim/lesson20_startup_cc.cir`):**
 
 ```ngspice
@@ -452,6 +454,8 @@ wrdata lesson20_startup_cc.txt v(out) i(Vsen)
 ```
 
 ![Schematic — Lesson 20: 5 V / 1 A current-limited bench supply charging 100 uF](../figures/lesson-20-5-v-1-a-current-limited-bench-supply-charging-100-.png)
+
+![Waveform — Lesson 20: 5 V / 1 A current-limited bench supply charging 100 uF](../graphs/lesson20_startup_cc.png)
 
 The behavioral source `B1` is a 1 A current limit with a 10 A/V transition into voltage regulation at 5 V. The 0 V sense source `Vsen` measures the current without breaking the circuit. The 10 Ω load draws 0.5 A at 5 V, so the supply leaves CC mode near the end of the ramp.
 
@@ -485,6 +489,8 @@ wrdata lesson20_short.txt v(out) i(Vsns) v(fault)
 
 ![Schematic — Lesson 20: 3.3 V CMOS output shorted to ground, no series protection](../figures/lesson-20-3-3-v-cmos-output-shorted-to-ground-no-series-prot.png)
 
+![Waveform — Lesson 20: 3.3 V CMOS output shorted to ground, no series protection](../graphs/lesson20_short.png)
+
 The switch closes at 0.5 ms for 1 ms. The 0 V sense source measures the short current. The 100 Ω variant is `lesson20_short_100r.cir`.
 
 ### 4.3 Probe-loading bench
@@ -514,6 +520,8 @@ wrdata lesson20_probe_loading.txt vdb(tip) vp(tip)
 ```
 
 ![Schematic — Lesson 20: 10:1 probe loading a 100k source, 10 pF tip capacitance](../figures/lesson-20-10-1-probe-loading-a-100k-source-10-pf-tip-capacit.png)
+
+![Waveform — Lesson 20: 10:1 probe loading a 100k source, 10 pF tip capacitance](../graphs/lesson20_probe_loading.png)
 
 The 1 MΩ load is a stand-in for the circuit's own load. Without it, the DC divider would be 10 MΩ/(10 MΩ+100 kΩ)=0.990, or −0.086 dB. The 1 MΩ load makes the DC error 0.91 dB—still small, but the capacitance dominates at high frequency.
 
@@ -553,6 +561,8 @@ wrdata lesson20_emi_filter.txt i(Lf) v(out) v(vin)
 ```
 
 ![Schematic — Lesson 20: same buck with a 2.2 uH / 22 uF input pi filter](../figures/lesson-20-same-buck-with-a-2-2-uh-22-uf-input-pi-filter.png)
+
+![Waveform — Lesson 20: same buck with a 2.2 uH / 22 uF input pi filter](../graphs/lesson20_emi_filter.png)
 
 The no-filter variant is `lesson20_emi_nofilter.cir`. The filter's inductor carries the DC input current plus the ripple; it must not saturate. The 22 µF capacitor's ESR is deliberately 0.2 Ω to show damping; a low-ESR ceramic would be more underdamped and may need an RC damper.
 

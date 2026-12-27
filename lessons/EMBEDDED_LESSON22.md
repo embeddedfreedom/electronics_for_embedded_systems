@@ -220,6 +220,8 @@ wrdata lesson22_bootstrap.txt v(vb)
 
 ![Schematic — Lesson 22: bootstrap capacitor droop, 100 nF, 100 uA quiescent + 20 nC gate charge](../figures/lesson-22-bootstrap-capacitor-droop-100-nf-100-ua-quiescent-.png)
 
+![Waveform — Lesson 22: bootstrap capacitor droop, 100 nF, 100 uA quiescent + 20 nC gate charge](../graphs/lesson22_bootstrap.png)
+
 The 100 nF capacitor starts at 10 V because of `ic=10`. The 100 µA current sink is the driver's quiescent current; the 0.2 A, 100 ns current pulse at 100 µs removes 20 nC. The bench uses a single pulse, not a 20 kHz gate-charge train, so the 1.2 ms result includes 1.2 V of quiescent droop plus 0.2 V of gate-charge droop. `wrdata` with one vector writes `time, v(vb)`.
 
 ### 4.2 Shoot-through bench with no dead time
@@ -253,6 +255,8 @@ wrdata lesson22_deadtime.txt v(phase) i(Vsense) v(g1) v(g2)
 
 ![Schematic — Lesson 22: half-bridge, no dead time, 100 ns gate edges](../figures/lesson-22-half-bridge-no-dead-time-100-ns-gate-edges.png)
 
+![Waveform — Lesson 22: half-bridge, no dead time, 100 ns gate edges](../graphs/lesson22_deadtime.png)
+
 The two gate sources overlap during the 100 ns transitions. The 0 V source `Vsense` measures bus current; `wrdata` with four vectors writes `time, v(phase), time, i(Vsense), time, v(g1), time, v(g2)`, so current is column 3 (0-based) or column 4 (1-based). The first-edge peak in the current data is 26.48 A; later edges reach 73.72 A as the 20 nH bus inductance rings with the 100 µF bus capacitor and the 0.01 Ω switches. Earlier notes quoted 10.8 A and 67.6 A from sampled points; the mechanism and the conclusion are the same, but the full sampled waveform peaks are 26.48 A and 73.72 A.
 
 ### 4.3 Half-bridge with 300 ns dead time
@@ -285,6 +289,8 @@ wrdata lesson22_deadtime_300n.txt v(phase) i(Vsense) v(g1) v(g2)
 ```
 
 ![Schematic — Lesson 22: half-bridge, 300 ns dead time, 100 ns gate edges](../figures/lesson-22-half-bridge-300-ns-dead-time-100-ns-gate-edges.png)
+
+![Waveform — Lesson 22: half-bridge, 300 ns dead time, 100 ns gate edges](../graphs/lesson22_deadtime_300n.png)
 
 The high-side gate turns off at 25.0 µs; the low-side gate starts at 25.3 µs. The next low-side turn-off is at about 49.7 µs and the high-side starts at 50.3 µs, so both commutations have at least 300 ns of gap. The first-edge bus peak is 0.594 A; later LC ringing reaches 1.463 A, an order of magnitude below the no-dead-time case. The phase average is 11.92 V versus the ideal 12.00 V for 50% duty; the body diodes clamp the phase during dead time, so the average loss is less than the simple two-slice estimate.
 

@@ -525,6 +525,8 @@ wrdata lesson35_power_or.txt v(vout) v(usb) v(swd) i(Vsen_u) i(Vsen_w)
 
 ![Schematic — Lesson 35: dual 3.3 V ORing with TPS2116 switchover/backfeed](../figures/lesson-35-dual-3-3-v-oring-with-tps2116-switchover-backfeed.png)
 
+![Waveform — Lesson 35: dual 3.3 V ORing with TPS2116 switchover/backfeed](../graphs/lesson35_power_or.png)
+
 This bench is the behavioral equivalent of the two-source power mux, not a TPS2116 vendor model. `Vusb` is 3.30 V behind 0.15 Ω and 4.7 µF; `Vswd` is 3.40 V behind 0.15 Ω and 1 µF, falling to 3.20 V during 100–101 µs, returning to 3.40 V during 200–201 µs, and turning off during 400–401 µs; USB turns off during 300–301 µs. `S1` and `S2` are 40 mΩ switches controlled by the sign of `usb − vout` and `swd − vout`, so the higher source conducts and the lower source is reverse-blocked. `Cout` is 10 µF with 50 mΩ ESR plus 100 nF; `Iload` steps 20 → 120 mA at 41 µs, back to 20 mA at 141 µs, to 120 mA at 251 µs, and back to 20 mA at 351 µs. The data file has five vectors, so columns are `time, v(vout), t, v(usb), t, v(swd), t, i(Vsen_u), t, i(Vsen_w)`; the values are columns 1, 3, 5, 7, and 9.
 
 Key results: `vout` minimum is 3.2772002 V at 139.925 µs and maximum is 3.3962 V at t = 0; the 0–300 µs range is 3.2772002–3.3962 V. At 100 µs `vout` is 3.3772 V; during the SWD fall it is 3.3608781 V at 101 µs, 3.3136504 V at 105 µs, 3.2834024 V at 110 µs, and 3.2773975 V at 120 µs, so the 100–120 µs range is 3.2773975–3.3772 V (99.8 mV). On SWD return, 200–202 µs gives `vout` 3.2962–3.3454711 V and a peak SWD inrush of 373.018 mA. At 300–301 µs, while SWD supplies 120 mA, the USB branch reverse current is about 1.6 nA (minimum −1.61378 nA); with both sources off at 400–401 µs the largest reverse current is about 3.4 nA (minimum −3.3962 nA). After both sources are removed, `vout` decays to 3.2962218 V at 450 µs. Those numbers show both requirements at once: no back-feed into the inactive source, and a bounded dip during handover.
@@ -568,6 +570,8 @@ wrdata lesson35_usb_c.txt v(cc1) v(cc2) v(dpc_good) v(dpc_bad)
 
 ![Schematic — Lesson 35: USB-C CC sink and USB FS D+ 1.5k vs 10k](../figures/lesson-35-usb-c-cc-sink-and-usb-fs-d-1-5k-vs-10k.png)
 
+![Waveform — Lesson 35: USB-C CC sink and USB FS D+ 1.5k vs 10k](../graphs/lesson35_usb_c.png)
+
 `Vvbus` applies 5 V at 5 µs. `Rp` is the 56 kΩ source pull-up to VBUS on CC1 with the board's 5.1 kΩ `Rd1`; CC2 has only the board's 5.1 kΩ `Rd2` (passive single-CC cable), and each CC node has 10 pF to ground. The two D+ branches compare the correct 1.5 kΩ pull-up against the wrong 10 kΩ pull-up, each through 22 Ω into 55.5 pF. At 10 µs `Vhost` closes the 15 kΩ host pulldowns through 1 Ω switches. The data file has four vectors, so the values are columns 1, 3, 5, and 7: `v(cc1)`, `v(cc2)`, `v(dpc_good)`, and `v(dpc_bad)`.
 
 Key results: CC1 settles to 0.417348609 V and CC2 to 0 V; CC1's 10–90% rise is 102.614 ns (5.00545–5.10806 µs). Before host attach at 10 µs both D+ nodes are near 3.3 V (3.299995 V good, 3.299967 V bad). With the host attached, the good 1.5 kΩ branch settles to 2.99602372 V; its fall when the host attaches has a 10–90% time of 168.470 ns and a 30–70% time of 64.956 ns. The bad 10 kΩ branch settles to 1.97831195 V, with a 10–90% fall of 732.654 ns and a 30–70% fall of 282.522 ns. The 1.5 kΩ branch is the only one that provides a valid full-speed idle high; the 10 kΩ branch is kept in the bench as a documented failure mode.
@@ -608,6 +612,8 @@ wrdata lesson35_ldo.txt v(out) v(vin) v(vbus) i(Vvbus)
 
 ![Schematic — Lesson 35: USB 5 V to 3.3 V LDO load step, PTC drop](../figures/lesson-35-usb-5-v-to-3-3-v-ldo-load-step-ptc-drop.png)
 
+![Waveform — Lesson 35: USB 5 V to 3.3 V LDO load step, PTC drop](../graphs/lesson35_ldo.png)
+
 `Vvbus` is 5 V; `Rptc` is the 0.5 Ω lumped PTC + wiring; `Cin`/`Cinv` are 4.7 µF + 100 nF at the LDO input; `Cout`/`Resr`/`Cbyp` model 10 µF with 0.1 Ω ESR plus 100 nF at the output. This is the Lesson 12 discrete PNP LDO with a behavioral gm error amplifier, not an AP2112K vendor model: it tests the scale, ESR step, PTC drop, and loop recovery, not the real regulator's stability, PSRR, or current limit. `Iload` steps 20 → 120 mA at 200 µs with 1 µs edges and returns at 700 µs; the run is 1.5 ms. The data file has four vectors, so the values are columns 1, 3, 5, and 7: `v(out)`, `v(vin)`, `v(vbus)`, and `i(Vvbus)`.
 
 Key results: baseline `v(out)` is 3.31677383 V; the minimum is 3.29573663 V at 203.3 µs (21.0372 mV droop) and the maximum is 3.33817228 V at 704.1 µs (21.39845 mV overshoot); the ringing settles to the 3.31677 V baseline by about 800 µs and remains there to the end (at 750 µs it is still about 1.5 mV high). `v(vin)` baseline is 4.98982457 V, minimum 4.9218215 V at 211.3 µs, and steady at 4.93906872 V while delivering 120 mA. The output mean during the 120 mA plateau (450–700 µs) is 3.31599979 V. `i(Vvbus)` ranges from −156.357 mA to −0.17617 mA; baseline is −20.35086 mA and steady 120 mA is −121.86239 mA (the negative sign is current delivered from the 5 V source). The 21 mV droop is the 10 mV ESR step plus roughly 10 mV of capacitor discharge while the loop responds, as derived in section 2.3.
@@ -637,6 +643,8 @@ wrdata lesson35_oled_i2c.txt v(fast) v(slow)
 ```
 
 ![Schematic — Lesson 35: OLED I²C pull-up 2.2 kΩ vs 4.7 kΩ at 100 pF](../figures/lesson-35-oled-i2c-pull-up-2-2k-vs-4-7k-at-100-pf.png)
+
+![Waveform — Lesson 35: OLED I²C pull-up 2.2 kΩ vs 4.7 kΩ at 100 pF](../graphs/lesson35_oled_i2c.png)
 
 `Vcc` is 3.3 V. `fast` has a 2.2 kΩ pull-up and `slow` has 4.7 kΩ, each into 100 pF. `Vdrive` pulses high for 5 µs starting at 1 µs; the 1.5 V switches with 20 Ω on-resistance pull each line low (open-drain sink) and release it at 6 µs, so the falling edge and the rising edge both appear in the 12 µs run. The data file has two vectors, so the values are columns 1 and 3: `v(fast)` and `v(slow)`.
 
@@ -672,6 +680,8 @@ wrdata lesson35_encoder_debounce.txt v(raw) v(enc) v(btn)
 ```
 
 ![Schematic — Lesson 35: encoder/button RC filter 10 nF vs 100 nF](../figures/lesson-35-encoder-button-rc-filter-10-nf-vs-100-nf.png)
+
+![Waveform — Lesson 35: encoder/button RC filter 10 nF vs 100 nF](../graphs/lesson35_encoder_debounce.png)
 
 All three branches have the same 10 kΩ pull-up and the same behavioral bounce switch controlled by `vb`; the only difference is the capacitor: 100 pF raw, 10 nF encoder, 100 nF button. `Vbounce` switches the contacts at 1.005, 1.2, 1.405, 1.6, 1.805, 5.005, 5.2, 5.405, 5.6, and 5.805 ms, producing 200 µs class open/closed intervals with a final press at 1.8 ms and final release at 5.8 ms. The data file has three vectors, so values are columns 1, 3, and 5: `v(raw)`, `v(enc)`, `v(btn)`.
 

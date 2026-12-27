@@ -294,6 +294,8 @@ wrdata lesson30_rs485_bias.txt v(a1) v(b1) v(a2) v(b2) v(a3) v(b3) v(a4) v(b4)
 
 ![Schematic — Lesson 30: RS-485 fail-safe bias, one versus two terminations](../figures/lesson-30-rs-485-fail-safe-bias-one-versus-two-terminations.png)
 
+![Waveform — Lesson 30: RS-485 fail-safe bias, one versus two terminations](../graphs/lesson30_rs485_bias.png)
+
 The four networks are independent DC operating-point circuits. `Rt2` and `Rt4` are 60 Ω to model two 120 Ω terminators in parallel; `Rrx` is the 12 kΩ receiver load. The operating-point `wrdata` file has one scale value (5 V, the operating-point temperature/source scale in this deck) before each vector, producing 16 numbers; reshape it as pairs or read every second value. The differential values are $V_A-V_B$: 0.4017 V and 0.2103 V for 680 Ω, 0.6609 V and 0.3555 V for 390 Ω. The common-mode voltage is 2.5 V in every case.
 
 ### 4.2 DE release timing: proper versus early disable
@@ -324,6 +326,8 @@ wrdata lesson30_rs485_de.txt v(lineg) v(lineb) v(deg) v(deb)
 ```
 
 ![Schematic — Lesson 30: RS-485 DE release timing, proper versus early drive](../figures/lesson-30-rs-485-de-release-timing-proper-versus-early-drive.png)
+
+![Waveform — Lesson 30: RS-485 DE release timing, proper versus early drive](../graphs/lesson30_rs485_de.png)
 
 `Vtx` sends the 0x55 pattern at 115200 baud (bit time 8.681 µs), with the last data bit low from 79.45 to 88.12 µs and the stop/idle high from 88.13 µs. The two behavioral drivers are single-ended teaching models of a differential output: when enabled, the source is 3.3 V when TX is high and 0 V when TX is low; when disabled, it presents a 0.4 V fail-safe mark. The 40 Ω series and 60 Ω load divide by 0.6, giving 1.98 V high and 0.24 V disabled at the line node. `Vdeg` stays enabled through 100 µs; `Vdeb` disables at 82 µs, in the middle of the last low bit. The data file has four vectors, so `lineg`, `lineb`, `deg`, and `deb` are columns 1, 3, 5, and 7.
 

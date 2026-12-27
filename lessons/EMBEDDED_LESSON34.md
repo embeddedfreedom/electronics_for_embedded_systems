@@ -488,6 +488,8 @@ wrdata lesson34_dc_link.txt v(bus) i(Vbat) v(b2)
 
 ![Schematic — Lesson 34: capstone 48 V DC link, 10 A PWM load, ESR and ESL ripple](../figures/lesson-34-capstone-48-v-dc-link-10-a-pwm-load-esr-and-esl-ri.png)
 
+![Waveform — Lesson 34: capstone 48 V DC link, 10 A PWM load, ESR and ESL ripple](../graphs/lesson34_dc_link.png)
+
 `Vbat` is a 48 V ideal source behind 50 mΩ cable resistance `Rcab`. The bulk branch is a 10 nH/20 mΩ/1 mF series model to ground through node `b2`; the ceramic branch is a 2 nH/5 mΩ/200 nF model to ground through node `c2`. `Iload` is a 0–10 A pulse starting at 20 µs, with 100 ns edges, 24.9 µs on-time, and 50 µs period. The output file has three vectors, so the columns are `time, v(bus), time, i(Vbat), time, v(b2)`: `v(bus)` is column 1, `i(Vbat)` is column 3, and `v(b2)` is column 5 in Python. The source current is negative when it delivers current to the bus; use the magnitude and state the sign convention.
 
 Key results: the bus ranges from 47.477447 V (minimum at 270.135 µs) to 48.1297242 V (maximum at 45.135 µs), an overall peak-to-peak of 0.6522772 V. The maximum occurs just after the load turns off at 45 µs: the inductive/ESR transient and the capacitor recharge overshoot the 48 V source before settling. At 20.2 µs, after the rising load edge, the bus is 47.7088365 V while the bulk node is still 47.9996399 V; that difference is the fast ceramic/ESL/ESR notch. The 50–100 µs window has mean 47.818623 V and p-p 0.5316615 V; the 150–200 µs window has mean 47.766400 V and p-p 0.5481566 V; the 250–300 µs window has mean 47.753930 V and p-p 0.5520988 V, with bulk-node p-p 0.0896127 V. The average current from the source is negative (delivering power) with a minimum of −10.4510593 A and a maximum of +2.59448339 A, reflecting the pulsed load and capacitor recharge.
@@ -521,6 +523,8 @@ wrdata lesson34_trip_chain.txt v(amp) v(filt) v(cmp) v(gate) v(latch)
 ```
 
 ![Schematic — Lesson 34: capstone shunt trip chain, 30 A threshold, RC blanking, latched gate shutdown](../figures/lesson-34-capstone-shunt-trip-chain-30-a-threshold-rc-blanki.png)
+
+![Waveform — Lesson 34: capstone shunt trip chain, 30 A threshold, RC blanking, latched gate shutdown](../graphs/lesson34_trip_chain.png)
 
 `Ifault` drives a 1 mΩ shunt with a 0–60 A ramp (10–20 µs), a 60 A plateau (20–40 µs), and a 2 µs fall (40–42 µs). The controlled source `Eamp` models a 50× differential sense amplifier across the shunt; `Rf`/`Cf` form a 1 kΩ/1 nF filter (τ=1 µs). `Bcmp` is an ideal 3.3 V comparator with a 1.5 V threshold; `Blatch`, `Clatch`, and `Rleak` model a 1 mA charging source into 100 pF with a 1 GΩ leak; `Bgate` is an ideal 10 V gate enable that turns on at 5 µs and off once the latch exceeds 1 V. The data file has five vectors, so the columns are `time, v(amp), t, v(filt), t, v(cmp), t, v(gate), t, v(latch)`; in Python the values are columns 1, 3, 5, 7, and 9.
 

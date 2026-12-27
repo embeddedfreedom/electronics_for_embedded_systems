@@ -292,6 +292,8 @@ wrdata lesson06_relay.txt v(c) v(b) i(Vcc) i(Lcoil)
 
 ![Schematic — Lesson 6: 12 V relay driver, 2N3904 low-side, flyback diode](../figures/lesson-6-12-v-relay-driver-2n3904-low-side-flyback-diode.png)
 
+![Waveform — Lesson 6: 12 V relay driver, 2N3904 low-side, flyback diode](../graphs/lesson06_relay.png)
+
 For the no-diode comparison, comment out `D1` and change the output file to `lesson06_relay_nodiode.txt`. The simulation will produce a kilovolt spike that the model cannot physically survive.
 
 ### 4.2 MOSFET static switch
@@ -327,6 +329,8 @@ wrdata lesson06_mosfet_dc.txt v(d) i(Vdd)
 ```
 
 ![Schematic — Lesson 6: low-side power MOSFET, 24 V / 5 A static switch](../figures/lesson-6-low-side-power-mosfet-24-v-5-a-static-switch.png)
+
+![Waveform — Lesson 6: low-side power MOSFET, 24 V / 5 A static switch](../graphs/lesson06_mosfet_dc.png)
 
 The fourth node of `M1` is the bulk; it is tied to the source for a low-side switch.
 
@@ -366,6 +370,8 @@ wrdata lesson06_mosfet_sw.txt v(g) v(d) i(Vdd)
 ```
 
 ![Schematic — Lesson 6: MOSFET switching with gate resistance and Miller capacitance](../figures/lesson-6-mosfet-switching-with-gate-resistance-and-miller-ca.png)
+
+![Waveform — Lesson 6: MOSFET switching with gate resistance and Miller capacitance](../graphs/lesson06_mosfet_sw.png)
 
 The external capacitors approximate the gate charge; the Level-1 model has no internal $C_{iss}$ or $C_{oss}$.
 

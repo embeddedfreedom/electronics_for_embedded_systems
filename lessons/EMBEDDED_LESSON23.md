@@ -263,6 +263,8 @@ wrdata lesson23_hbridge_pwm.txt v(a) v(b) i(Vsense) v(g1)
 
 ![Schematic — Lesson 23: H-bridge PWM, 24 V, 1 mH / 5 ohm motor, 20 kHz, D = 0.5](../figures/lesson-23-h-bridge-pwm-24-v-1-mh-5-ohm-motor-20-khz-d-0-5.png)
 
+![Waveform — Lesson 23: H-bridge PWM, 24 V, 1 mH / 5 ohm motor, 20 kHz, D = 0.5](../graphs/lesson23_hbridge_pwm.png)
+
 S1 is the high-side PWM switch on the M+ side, S4 is the low-side switch on the M− side, and S2/S3 are off. During the off-time, S1 opens and the motor current freewheels through D2 and S4; the bridge does not use synchronous low-side PWM in this bench. The motor model is a 1 mH inductor (with a 0 V series sense source) plus a 5 Ω resistor. The data file has `time, v(a), time, v(b), time, i(Vsense), time, v(g1)`—four vectors, so voltages are columns 1 and 3 and current is column 5 (0-based).
 
 ### 4.2 Brake bench
@@ -288,6 +290,8 @@ wrdata lesson23_brake.txt v(a) v(b) i(Vsense)
 ```
 
 ![Schematic — Lesson 23: H-bridge brake, both low-side switches on, initial 2.4 A](../figures/lesson-23-h-bridge-brake-both-low-side-switches-on-initial-2.png)
+
+![Waveform — Lesson 23: H-bridge brake, both low-side switches on, initial 2.4 A](../graphs/lesson23_brake.png)
 
 The two low-side switches short the motor; the initial winding current is 2.4 A. The loop resistance is 5 Ω winding + 2×20 mΩ switches, and `uic` starts the inductor at 2.4 A. The data file has three vectors; current is column 5 (0-based). The bench gives 2.400 A at 0, 1.450 A at 100 µs, 0.876 A at 200 µs, 0.529 A at 300 µs, and 0.193 A at 500 µs.
 
@@ -316,6 +320,8 @@ wrdata lesson23_coast.txt v(bus) v(a) v(b) i(Lm)
 ```
 
 ![Schematic — Lesson 23: H-bridge coast (all switches off), initial 2.4 A](../figures/lesson-23-h-bridge-coast-all-switches-off-initial-2-4-a.png)
+
+![Waveform — Lesson 23: H-bridge coast (all switches off), initial 2.4 A](../graphs/lesson23_coast.png)
 
 All four switches are off; only the four body diodes remain. The winding current enters at a and leaves at b, so D2 clamps a near ground (about −0.30 V) and D3 clamps b near the bus (about 24.30 V). The winding sees approximately −24.6 V, plus its $RI$ drop, and the current reaches zero at 80.5 µs. The `Vbus` capacitor is 100 µF with `ic=24`; the returned energy raises the bus slightly if the source is not ideal. Data file columns are `time, v(bus), time, v(a), time, v(b), time, i(Lm)`; current is column 7 (0-based).
 

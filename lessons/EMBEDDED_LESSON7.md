@@ -271,6 +271,8 @@ wrdata lesson07_opamp_ac.txt v(out)
 
 ![Schematic — Lesson 7: non-inverting op-amp, gain 10, 1 MHz GBW model](../figures/lesson-7-non-inverting-op-amp-gain-10-1-mhz-gbw-model.png)
 
+![Waveform — Lesson 7: non-inverting op-amp, gain 10, 1 MHz GBW model](../graphs/lesson07_opamp_ac.png)
+
 The B-source is a behavioral op-amp with open-loop gain $10^5$. The $R_1C_1$ network makes the open-loop pole at 10 Hz, so the gain-bandwidth product is approximately $10^5\times10\,\text{Hz}=1\,\text{MHz}$. This is a mathematical model, not a transistor-level op-amp.
 
 For the transient run, change the source to a pulse and use the same amplifier:
@@ -293,6 +295,8 @@ wrdata lesson07_opamp_tran.txt v(out) v(in)
 ```
 
 ![Schematic — Lesson 7: non-inverting op-amp step response, gain 10](../figures/lesson-7-non-inverting-op-amp-step-response-gain-10.png)
+
+![Waveform — Lesson 7: non-inverting op-amp step response, gain 10](../graphs/lesson07_opamp_ac.png)
 
 ### 4.2 Comparator with hysteresis
 
@@ -327,6 +331,8 @@ wrdata lesson07_comparator.txt v(in) v(out) v(p)
 ```
 
 ![Schematic — Lesson 7: comparator with positive feedback hysteresis](../figures/lesson-7-comparator-with-positive-feedback-hysteresis.png)
+
+![Waveform — Lesson 7: comparator with positive feedback hysteresis](../graphs/lesson07_comparator.png)
 
 The $\tanh$ gives a smooth, high-gain transfer with a 0–3.3 V output. A real comparator has a propagation delay, an offset, and a specified output type; the behavioral model isolates the hysteresis math.
 

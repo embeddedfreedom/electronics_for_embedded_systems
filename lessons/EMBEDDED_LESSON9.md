@@ -230,6 +230,8 @@ wrdata lesson09_stub.txt v(out) v(mid)
 
 ![Schematic — Lesson 9: quarter-wave stub notch on a 50 ohm line](../figures/lesson-9-quarter-wave-stub-notch-on-a-50-ohm-line.png)
 
+![Waveform — Lesson 9: quarter-wave stub notch on a 50 ohm line](../graphs/lesson09_stub.png)
+
 The source is 1 V AC with a 50 Ω source resistance. At low frequency, the load sees 0.5 V; the normalized $S_{21}$ is $2v(out)$.
 
 ### 4.2 Via stub variant

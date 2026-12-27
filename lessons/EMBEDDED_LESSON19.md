@@ -330,6 +330,8 @@ wrdata lesson19_i2c_2k2.txt v(sda) v(drive)
 
 ![Schematic — Lesson 19: I2C open-drain rise time, Rp=2.2k, Cb=100p](../figures/lesson-19-i2c-open-drain-rise-time-rp-2-2k-cb-100p.png)
 
+![Waveform — Lesson 19: I2C open-drain rise time, Rp=2.2k, Cb=100p](../graphs/lesson19_i2c_2k2.png)
+
 The switch models the open-drain driver with 20 Ω on-resistance. The 100 pF capacitor is the bus capacitance. The 4.7 kΩ variant is `lesson19_i2c_4k7.cir`; the 400 pF variant is `lesson19_i2c_2k2_400p.cir`.
 
 ### 4.2 SPI series-damping bench
@@ -358,6 +360,8 @@ wrdata lesson19_spi_33r.txt v(out) v(n2)
 ```
 
 ![Schematic — Lesson 19: fast 3.3 V driver into a 50 ohm trace, 33 ohm series damping](../figures/lesson-19-fast-3-3-v-driver-into-a-50-ohm-trace-33-ohm-serie.png)
+
+![Waveform — Lesson 19: fast 3.3 V driver into a 50 ohm trace, 33 ohm series damping](../graphs/lesson19_spi_33r.png)
 
 The 10 Ω resistor is the driver's output resistance; the 33 Ω resistor is the series damping. The 1 MΩ resistor gives the line a DC path and stands in for the receiver's input resistance. The no-series variant is `lesson19_spi_noseries.cir`.
 
@@ -392,6 +396,8 @@ wrdata lesson19_clamp_100r.txt v(pin) v(drv) i(Vsense)
 ```
 
 ![Schematic — Lesson 19: 5 V driver into a 3.3 V input, 100 ohm series, clamp diodes](../figures/lesson-19-5-v-driver-into-a-3-3-v-input-100-ohm-series-clamp.png)
+
+![Waveform — Lesson 19: 5 V driver into a 3.3 V input, 100 ohm series, clamp diodes](../graphs/lesson19_clamp_100r.png)
 
 The 0 V sense source measures the current into the pin. The clamp diodes are a teaching model; a real IC's ESD structure is more complex, with a silicon-controlled rectifier that can latch up if the injection current is too high. The 1 kΩ variant is `lesson19_clamp_1k.cir`.
 

@@ -255,6 +255,8 @@ wrdata lesson26_encoder_terminated.txt v(in) v(out)
 
 ![Schematic — Lesson 26: RS-422 encoder line, 100 ohm, 5 ns delay, terminated 100 ohm](../figures/lesson-26-rs-422-encoder-line-100-ohm-5-ns-delay-terminated-.png)
 
+![Waveform — Lesson 26: RS-422 encoder line, 100 ohm, 5 ns delay, terminated 100 ohm](../graphs/lesson26_encoder_terminated.png)
+
 The source is a 0–5 V step at 10 ns with a 1 ns edge, a 200 ns pulse, and a 400 ns period. The lossless line has $Z_0=100\,\Omega$ and 5 ns one-way delay; the receiver is a 100 Ω termination in parallel with 10 pF input capacitance. This is a single-ended teaching approximation of one differential pair; the actual differential receiver sees the difference between the two lines and rejects common-mode noise. The data file has two vectors, so columns are `time, v(in), time, v(out)`; the receiver voltage is column 3 (0-based index 3, meaning the fourth column of the file). `v(in)` is the near-end line voltage, which includes the source reflection; `v(out)` is the far-end receiver voltage.
 
 ### 4.2 Unterminated RS-422 line bench
@@ -277,6 +279,8 @@ wrdata lesson26_encoder_open.txt v(in) v(out)
 ```
 
 ![Schematic — Lesson 26: RS-422 encoder line, 100 ohm, 5 ns delay, unterminated receiver](../figures/lesson-26-rs-422-encoder-line-100-ohm-5-ns-delay-unterminate.png)
+
+![Waveform — Lesson 26: RS-422 encoder line, 100 ohm, 5 ns delay, unterminated receiver](../graphs/lesson26_encoder_open.png)
 
 The only change is the 1 MΩ receiver resistance, which approximates an open circuit. The far-end voltage doubles by reflection, peaks at 10.31 V, and rings because the low-impedance source is not matched to the line. A real receiver without termination can see false edges and can be damaged by the overshoot; do not rely on the receiver's input clamp to absorb it. The same `wrdata` layout applies: time is repeated before each vector, so receiver voltage is column 3 in numpy.
 

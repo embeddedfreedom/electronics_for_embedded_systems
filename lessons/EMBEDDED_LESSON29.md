@@ -247,6 +247,8 @@ wrdata lesson29_trip.txt v(amp) v(filt) v(cmp) v(cmp2)
 
 ![Schematic — Lesson 29: overcurrent trip, direct versus 1 µs blanking](../figures/lesson-29-overcurrent-trip-direct-versus-1-us-blanking.png)
 
+![Waveform — Lesson 29: overcurrent trip, direct versus 1 µs blanking](../graphs/lesson29_trip.png)
+
 The current source `Isc` produces the shunt current waveform: 5 A baseline, a spike to 12 A during 9.9–10.3 µs (with 150 ns rise and 50 ns fall), and a real fault to 15 A during 10.5–12.1 µs (100 ns rise). `Eamp` is the 10 V/V equivalent amplifier; `Bcmp2` compares the unfiltered amplifier output directly, and `Bcmp` compares the RC-filtered output. Both comparator outputs are 0/3.3 V behavioral levels. The file has four vectors, so in Python the columns are `t, amp, t, filt, t, cmp, t, cmp2` (data columns 1, 3, 5, 7). The direct comparator false-trips on the spike at 10.005 µs; the filtered comparator trips only on the real fault at 11.095 µs.
 
 ### 4.2 Desaturation: 2.2 µs RC and 2 µs blanking
@@ -274,6 +276,8 @@ wrdata lesson29_desat.txt v(flt) v(cmpnb) v(cmpblk) v(gate)
 ```
 
 ![Schematic — Lesson 29: desaturation detection, 2.2 µs RC filter, 2 µs blanking mask](../figures/lesson-29-desaturation-detection-2-2-us-rc-filter-2-us-blank.png)
+
+![Waveform — Lesson 29: desaturation detection, 2.2 µs RC filter, 2 µs blanking mask](../graphs/lesson29_desat.png)
 
 The collector source models a switch that is off at 12 V, turns on at 5 µs and falls to 1.5 V by 5.2 µs, and faults at 25 µs by rising back to 12 V. The RC filter is 10 kΩ × 220 pF = 2.2 µs. Without blanking (`cmpnb`), the comparator is already high before the gate turns on and falls at 6.738 µs; with blanking (`cmpblk`), the mask keeps it low until 7 µs, by which time the filter is 5.934 V, below the 6.5 V threshold. After the fault at 25 µs, both comparators rise at 26.4425 µs. The file has four vectors (`t, flt, t, cmpnb, t, cmpblk, t, gate`); gate is column 7, comparator outputs columns 3 and 5. The blanking mask is a behavioral approximation; a real gate driver blanks relative to the gate command edge and uses a current source and diode, and its fault flag also forces a soft turn-off.
 

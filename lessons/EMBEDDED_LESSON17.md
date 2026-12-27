@@ -363,6 +363,8 @@ wrdata lesson17_shunt.txt v(out) v(load) v(cm)
 
 ![Schematic — Lesson 17: high-side 10 mOhm shunt, 48 V common mode, gain 49.9](../figures/lesson-17-high-side-10-mohm-shunt-48-v-common-mode-gain-49-9.png)
 
+![Waveform — Lesson 17: high-side 10 mOhm shunt, 48 V common mode, gain 49.9](../graphs/lesson17_shunt.png)
+
 The op-amp is a behavioral high-gain block. The input nodes `p` and `n1` are the difference amplifier's summing nodes; the resistors set the gain and the common-mode rejection. The 48 V common mode is applied to the `cm` node, and the load current flows through the shunt.
 
 ### 4.2 Mismatch variant

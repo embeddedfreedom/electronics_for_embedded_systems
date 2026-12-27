@@ -433,6 +433,8 @@ wrdata lesson18_gate.txt v(g) v(d) i(Lcoil)
 
 ![Schematic — Lesson 18: low-side MOSFET, 24 V / 1 A / 10 mH inductive load, 10 ohm gate](../figures/lesson-18-low-side-mosfet-24-v-1-a-10-mh-inductive-load-10-o.png)
 
+![Waveform — Lesson 18: low-side MOSFET, 24 V / 1 A / 10 mH inductive load, 10 ohm gate](../graphs/lesson18_gate.png)
+
 The MOSFET model is a Level-1 NMOS with a 50 mΩ drain resistance and a 2.5 V threshold. The gate capacitors are explicit to model the Miller effect. The diode is a Schottky-like model with a 0.5 ideality factor and 20 mΩ series resistance.
 
 ### 4.2 Gate-edge detail

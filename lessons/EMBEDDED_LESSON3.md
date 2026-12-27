@@ -214,6 +214,8 @@ print all
 
 ![Schematic — Lesson 3: 50 mil, 1 oz, 2 in trace at 2 A](../figures/lesson-3-50-mil-1-oz-2-in-trace-at-2-a.png)
 
+![Waveform — Lesson 3: 50 mil, 1 oz, 2 in trace at 2 A](../graphs/lesson03_trace_dc.png)
+
 Change `I1` to 10 A and `Rtrace` to the 10 A design value to see the difference. The resistor is a lumped model of the trace; it does not include self-heating.
 
 ### 4.2 Ground-bounce bench
@@ -244,6 +246,8 @@ wrdata lesson03_gb_5n.txt v(local) i(Lg)
 ```
 
 ![Schematic — Lesson 3: ground bounce, 1 A in 10 ns through 5 nH](../figures/lesson-3-ground-bounce-1-a-in-10-ns-through-5-nh.png)
+
+![Waveform — Lesson 3: ground bounce, 1 A in 10 ns through 5 nH](../graphs/lesson03_gb_5n.png)
 
 For 0.5 nH, change `Lg` to `0.5n`; for 20 nH, change it to `20n`. Keep the same 10 ns rise.
 

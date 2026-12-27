@@ -270,6 +270,8 @@ wrdata lesson08_pdn.txt v(p)
 
 ![Schematic — Lesson 8: PDN impedance, 10 uF bulk + 100 nF ceramic](../figures/lesson-8-pdn-impedance-10-uf-bulk-100-nf-ceramic.png)
 
+![Waveform — Lesson 8: PDN impedance, 10 uF bulk + 100 nF ceramic](../graphs/lesson08_pdn.png)
+
 The four-ceramic version repeats the `Cc/Rc/Lc` branch four times and writes `lesson08_pdn_4x.txt`. The damped version changes `Rb` to `100m` and writes `lesson08_pdn_4x_esr.txt`.
 
 ### 4.2 PDN transient bench
@@ -303,6 +305,8 @@ wrdata lesson08_pdn_tran.txt v(p) i(Lb) i(Lc)
 ```
 
 ![Schematic — Lesson 8: PDN transient, 1 A 100 ns pulse, 10 uF + 100 nF](../figures/lesson-8-pdn-transient-1-a-100-ns-pulse-10-uf-100-nf.png)
+
+![Waveform — Lesson 8: PDN transient, 1 A 100 ns pulse, 10 uF + 100 nF](../graphs/lesson08_pdn_tran.png)
 
 The four-ceramic and damped variants use the same pattern: repeat the ceramic branch four times, and change `Rb` to `100m` for the damped case. The output files are `lesson08_pdn_tran_4x.txt` and `lesson08_pdn_tran_4x_esr.txt`.
 

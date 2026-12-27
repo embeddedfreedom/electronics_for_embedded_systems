@@ -371,6 +371,8 @@ wrdata lesson10_esd_15n.txt v(in) v(tvsv) v(gnd_tvs) i(Ltrace)
 
 ![Schematic — Lesson 10: ESD clamp with 15 nH TVS loop inductance](../figures/lesson-10-esd-clamp-with-15-nh-tvs-loop-inductance.png)
 
+![Waveform — Lesson 10: ESD clamp with 15 nH TVS loop inductance](../graphs/lesson10_esd_15n.png)
+
 The 1.5 nH variant uses `Ltrace=1n`, `Lgnd=0.5n`; the 50 nH variant uses `Ltrace=35n`, `Lgnd=15n`. The file names are `lesson10_esd_1n5.cir` and `lesson10_esd_50n.cir`.
 
 ### 4.2 Series resistor and IC input
@@ -403,6 +405,8 @@ wrdata lesson10_esd_rc10.txt v(in) v(ic)
 ```
 
 ![Schematic — Lesson 10: ESD clamp plus 10 ohm series resistor and 100 pF IC input](../figures/lesson-10-esd-clamp-plus-10-ohm-series-resistor-and-100-pf-i.png)
+
+![Waveform — Lesson 10: ESD clamp plus 10 ohm series resistor and 100 pF IC input](../graphs/lesson10_esd_rc10.png)
 
 The 100 Ω variant is `lesson10_esd_rc100.cir`.
 

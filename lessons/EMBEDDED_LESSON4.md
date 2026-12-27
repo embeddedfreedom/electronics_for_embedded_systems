@@ -235,6 +235,8 @@ wrdata lesson04_tline_10_open.txt v(out) v(line)
 
 ![Schematic — Lesson 4: 50 ohm line, 1 ns delay, source 10 ohm, open load](../figures/lesson-4-50-ohm-line-1-ns-delay-source-10-ohm-open-load.png)
 
+![Waveform — Lesson 4: 50 ohm line, 1 ns delay, source 10 ohm, open load](../graphs/lesson04_tline_10_open.png)
+
 Variants:
 
 | Case | `R1` | `R2` | Expected load |
