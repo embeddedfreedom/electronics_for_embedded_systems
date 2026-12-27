@@ -15,6 +15,7 @@
 *
 
 * Lesson 16: zero-strain bridge, gain 200
+* Operating-point check only: intentionally no wrdata line (no .txt data file); prints to stdout.
 Vex vex 0 DC 5
 R1 vex l 350
 R2 l 0 350
