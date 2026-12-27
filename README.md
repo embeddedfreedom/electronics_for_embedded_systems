@@ -15,7 +15,7 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-This folder is the new embedded/PCB course. The target is an embedded hardware engineer who can design, lay out, bring up, and debug a mixed-signal MCU board with protected I/O, sensors, communications, and a motor or power stage—not an analog IC designer. The old analog slow-burn files remain in the sibling `../analog_electronics_design/` folder for reference; they are not the main path.
+This folder is the embedded/PCB course. The target is an embedded hardware engineer who can design, lay out, bring up, and debug a mixed-signal MCU board with protected I/O, sensors, communications, and a motor or power stage—not an analog IC designer.
 
 ## Prerequisites
 
@@ -35,7 +35,7 @@ sudo apt install ngspice python3-numpy python3-matplotlib
 | File                                  | What it is                                                                                                                                                                                                                                       |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `index.html`                          | Standalone interactive circuit & simulation atlas webpage (35-lesson searchable/filterable index, 88 schematic plates with lightbox, checkpoints, Path A/B overview, and local links). Keyword search spans all lessons and clears stale track/path filters; track and path filters can then narrow the results.                                       |
-| `lessons/EMBEDDED_PLAN.md`            | Full course map through Lesson 35, plus the PCB playbook, safety rules, learning guide, §12 circuit-intuition training manual (with companion analog-course references), the Path A/Path B split, and the nine-lesson firmware/integration path. |
+| `lessons/EMBEDDED_PLAN.md`            | Full course map through Lesson 35, plus the PCB playbook, safety rules, learning guide, §12 circuit-intuition training manual, the Path A/Path B split, and the nine-lesson firmware/integration path. |
 | `lessons/EMBEDDED_LESSON1.md`         | The analog reality of a digital pin: Ohm's law, dividers, Thevenin, logic margins, LED and ADC examples.                                                                                                                                         |
 | `lessons/EMBEDDED_LESSON2.md`         | R, L, C, impedance, RC/RL, rise time, bandwidth, decoupling, ESL.                                                                                                                                                                                |
 | `lessons/EMBEDDED_LESSON3.md`         | PCB copper, current capacity, thermal, return paths, ground bounce, loop inductance.                                                                                                                                                             |

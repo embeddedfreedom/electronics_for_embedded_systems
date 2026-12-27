@@ -18,9 +18,9 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 ## Overview
 
-This document records the **aiSPICE** netlist-to-schematic-to-PNG conversion procedure originally developed for the companion analog repository (`ANALOG_ELECTRONICS_DESIGN`, 90 diagrams) and applied to this repository (**88 diagrams** across `lessons/EMBEDDED_LESSON1.md`–`lessons/EMBEDDED_LESSON35.md`).
+This document records the **aiSPICE** netlist-to-schematic-to-PNG conversion procedure used to generate the **88 schematic diagrams** in this repository (`figures/` and `schematics/`, across `lessons/EMBEDDED_LESSON1.md`–`lessons/EMBEDDED_LESSON35.md`).
 
-> **Note:** The procedure, verification checklist, and custom `OPAMP5.asy` background below reflect the original analog-course run (`LESSON1-17.md`–`LESSON26-42.md`). In this repository, the generated artifacts live in `figures/` (88 PNGs) and `schematics/` (88 `.asc` files); there is no `OPAMP5.asy` or `scripts/` folder in this repo.
+> **Note:** No custom symbol file (`OPAMP5.asy`) or `scripts/` folder is shipped in this repository. The op-amp symbol notes below are kept only as a general reference if you rerun aiSPICE on custom 5-pin op-amp subcircuits.
 
 ---
 
@@ -79,16 +79,16 @@ For example, an embedded diagram uses a plain relative-path Markdown image refer
 ![Schematic — Lesson 1: 3.3 V GPIO Driving a Red LED](../figures/lesson-1-3-3-v-gpio-driving-a-red-led.png)
 ```
 
-In the original analog-course conversion, the embed counts were:
+In this repository (`electronics_for_embedded_systems`), there are **88** rendered PNGs in `figures/` and **88** editable `.asc` files in `schematics/` covering Lessons 1–35 (see `figures/README.md` and `schematics/README.md`):
 
-| File | Diagrams |
-|---|---:|
-| `LESSON1-17.md` | 22 |
-| `LESSON18-25.md` | 14 |
-| `LESSON26-42.md` | 54 |
-| **Total** | **90** |
-
-In this repository (`electronics_for_embedded_systems`), there are **88** rendered PNGs in `figures/` and **88** editable `.asc` files in `schematics/` covering Lessons 1–35 (see `figures/README.md` and `schematics/README.md`).
+| Track | Lessons | Diagrams |
+|---|---|---:|
+| Foundations | 1–10 | 19 |
+| Board Core | 11–20 | 21 |
+| Isolation, Power & Motor Drive | 21–28 | 31 |
+| Industrial I/O & EMC | 29–33 | 10 |
+| Capstones | 34–35 | 7 |
+| **Total** | **1–35** | **88** |
 
 ---
 
@@ -101,7 +101,7 @@ For **every** diagram, run a mandatory roundtrip check before embedding:
 3. Compare element-by-element (resistors, capacitors, inductors, sources, BJTs, MOSFETs, diodes, op-amps) against the **original** netlist
 4. Embed only if they match exactly
 
-This procedure catches cases where `draw` reorders pins, drops components, or misinterprets subcircuits. In the original analog-course run, all 90 diagrams passed roundtrip verification; the 88 diagrams in this repository were checked element-by-element against their source decks.
+This procedure catches cases where `draw` reorders pins, drops components, or misinterprets subcircuits. All 88 diagrams in this repository were checked element-by-element against their source decks.
 
 ---
 
@@ -135,21 +135,21 @@ Create a custom symbol with identical geometry to stock `opamp2.asy` but with Sp
 | Pin 4 | right top | 4 | `V+` (`vcc`) |
 | Pin 5 | right bot | 5 | `V-` (`vee`) |
 
-Save as `<custom-symbol-dir>/OpAmps/opamp2.asy`. In the original analog-course workspace it was kept as `OPAMP5.asy` beside the `.asc` files so `aispice render`/`netlist` resolved it. No custom symbol file is shipped in this repository; if you rerun the procedure here for an op-amp circuit, recreate the symbol or point aiSPICE at your symbol directory with `--symbols`.
+Save as `<custom-symbol-dir>/OpAmps/opamp2.asy` (or pass `--symbols` to aiSPICE). No custom symbol file is shipped in this repository.
 
 ## Challenges and Resolutions
 
-### 1. Non-diagram fences (original analog-course run: 15 blocks excluded)
-In the original analog-course run, the 69 `ngspice` fences in `LESSON26-42.md` included 54 complete circuits (each with a figure) and 15 non-diagram fences: the `OPAMP` subcircuit, shared `.model` cards, `.control`/one-line snippets, and explanatory excerpts. Those 15 were intentionally not drawn; the former fragment circuits in Lessons 26–33 were repaired into standalone netlists and do have diagrams. In this repository, the 88 rendered figures likewise correspond to complete lesson circuits; explanatory snippets are not drawn.
+### 1. Non-diagram fences
+The 88 rendered figures correspond to complete standalone lesson circuits. Subcircuit definitions, shared `.model` cards, `.control`/one-line snippets, and explanatory excerpts are intentionally not drawn.
 
 ### 2. Op-amp port order mismatch
 Described above — resolved with the custom `OPAMP5.asy` symbol to keep visual wiring correct while preserving original netlist semantics.
 
 ### 3. Wide / extreme aspect ratios
-Some circuits (differentiator, charge pump, superheterodyne receiver) produce very wide PNGs (up to 4308×846, ratio 5:1). Render at scale 2; if a figure is too wide for the page, viewers can click to open the full-resolution PNG.
+Some multi-stage circuits produce very wide PNGs. Render at scale 2; if a figure is too wide for the page, viewers can click to open the full-resolution PNG.
 
 ### 4. Comment-only netlist differences
-One circuit (`active-loaded-cs`) has a `;` comment after a value (`VBIAS vb 0 DC 3 ; PMOS gate bias...`). The netlister strips comments, so the roundtrip shows a token-level difference that is purely cosmetic — the actual circuit is identical. Include with a note.
+If a circuit line has a trailing `;` comment after a value, the netlister strips comments, so the roundtrip can show a cosmetic token-level difference even though the circuit is identical.
 
 ### 5. `TEXT` directive text appearing in PNGs
 Rendering directly from full `.asc` files that still contain `TEXT` directive lines causes aiSPICE to render SPICE text (`.tran`, `.ac`, `.control`, models) **below** the schematic diagram. Resolve by rendering from `TEXT`-stripped copies so embedded PNGs show the circuit diagram only, matching the style of the original figures.
@@ -175,13 +175,13 @@ The **only** tool used for netlist-to-diagram conversion in this repo was **aiSP
 - It draws a netlist directly to a schematic (`draw`) without manual component placement.
 - It renders the schematic to PNG (`render`) for embedding.
 - It netlists a drawn schematic back to SPICE (`netlist`) for roundtrip verification against the original netlist.
-- It supports extra symbol directories (`--symbols`), used in the original analog-course run for the custom `OPAMP5.asy`.
+- It supports extra symbol directories (`--symbols`) if you need custom subcircuit symbols.
 - MIT-licensed source with a readily available symbol library.
 
 ### Supporting tools (not netlist→diagram converters)
 
 - **ngspice** — SPICE simulator used to run the original netlists and verify roundtrip element-by-element matches after `aispice draw`. Validation only, not diagram conversion.
-- **LTspice** — Reference format for `.asc` schematics and stock symbols (e.g., `OpAmps/opamp2.asy`). The original analog-course custom `OPAMP5.asy` was adapted from aiSPICE's MIT-licensed `opamp2.asy` geometry and placed beside the `.asc` files; it is not included in this repository.
+- **LTspice** — Reference format for `.asc` schematics and stock symbols (e.g., `OpAmps/opamp2.asy`).
 
 ---
 

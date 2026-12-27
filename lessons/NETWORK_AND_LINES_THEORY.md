@@ -16,29 +16,28 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-**Unified prerequisite and reference handbook for:**
-- **`AED`** — *Analog Electronics Design* (`analog_electronics_design`, Lessons 1–42)
+**Prerequisite and reference handbook for:**
 - **`EFE`** — *Electronics for Embedded Systems* (`electronics_for_embedded_systems`, Lessons 1–35)
 
-> **Purpose.** Both courses assume you are fluent in linear network theory, frequency-domain analysis, coupled/resonant networks, feedback stability, and distributed transmission lines—and know *when* lumped circuit theory breaks down on a real PCB. This document collects every theorem, derivation, equation, convention, worked example, and trap required across both tracks into one self-contained reference.
+> **Purpose.** This course assumes you are fluent in linear network theory, frequency-domain analysis, coupled/resonant networks, feedback stability, and distributed transmission lines—and know *when* lumped circuit theory breaks down on a real PCB. This document collects every theorem, derivation, equation, convention, worked example, and trap required across the track into one self-contained reference.
 
 ---
 
-## Contents & Cross-Course Map
+## Contents & Course Map
 
-| Part | Topic | Primary `AED` Lessons | Primary `EFE` Lessons |
-|---|---|---|---|
-| **I** | Circuit Laws, Topology, Nodal/Mesh, Dividers, $Y$-$\Delta$ | L1–L4, L9–L10, L22–L24, L31 | L1, L3, L16–L17 |
-| **II** | Network Theorems (Superposition, Thévenin/Norton, Test-Source, Max Power) | L5, L9–L10, L13–L19, L26, L31 | L1, L4, L15–L17, L19 |
-| **III** | Time-Domain Transients (1st/2nd-Order, Continuity, Kickback, OCT/TTC) | L1–L4, L20, L28, L32 | L2–L3, L6, L11, L14–L15, L18–L20 |
-| **IV** | AC Steady-State, Phasors, Real Passives, RMS Power, dB, Noise, CM/DM | L1–L3, L22–L24, L27, L29, L40 | L2, L7–L8, L12–L13, L15–L17 |
-| **V** | Laplace ($s$-Domain), Poles/Zeros, RHP Zero, Bode, Fourier/FFT, Aliasing | L1–L4, L20, L25, L28, L32–L33, L37 | L2, L7, L12–L13, L15–L16, L20 |
-| **VI** | Resonance, Anti-Resonance, Crystals, Filters, Bridges, Coupled Inductors, 3-Phase | L3, L26, L33, L35–L36, L38, L40–L42 | L5, L8, L13–L14, L16, L20, L22–L25 |
-| **VII** | Two-Port Networks ($Z/Y/h/ABCD/S$), Miller, Feedback, Loop Gain, Friis Noise | L10, L18–L21, L25, L28, L37–L40, L42 | L7, L9, L12–L13, L16 |
-| **VIII** | Transmission Lines, Telegrapher's, Lattice, Stubs, Smith Chart, Loss, Matching | L36, L40, L42 | L4, L9, L19–L20 |
-| **IX** | PCB Lines, Even/Odd Modes, Crosstalk, Differential Buses, Return Paths, PDN, Isolation | L24, L29 | L3–L4, L8–L10, L17, L19, L21, L30–L31 |
-| **X** | One-Page Formula Sheet, Traps, ngspice Directives & Diagnostic Numericals | All | All |
-| **XI** | Worked Sample Numericals (12) & Practice Exercises (40, Hand-Only) | All | All |
+| Part | Topic | Primary `EFE` Lessons |
+|---|---|---|
+| **I** | Circuit Laws, Topology, Nodal/Mesh, Dividers, $Y$-$\Delta$ | L1, L3, L16–L17 |
+| **II** | Network Theorems (Superposition, Thévenin/Norton, Test-Source, Max Power) | L1, L4, L15–L17, L19 |
+| **III** | Time-Domain Transients (1st/2nd-Order, Continuity, Kickback, OCT/TTC) | L2–L3, L6, L11, L14–L15, L18–L20 |
+| **IV** | AC Steady-State, Phasors, Real Passives, RMS Power, dB, Noise, CM/DM | L2, L7–L8, L12–L13, L15–L17 |
+| **V** | Laplace ($s$-Domain), Poles/Zeros, RHP Zero, Bode, Fourier/FFT, Aliasing | L2, L7, L12–L13, L15–L16, L20 |
+| **VI** | Resonance, Anti-Resonance, Crystals, Filters, Bridges, Coupled Inductors, 3-Phase | L5, L8, L13–L14, L16, L20, L22–L25 |
+| **VII** | Two-Port Networks ($Z/Y/h/ABCD/S$), Miller, Feedback, Loop Gain, Friis Noise | L7, L9, L12–L13, L16 |
+| **VIII** | Transmission Lines, Telegrapher's, Lattice, Stubs, Smith Chart, Loss, Matching | L4, L9, L19–L20 |
+| **IX** | PCB Lines, Even/Odd Modes, Crosstalk, Differential Buses, Return Paths, PDN, Isolation | L3–L4, L8–L10, L17, L19, L21, L30–L31 |
+| **X** | One-Page Formula Sheet, Traps, ngspice Directives & Diagnostic Numericals | All |
+| **XI** | Worked Sample Numericals (12) & Practice Exercises (40, Hand-Only) | All |
 
 ### Conventions Used Throughout
 
@@ -46,7 +45,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 2. **AC notation:** Uppercase $V, I$ denote DC or phasor/RMS quantities; lowercase $v(t), i(t)$ denote instantaneous time-domain signals. Angular frequency is $\omega = 2\pi f$ (rad/s), complex frequency is $s = \sigma + j\omega$, and $j = \sqrt{-1}$.
 3. **ngspice notation:** `1k` = $10^3$, `1Meg` = $10^6$, `1m` = $10^{-3}$ (NOT mega!), `1u` = $10^{-6}$, `1n` = $10^{-9}$, `1p` = $10^{-12}$, `1f` = $10^{-15}$. Case is insensitive.
 4. **Decibels:** Voltage/current ratio $20\log_{10}(V_2/V_1)$; power ratio $10\log_{10}(P_2/P_1)$. Absolute power $\text{dBm} = 10\log_{10}(P / 1\,\text{mW})$. In a $50\,\Omega$ system, $0\,\text{dBm} = 0.2236\,\text{V}_\text{rms} = 0.3162\,\text{V}_\text{pk} = 0.6325\,\text{V}_\text{pp}$.
-5. **Phase margin sign convention (`AED` note):** Loop gain phase is commonly wrapped to $[-180^\circ, 0^\circ]$ so stability requires $\angle L(j\omega_u) > -180^\circ$ and $\text{PM} = 180^\circ + \angle L(j\omega_u)$. For an inverting open-loop op-amp whose DC phase starts at $180^\circ$ (absolute), PM is read directly as the remaining angle above $0^\circ$ at unity gain (see Part VII.5).
+5. **Phase margin sign convention:** Loop gain phase is commonly wrapped to $[-180^\circ, 0^\circ]$ so stability requires $\angle L(j\omega_u) > -180^\circ$ and $\text{PM} = 180^\circ + \angle L(j\omega_u)$. For an inverting open-loop op-amp whose DC phase starts at $180^\circ$ (absolute), PM is read directly as the remaining angle above $0^\circ$ at unity gain (see Part VII.5).
 
 ---
 
@@ -79,10 +78,10 @@ where $t_{pd}' \approx 6\,\text{ns/m}$ ($152\,\text{ps/in}$) on FR-4 microstrip.
 | Indep. current source | $i = i_s(t)$, arbitrary $v$ | $p = v i_s$ | Ideal $R_\text{out} = \infty$ |
 | Controlled sources | VCVS ($A v_x$), VCCS ($g_m v_x$), CCCS ($\beta i_x$), CCVS ($r_m i_x$) | Linear active models | Core of BJT, MOS, op-amp models |
 
-**Dependent sources** appear everywhere in `AED`:
-- BJT small-signal: CCCS $\beta i_b$ or VCCS $g_m v_{be}$ (`AED L10`).
-- MOSFET small-signal: VCCS $g_m v_{gs}$ + body-effect $g_{mb} v_{bs}$ (`AED L13–L14`).
-- Op-amp macromodel: VCCS $g_m v_{id}$ driving RC dominant pole + VCVS buffer (`AED L30`).
+**Dependent sources** appear everywhere in active device models:
+- BJT small-signal: CCCS $\beta i_b$ or VCCS $g_m v_{be}$.
+- MOSFET small-signal: VCCS $g_m v_{gs}$ + body-effect $g_{mb} v_{bs}$.
+- Op-amp macromodel: VCCS $g_m v_{id}$ driving RC dominant pole + VCVS buffer.
 
 ## 1.3 Kirchhoff's Laws
 
@@ -160,7 +159,7 @@ $$(v_\text{adc} - 12) + 3v_\text{adc} + 0.03 = 0 \implies 4v_\text{adc} = 11.97 
 
 # Part II — Network Theorems & Linear Equivalence
 
-All theorems below apply to **linear** circuits (linear R, L, C, independent and linear dependent sources). Nonlinear parts (diodes, BJTs, MOSFETs) must first be **linearized** around a DC operating point ($Q$-point) for small-signal analysis (`AED L5, L10, L13`).
+All theorems below apply to **linear** circuits (linear R, L, C, independent and linear dependent sources). Nonlinear parts (diodes, BJTs, MOSFETs) must first be **linearized** around a DC operating point ($Q$-point) for small-signal analysis.
 
 ## 2.1 Superposition
 
@@ -172,9 +171,9 @@ In a linear circuit with multiple independent sources, any voltage or current re
 > **Trap:** Superposition does **NOT** apply to power ($P = v^2/R$ is quadratic). Compute total $v$ or $i$ first, then compute $P$. (Exception: uncorrelated noise powers or orthogonal Fourier harmonics at different frequencies *do* add in power/mean-square.)
 
 Used heavily in:
-- Difference amplifiers & offset analysis (`AED L24, L31`, `EFE L17`)
-- Rail + signal ripple (PSRR) analysis (`AED L29`, `EFE L12`)
-- Bias + small-signal separation (`AED L9–L10, L13`)
+- Difference amplifiers & offset analysis (`EFE L17`)
+- Rail + signal ripple (PSRR) analysis (`EFE L12`)
+- Bias + small-signal separation
 
 ## 2.2 Source Transformation
 
@@ -196,9 +195,9 @@ Any linear two-terminal network (containing independent sources, dependent sourc
 |---|---|
 | No dependent sources | Deactivate all independent sources ($V\to$ short, $I\to$ open), simplify series/parallel to find $Z_\text{eq}$. |
 | General (independent + dependent) | Compute open-circuit voltage $V_{oc}$ and short-circuit current $I_{sc}$: $Z_\text{th} = V_{oc}/I_{sc}$. *(Fails if $V_{oc}=I_{sc}=0$, e.g., pure dependent network.)* |
-| **Test-source method** (gold standard for `AED`!) | Deactivate all independent sources, keep dependent sources active, attach a test voltage $V_t$ (or current $I_t$) at the port, compute $I_t$ (or $V_t$): $Z_\text{th} = V_t / I_t$. |
+| **Test-source method** (gold standard) | Deactivate all independent sources, keep dependent sources active, attach a test voltage $V_t$ (or current $I_t$) at the port, compute $I_t$ (or $V_t$): $Z_\text{th} = V_t / I_t$. |
 
-> **Why this matters:** Every output-resistance derivation in `AED`—emitter follower (L18), BJT cascode (L19), MOSFET cascode (L21), current mirrors (L16), folded-cascode OTA (L26)—uses the **test-source method**! A common mistake is thinking $R_\text{out}$ of a BJT cascode is $\infty$; the test source immediately reveals the $r_o$ and $\beta r_o$ limits.
+> **Why this matters:** Every active-stage output-resistance derivation—emitter follower, BJT/MOSFET cascode, current mirrors, folded-cascode OTA—uses the **test-source method**! A common mistake is thinking $R_\text{out}$ of a BJT cascode is $\infty$; the test source immediately reveals the $r_o$ and $\beta r_o$ limits.
 
 ## 2.4 Maximum Power Transfer
 
@@ -210,8 +209,8 @@ Given a source $(V_\text{th}, Z_\text{th} = R_\text{th} + jX_\text{th})$ driving
 
 **When NOT to use max power transfer:**
 - **Power delivery / LDO / buck / PDN (`EFE L8, L12–L13`):** You want $R_\text{th} \ll R_L$ for high efficiency ($\eta \to 100\%$) and stiff voltage regulation.
-- **Voltage sensing / op-amp input (`AED L31`, `EFE L15–L16`):** You want $R_L \gg R_\text{th}$ to avoid loading attenuation.
-- **RF / high-speed lines (`AED L40`, `EFE L4, L9`):** You match $Z_L = Z_0$ (often $50\,\Omega$) to eliminate reflections *and* maximize power transfer from a weak antenna.
+- **Voltage sensing / op-amp input (`EFE L15–L16`):** You want $R_L \gg R_\text{th}$ to avoid loading attenuation.
+- **RF / high-speed lines (`EFE L4, L9`):** You match $Z_L = Z_0$ (often $50\,\Omega$) to eliminate reflections *and* maximize power transfer from a weak antenna.
 
 ## 2.5 Millman's Theorem
 
@@ -227,7 +226,7 @@ Fast shortcut for Thévenin voltage dividers, pull-up/pull-down reset networks, 
 - **Substitution:** Any branch carrying voltage $V_b$ and current $I_b$ may be replaced by an ideal voltage source $V_b$ or current source $I_b$ without changing the rest of the network.
 - **Tellegen's Theorem:** $\sum_k v_k i_k = 0$ over all branches—conservation of instantaneous (and complex $S$) power. Best sanity check after solving a network or running ngspice!
 
-## 2.7 Worked Example — Output Resistance with Dependent Source (`AED L14` / `L19`)
+## 2.7 Worked Example — Output Resistance with Dependent Source
 
 Find $R_\text{out}$ looking into the collector/drain of a transistor with intrinsic output resistance $r_o$, transconductance $g_m$, and degeneration resistor $R_S$ at the emitter/source (ignoring base current, i.e. MOSFET or high-$\beta$ BJT):
 
@@ -239,7 +238,7 @@ Find $R_\text{out}$ looking into the collector/drain of a transistor with intrin
 5. Solve for $R_\text{out} = v_t / i_t$:
    $$R_\text{out} = r_o + R_S + g_m r_o R_S = r_o(1 + g_m R_S) + R_S \approx (g_m r_o) R_S$$
 
-Source/emitter degeneration **multiplies** output resistance by roughly the intrinsic gain $g_m r_o$—the exact core equation of cascode stages (`AED L19, L21`) and cascode current mirrors (`AED L16`).
+Source/emitter degeneration **multiplies** output resistance by roughly the intrinsic gain $g_m r_o$—the core equation behind cascode stages and cascode current mirrors.
 
 ---
 
@@ -267,9 +266,9 @@ $$x(t) = x(\infty) + \big[x(0^+) - x(\infty)\big]\,e^{-t/\tau}, \qquad t \ge 0^+
 | $6.9$ | $99.9\%$ | $0.1\%$ | 10-bit ADC ($\approx 7\tau$) |
 | $8.3$ | $99.976\%$ | $0.024\%$ | **12-bit ADC ½-LSB settling:** $t \ge (N+1)\tau\ln 2 \approx 9.01\tau$ (`EFE L15`!) |
 
-- **RC low-pass** (output across $C$): $v_C(t) = V_s(1 - e^{-t/\tau})$ (`AED L1`, `EFE L2`).
-- **RC high-pass** (output across $R$): $v_R(t) = V_s e^{-t/\tau}$ (`AED L2`). Also models AC-coupling droop: for pulse width $T_p \ll \tau$, fractional droop $\approx T_p/\tau$.
-- **RL low-pass** (output across $R$): $v_R(t) = V_s(1 - e^{-t/\tau})$; **across $L$:** $v_L(t) = V_s e^{-t/\tau}$ (`AED L2`).
+- **RC low-pass** (output across $C$): $v_C(t) = V_s(1 - e^{-t/\tau})$ (`EFE L2`).
+- **RC high-pass** (output across $R$): $v_R(t) = V_s e^{-t/\tau}$. Also models AC-coupling droop: for pulse width $T_p \ll \tau$, fractional droop $\approx T_p/\tau$.
+- **RL low-pass** (output across $R$): $v_R(t) = V_s(1 - e^{-t/\tau})$; **across $L$:** $v_L(t) = V_s e^{-t/\tau}$.
 
 ## 3.2 Continuity Rules & Inductive Kickback
 
@@ -287,8 +286,8 @@ $$\omega_0 = \frac{1}{\sqrt{LC}}, \qquad \zeta = \frac{\alpha}{\omega_0} = \frac
 
 | Topology | $\alpha$ (nepers/s) | Quality factor $Q$ | Damping ratio $\zeta$ |
 |---|---|---|---|
-| **Series RLC** (`AED L3–L4`, `EFE L11`) | $\dfrac{R}{2L}$ | $\dfrac{1}{R}\sqrt{\dfrac{L}{C}} = \dfrac{\omega_0 L}{R} = \dfrac{1}{\omega_0 RC}$ | $\dfrac{R}{2}\sqrt{\dfrac{C}{L}}$ |
-| **Parallel RLC** (`AED L36`, tank circuits) | $\dfrac{1}{2RC}$ | $R\sqrt{\dfrac{C}{L}} = \omega_0 RC = \dfrac{R}{\omega_0 L}$ | $\dfrac{1}{2R}\sqrt{\dfrac{L}{C}}$ |
+| **Series RLC** (`EFE L11`) | $\dfrac{R}{2L}$ | $\dfrac{1}{R}\sqrt{\dfrac{L}{C}} = \dfrac{\omega_0 L}{R} = \dfrac{1}{\omega_0 RC}$ | $\dfrac{R}{2}\sqrt{\dfrac{C}{L}}$ |
+| **Parallel RLC** (tank circuits) | $\dfrac{1}{2RC}$ | $R\sqrt{\dfrac{C}{L}} = \omega_0 RC = \dfrac{R}{\omega_0 L}$ | $\dfrac{1}{2R}\sqrt{\dfrac{L}{C}}$ |
 
 **Three damping regimes** (roots $s_{1,2} = -\alpha \pm \sqrt{\alpha^2 - \omega_0^2}$):
 1. **Overdamped** ($\zeta > 1$, $Q < 0.5$): two distinct negative real roots; slow monotonic response, no overshoot.
@@ -305,7 +304,7 @@ $$\omega_0 = \frac{1}{\sqrt{LC}}, \qquad \zeta = \frac{\alpha}{\omega_0} = \frac
 
 ## 3.4 Higher-Order Networks: Open-Circuit Time Constants (OCT / TTC)
 
-Directly referenced in `AED LESSON1-17.md` ("Hajimiri cross-check") for estimating the dominant $-3\,\text{dB}$ bandwidth of multi-capacitor circuits (like CE/CS amplifiers with $C_\pi, C_\mu, C_L$ in `AED L20`) *without* solving a full 3rd-order determinant:
+Used for estimating the dominant $-3\,\text{dB}$ bandwidth of multi-capacitor circuits (like CE/CS amplifiers with $C_\pi, C_\mu, C_L$) *without* solving a full 3rd-order determinant:
 
 $$\tau_{\text{dom}} \approx \sum_{i=1}^{N} R_{i0} C_i, \qquad f_H \approx \frac{1}{2\pi \sum_i R_{i0} C_i}$$
 
@@ -355,7 +354,7 @@ $$X_\text{rms} = \sqrt{\frac{1}{T}\int_0^T x^2(t)\,dt}$$
 
 | Waveform | RMS value | Where used |
 |---|---|---|
-| Sine $V_\text{pk}\sin(\omega t)$ | $V_\text{pk}/\sqrt{2} \approx 0.707\,V_\text{pk}$ | AC signals, THD, Class A/B/AB (`AED L27`) |
+| Sine $V_\text{pk}\sin(\omega t)$ | $V_\text{pk}/\sqrt{2} \approx 0.707\,V_\text{pk}$ | AC signals, THD, Class A/B/AB |
 | DC + ripple $I_0 + \Delta I_\text{pp}$ (triangle) | $\sqrt{I_0^2 + \dfrac{\Delta I_\text{pp}^2}{12}}$ | Buck/boost inductor & output cap heating (`EFE L13`) |
 | Square wave (duty $D$, peak $I$) | $I\sqrt{D}$ | MOSFET conduction loss $I_\text{rms}^2 R_{DS(on)}$ (`EFE L13`) |
 | Buck input cap AC current | $I_\text{out}\sqrt{D(1-D)}$ | Hot-loop capacitor selection (`EFE L13`) |
@@ -375,7 +374,7 @@ $$X_\text{rms} = \sqrt{\frac{1}{T}\int_0^T x^2(t)\,dt}$$
 - **Noise bandwidth** of a 1st-order low-pass filter with $-3\,\text{dB}$ frequency $f_c$:
   $$B_n = \frac{\pi}{2}f_c \approx 1.57\,f_c$$
 - **Shot noise** (PN junction, collector/base current): $i_{n,\text{rms}} = \sqrt{2qIB}$.
-- **Flicker ($1/f$) noise:** power spectral density $\propto 1/f$; dominates below corner frequency $f_\text{corner}$ (relevant in precision sensor amps, `EFE L16`, `AED L29`).
+- **Flicker ($1/f$) noise:** power spectral density $\propto 1/f$; dominates below corner frequency $f_\text{corner}$ (relevant in precision sensor amps, `EFE L16`).
 - **Quantization noise & ideal ADC SNR** (`EFE L15`):
   $$\text{SNR}_\text{ideal} = 6.02\,N + 1.76\ \text{dB}, \qquad \text{ENOB} = \frac{\text{SINAD} - 1.76}{6.02}$$
 - **Total Harmonic Distortion (THD):**
@@ -393,7 +392,7 @@ $$\text{CMRR} = \left|\frac{A_d}{A_{cm}}\right|, \qquad \text{CMRR}_\text{dB} = 
 
 $$\text{PSRR}_\text{dB} = 20\log_{10}\left|\frac{A_d}{A_{dd}}\right| \quad \text{(or } 20\log_{10}\left|\frac{\Delta V_\text{supply}}{\Delta V_\text{os}}\right| \text{ input-referred)}$$
 
-**Resistor-mismatch CMRR limit (`AED L24, L31`, `EFE L17`):** For a 4-resistor difference amplifier of ideal gain $G = R_2/R_1$ and worst-case fractional resistor mismatch $\varepsilon$ (e.g. $0.01$ for 1%):
+**Resistor-mismatch CMRR limit (`EFE L17`):** For a 4-resistor difference amplifier of ideal gain $G = R_2/R_1$ and worst-case fractional resistor mismatch $\varepsilon$ (e.g. $0.01$ for 1%):
 
 $$\text{CMRR}_{\min} \approx \frac{G + 1}{4\varepsilon}$$
 
@@ -428,9 +427,9 @@ $$H(s) = \frac{Y(s)}{X(s)} = K\frac{(s - z_1)(s - z_2)\cdots(s - z_m)}{(s - p_1)
   - Right-half plane ($\operatorname{Re}(p_k) > 0$): exponentially growing (unstable).
 - **Zeros** ($z_k$, roots of numerator): block specific complex frequencies and shape phase/step overshoot.
 - **Right-Half-Plane (RHP) Zero** ($s = +\omega_z$): gives **+20 dB/dec** magnitude boost *just like an LHP zero*, **BUT** adds **−90° of phase lag** *just like a pole*! It is non-minimum-phase and cannot be simply canceled by a pole. Where you meet it:
-  1. **Miller compensation** in two-stage op-amps (`AED L25, L28`): $z_1 = +g_{m2}/C_C$ → canceled/pushed left with nulling resistor $R_Z$!
+  1. **Miller compensation** in two-stage op-amps: $z_1 = +g_{m2}/C_C$ → canceled/pushed left with nulling resistor $R_Z$!
   2. **Boost/flyback converters in CCM** (`EFE L13`): $f_\text{RHPZ} = \dfrac{R_L (1-D)^2}{2\pi L}$ → caps loop bandwidth to $\lesssim f_\text{RHPZ}/4$!
-- **ESR Zero (`AED L1 P5`, `EFE L8, L12`):** Capacitor ESR creates an LHP zero at $f_z = \dfrac{1}{2\pi R_\text{ESR} C}$ (adds $+20\,\text{dB/dec}$ and $+90^\circ$ phase lead—crucial for LDO stability!).
+- **ESR Zero (`EFE L8, L12`):** Capacitor ESR creates an LHP zero at $f_z = \dfrac{1}{2\pi R_\text{ESR} C}$ (adds $+20\,\text{dB/dec}$ and $+90^\circ$ phase lead—crucial for LDO stability!).
 
 ## 5.3 Bode Plot Asymptotic Rules
 
@@ -479,7 +478,7 @@ $$\omega_0 = \frac{1}{\sqrt{LC}}, \qquad f_0 = \frac{1}{2\pi\sqrt{LC}}$$
 
 $$Q = 2\pi\frac{\text{Peak energy stored}}{\text{Energy dissipated per cycle}} = \frac{f_0}{\text{BW}_{-3\text{dB}}}$$
 
-| Property at $f_0$ | Series RLC (`AED L3`) | Parallel RLC (`AED L36, L40`) |
+| Property at $f_0$ | Series RLC | Parallel RLC |
 |---|---|---|
 | Impedance $Z(\omega_0)$ | Minimum: $R$ | Maximum: $R_p$ |
 | Current / Voltage magnification | $V_C = V_L = Q V_\text{in}$ (watch capacitor voltage rating!) | $I_C = I_L = Q I_\text{in}$ |
@@ -514,7 +513,7 @@ A quartz crystal is modeled by the **Butterworth–Van Dyke (BVD)** network: a s
   $$f_L \approx f_s\left(1 + \frac{C_m}{2(C_0 + C_L)}\right), \qquad \text{Pulling} \approx -\frac{C_m}{2(C_0 + C_L)^2}\ \text{(ppm/pF)}$$
 - **Startup criterion (negative resistance):** Inverter + feedback must present $|{-R}| \ge 5\times \text{ESR}_{\max}$ (3×–5× rule). Drive level: $P_D = \text{ESR}\cdot I_\text{rms}^2 \le P_{D,\max}$ (often 100 µW–500 µW).
 
-## 6.4 Passive & Active Filter Topologies (`AED L32–L33, L35`, `EFE L16, L29`)
+## 6.4 Passive & Active Filter Topologies (`EFE L16, L29`)
 
 **Classic 2nd-order filter responses** (for $H_{LP}(s) = \frac{\omega_0^2}{s^2 + (\omega_0/Q)s + \omega_0^2}$):
 
@@ -525,7 +524,7 @@ A quartz crystal is modeled by the **Butterworth–Van Dyke (BVD)** network: a s
 | **Chebyshev (0.5 dB)** | $0.864$ ($0.579$) | Steeper transition, passband ripple | Higher ringing |
 | **Critically damped** | $0.500$ ($1.000$) | Two real poles | Zero overshoot |
 
-**Sallen–Key equal-component (`AED L33`):**
+**Sallen–Key equal-component:**
 - Low-pass ($R_1=R_2=R$, $C_1=C_2=C$, gain $K = 1 + R_f/R_g$):
   $$H(s) = \frac{K}{1 + s(3-K)RC + s^2 R^2 C^2}, \qquad f_0 = \frac{1}{2\pi RC}, \qquad Q = \frac{1}{3-K}$$
   - $K = 1.586 \implies Q = 0.707$ (Butterworth). $K \to 3 \implies Q \to \infty$ (oscillates!).
@@ -538,16 +537,16 @@ $$S_x^y = \frac{\partial y / y}{\partial x / x} = \frac{x}{y}\frac{\partial y}{\
 
 For Sallen–Key low-pass, $S_K^Q = \dfrac{K}{3-K} = KQ - 1$, which blows up at high $Q$ (use MFB or state-variable topologies for high $Q$).
 
-**PLL lag-lead loop filter (`AED L35`):** Series $R_2$-$C_2$ in parallel with $C_1$: creates a zero at $\omega_z = 1/(R_2 C_2)$ for phase margin and a higher pole at $\omega_p = (C_1+C_2)/(R_2 C_1 C_2)$ to suppress charge-pump ripple.
+**PLL lag-lead loop filter:** Series $R_2$-$C_2$ in parallel with $C_1$: creates a zero at $\omega_z = 1/(R_2 C_2)$ for phase margin and a higher pole at $\omega_p = (C_1+C_2)/(R_2 C_1 C_2)$ to suppress charge-pump ripple.
 
-## 6.5 Bridge & RC Oscillator Networks (`AED L36, L38`, `EFE L16`)
+## 6.5 Bridge & RC Oscillator Networks (`EFE L16`)
 
 - **Wheatstone Bridge (`EFE L16`):** Balanced when $R_1 R_4 = R_2 R_3$. For four nominal $R$ resistors with one active strain gauge $R + \Delta R$:
   $$V_\text{diff} = V_\text{exc}\left(\frac{R+\Delta R}{2R+\Delta R} - \frac{1}{2}\right) = V_\text{exc}\frac{\Delta R}{4R + 2\Delta R} \approx V_\text{exc}\frac{\Delta R}{4R}$$
   *(Quarter-bridge; half-bridge doubles output, full-bridge gives $V_\text{exc}\Delta R/R$ and cancels temperature drift.)*
-- **Wien Bridge (`AED L38`):** Series $RC$ in series with parallel $RC$ gives feedback factor $\beta(j\omega) = \dfrac{1}{3 + j(\omega RC - 1/\omega RC)}$. At $f_0 = \dfrac{1}{2\pi RC}$, $\angle\beta = 0^\circ$ and $\beta = 1/3$, so non-inverting gain $A_v = 1 + R_f/R_g \ge 3$ is required for startup.
-- **RC Phase-Shift Ladder (`AED L38`):** Three identical cascaded $RC$ sections give $180^\circ$ phase shift at $f_0 = \dfrac{1}{2\pi RC\sqrt{6}}$ with attenuation $1/29$ (requiring inverting gain $\ge 29$) — *if unbuffered*; three buffered stages give $f_0 = \dfrac{\sqrt{3}}{2\pi RC}$ and attenuation $1/8$ (gain $\ge 8$).
-- **Colpitts LC Oscillator (`AED L36`):** Parallel $L$ with capacitive divider $C_1, C_2$:
+- **Wien Bridge:** Series $RC$ in series with parallel $RC$ gives feedback factor $\beta(j\omega) = \dfrac{1}{3 + j(\omega RC - 1/\omega RC)}$. At $f_0 = \dfrac{1}{2\pi RC}$, $\angle\beta = 0^\circ$ and $\beta = 1/3$, so non-inverting gain $A_v = 1 + R_f/R_g \ge 3$ is required for startup.
+- **RC Phase-Shift Ladder:** Three identical cascaded $RC$ sections give $180^\circ$ phase shift at $f_0 = \dfrac{1}{2\pi RC\sqrt{6}}$ with attenuation $1/29$ (requiring inverting gain $\ge 29$) — *if unbuffered*; three buffered stages give $f_0 = \dfrac{\sqrt{3}}{2\pi RC}$ and attenuation $1/8$ (gain $\ge 8$).
+- **Colpitts LC Oscillator:** Parallel $L$ with capacitive divider $C_1, C_2$:
   $$f_0 = \frac{1}{2\pi\sqrt{L C_\text{eq}}}, \qquad C_\text{eq} = \frac{C_1 C_2}{C_1 + C_2}, \qquad \text{startup: } g_m R_p \ge \frac{C_1}{C_2}\text{ (or } C_2/C_1\text{)}$$
   *(Feedback ratio set by capacitive tap; avoids tapped inductors.)*
 
@@ -598,7 +597,7 @@ A linear two-port network has port variables $(V_1, I_1)$ entering port 1 and $(
 - Lossless transmission line ($Z_0, \beta l$): $\begin{bmatrix} \cos(\beta l) & jZ_0\sin(\beta l) \\ jY_0\sin(\beta l) & \cos(\beta l) \end{bmatrix}$
 - Ideal transformer ($n:1$): $\begin{bmatrix} n & 0 \\ 0 & 1/n \end{bmatrix}$
 
-## 7.2 Scattering ($S$) Parameters (`EFE L9`, `AED L40`)
+## 7.2 Scattering ($S$) Parameters (`EFE L9`)
 
 At high frequencies, open/short circuits are hard to realize and oscillate active devices. **$S$-parameters** terminate ports in reference impedance $Z_0$ (usually $50\,\Omega$) and relate normalized incident ($a_k$) and reflected ($b_k$) power waves:
 
@@ -616,7 +615,7 @@ $$a_k = \frac{V_k + Z_0 I_k}{2\sqrt{Z_0}}, \qquad b_k = \frac{V_k - Z_0 I_k}{2\s
 - **Series impedance $Z_s$ in a $Z_0$ line:**
   $$S_{21} = \frac{2Z_0}{2Z_0 + Z_s}, \qquad S_{11} = \frac{Z_s}{2Z_0 + Z_s}$$
 
-## 7.3 Miller's Theorem & Pole Splitting (`AED L20, L25`)
+## 7.3 Miller's Theorem & Pole Splitting
 
 If an impedance $Z$ bridges two nodes whose voltage ratio is $A_v = V_2 / V_1$:
 
@@ -626,13 +625,13 @@ For a **capacitor** $C_f$ across an inverting amplifier ($A_v = -|A_v|$):
 
 $$C_\text{in,Miller} = C_f(1 + |A_v|), \qquad C_\text{out,Miller} = C_f\!\left(1 + \frac{1}{|A_v|}\right)$$
 
-- **CE/CS bandwidth killer (`AED L20`):** $C_\mu$ (or $C_{gd}$) gets multiplied by $(1 + g_m R_L)$, pulling the input pole down sharply! (Cascode stages in `AED L19, L21` keep the voltage gain at the input transistor near $-1$, killing Miller multiplication.)
-- **Miller compensation caveat (`AED L25`):** Miller's theorem is accurate at DC/midband but *misses* the feedforward path through $C_C$ at high frequency—which creates the **RHP zero** $z_1 = +g_{m2}/C_C$. Adding a series nulling resistor $R_Z$ moves the zero to:
+- **CE/CS bandwidth killer:** $C_\mu$ (or $C_{gd}$) gets multiplied by $(1 + g_m R_L)$, pulling the input pole down sharply! (Cascode stages keep the voltage gain at the input transistor near $-1$, killing Miller multiplication.)
+- **Miller compensation caveat:** Miller's theorem is accurate at DC/midband but *misses* the feedforward path through $C_C$ at high frequency—which creates the **RHP zero** $z_1 = +g_{m2}/C_C$. Adding a series nulling resistor $R_Z$ moves the zero to:
   $$z_1 = \frac{1}{C_C(1/g_{m2} - R_Z)}$$
   - Choose $R_Z = 1/g_{m2}$: pushes zero to $\infty$ (eliminates it).
   - Choose $R_Z > 1/g_{m2}$: moves zero into LHP to cancel the second pole!
 
-## 7.4 Feedback Theory & Impedance Modification (`AED L37`, `EFE L7`)
+## 7.4 Feedback Theory & Impedance Modification (`EFE L7`)
 
 For a negative feedback loop with forward gain $A_{ol}(s)$ and feedback factor $\beta(s)$:
 
@@ -649,14 +648,14 @@ $$T(s) = A_{ol}(s)\beta(s) \quad \text{(loop gain)}, \qquad A_{cl}(s) = \frac{A_
 
 ## 7.5 Stability: Barkhausen, Nyquist, Phase Margin & Gain Margin
 
-- **Barkhausen criterion** (necessary for steady-state oscillation, `AED L38`):
+- **Barkhausen criterion** (necessary for steady-state oscillation):
   $$|T(j\omega_0)| = 1 \quad \text{and} \quad \angle T(j\omega_0) = -180^\circ \text{ (i.e., total positive feedback phase } 0^\circ\text{)}$$
 - **Stability margins** (measured on the loop gain $T(j\omega)$):
   - **Unity-gain frequency $\omega_u$:** where $|T(j\omega_u)| = 1$ ($0\,\text{dB}$).
   - **Phase Margin (PM):** $\text{PM} = 180^\circ + \angle T(j\omega_u)$. (Target $\ge 45^\circ$, ideal $\approx 60^\circ$–$65^\circ$ for crisp step response with ~5% overshoot. At $\text{PM} = 45^\circ$, overshoot $\approx 23\%$.)
   - **Phase-crossover frequency $\omega_{180}$:** where $\angle T(j\omega_{180}) = -180^\circ$.
   - **Gain Margin (GM):** $\text{GM} = -20\log_{10}|T(j\omega_{180})|\ \text{(dB)}$ (target $\ge 6$–$10\,\text{dB}$).
-- **Important `AED` sign convention check (`LESSON18-25.md` L25 errata):**
+- **Sign convention check:**
   When simulating an *open-loop inverting* op-amp in ngspice, the DC phase reads **$180^\circ$** (not $0^\circ$) and rolls down toward $90^\circ \to 0^\circ$ as poles kick in. Therefore:
   - Loop phase $= \text{absolute phase} - 180^\circ$ (e.g., $94.5^\circ - 180^\circ = -85.5^\circ$).
   - **Phase margin $= 94.5^\circ$** (NOT $85.5^\circ$, which is the phase *lag*!).
@@ -665,17 +664,17 @@ $$T(s) = A_{ol}(s)\beta(s) \quad \text{(loop gain)}, \qquad A_{cl}(s) = \frac{A_
 ## 7.6 Measuring Loop Gain in SPICE (Middlebrook / Tian Method)
 
 Simply deleting a wire breaks the DC operating point and removes loading impedance at the break point! Three progressively better methods:
-1. **Large-inductor / large-capacitor break** (`AED L37` quick method): Insert `Lbig = 1G` in series with the feedback path and inject `AC 1` through `Cbig = 1G` to keep DC intact. *Limitation:* still misses finite impedance loading error unless the break node has $Z_\text{in} \gg Z_\text{out}$ (like an op-amp input).
+1. **Large-inductor / large-capacitor break** (quick method): Insert `Lbig = 1G` in series with the feedback path and inject `AC 1` through `Cbig = 1G` to keep DC intact. *Limitation:* still misses finite impedance loading error unless the break node has $Z_\text{in} \gg Z_\text{out}$ (like an op-amp input).
 2. **Middlebrook's method:** Inject both a voltage test source $V_t$ and a current test source $I_t$ at the break point to combine voltage and current return ratios: $1/(1+T) = 1/(1+T_v) + 1/(1+T_i)$ (exact if no reverse transmission).
 3. **Tian's method (recommended for accurate SPICE work):** Fully exact including bidirectional loading/feedforward through the break node (built into LTspice/ngspice recipes).
 
-## 7.7 Noise in Cascaded Two-Ports (Friis Formula, `AED L40, L42`)
+## 7.7 Noise in Cascaded Two-Ports (Friis Formula)
 
 Noise Factor $F = \text{SNR}_\text{in} / \text{SNR}_\text{out} \ge 1$; Noise Figure $\text{NF} = 10\log_{10}(F)$ (dB). For cascaded stages with available power gains $G_k$ (linear) and noise factors $F_k$:
 
 $$F_\text{tot} = F_1 + \frac{F_2 - 1}{G_1} + \frac{F_3 - 1}{G_1 G_2} + \cdots$$
 
-**Why the LNA goes first (`AED L40`):** Stage 1's noise figure $F_1$ adds directly, while high gain $G_1$ suppresses the mixer and IF noise figures! Conversely, a passive front-end loss of $L$ dB (coax/filter/switch) has $G_1 = 1/L$ and $F_1 = L$, adding its full loss directly to the receiver's NF.
+**Why the LNA goes first:** Stage 1's noise figure $F_1$ adds directly, while high gain $G_1$ suppresses the mixer and IF noise figures! Conversely, a passive front-end loss of $L$ dB (coax/filter/switch) has $G_1 = 1/L$ and $F_1 = L$, adding its full loss directly to the receiver's NF.
 
 ---
 
@@ -820,7 +819,7 @@ At high frequency (hundreds of MHz to GHz), lossless assumptions fail:
    $$\alpha_d = \frac{\pi f \sqrt{\varepsilon_\text{eff}}}{c}\tan\delta \propto f$$
    Above ~1–2 GHz on FR-4, **dielectric loss dominates** over copper loss, rounding sharp edges (inter-symbol interference / eye closure).
 
-## 8.8 Termination Strategies & Impedance Matching (`EFE L4, L19`, `AED L40`)
+## 8.8 Termination Strategies & Impedance Matching (`EFE L4, L19`)
 
 | Termination | Placement | Pros | Cons |
 |---|---|---|---|
@@ -833,10 +832,10 @@ At high frequency (hundreds of MHz to GHz), lossless assumptions fail:
 **Bus capacitance effect:** Uniformly distributed capacitive loads $C_L$ spaced closely along a line lower its effective impedance and slow it down:
 $$Z_0' = \frac{Z_0}{\sqrt{1 + C_L / C_\text{line}}}, \qquad t_{pd}' = t_{pd}\sqrt{1 + C_L / C_\text{line}}$$
 
-**Narrowband Impedance Matching (RF / `AED L40`):**
+**Narrowband Impedance Matching (RF):**
 - **L-match** (series + shunt reactance, transforms $R_S \leftrightarrow R_L$ at $\omega_0$): define $Q = \sqrt{\dfrac{R_\text{high}}{R_\text{low}} - 1}$; then $X_\text{series} = Q R_\text{low}$ and $X_\text{shunt} = R_\text{high}/Q$ (opposite signs: one $L$, one $C$).
 - **$\pi$ / T-match:** adds a 3rd reactive element to independently choose loaded $Q$ (bandwidth).
-- **Inductive emitter/source degeneration (`AED L40`):** For a BJT/MOSFET LNA with input capacitance $C_\pi$ (or $C_{gs}$) and emitter/source inductor $L_E$:
+- **Inductive emitter/source degeneration:** For a BJT/MOSFET LNA with input capacitance $C_\pi$ (or $C_{gs}$) and emitter/source inductor $L_E$:
   $$Z_\text{in}(j\omega) = j\omega(L_E + L_B) + \frac{1}{j\omega C_\pi} + \underbrace{\frac{g_m L_E}{C_\pi}}_{\text{noiseless real } 50\,\Omega!}$$
   Generates a **purely real $50\,\Omega$ input impedance without adding a noisy physical resistor** (set $L_E \approx 50\,C_\pi / g_m$, then tune out the reactance with series $L_B$).
 
@@ -950,8 +949,8 @@ $$i_\text{CM} = C_b \frac{dV_\text{CM}}{dt}$$
 2. **Applying superposition to power** — add voltages/currents first, then square.
 3. **Confusing `1m` with `1Meg` in ngspice** — `1m` is 0.001 Ω; always write `1Meg` for $10^6$.
 4. **Assuming inverting amp bandwidth = $\text{UGF}/|A_v|$** — it's $\text{UGF}/\text{Noise Gain} = \text{UGF}/(1+R_f/R_g)$.
-5. **Confusing phase lag with phase margin** (`AED L25`) — if open-loop inverting phase is $94.5^\circ$ at UGF, PM is $94.5^\circ$ (lag is $85.5^\circ$).
-6. **Ignoring RHP zero phase lag** (`AED L25`, `EFE L13`) — magnitude rises $+20\,\text{dB/dec}$ while phase *drops* $-90^\circ$.
+5. **Confusing phase lag with phase margin** — if open-loop inverting phase is $94.5^\circ$ at UGF, PM is $94.5^\circ$ (lag is $85.5^\circ$).
+6. **Ignoring RHP zero phase lag** (`EFE L13`) — magnitude rises $+20\,\text{dB/dec}$ while phase *drops* $-90^\circ$.
 7. **Forgetting MLCC DC bias derating & loop inductance** — a "10 µF" cap can act like 4 µF at 5 V and an inductor above 5 MHz.
 8. **Designing PCB lines by clock frequency instead of edge rate** — a 10 MHz SPI clock with 500 ps edges *needs* transmission-line care!
 9. **Running FFT on non-uniform ngspice transient data** — always resample uniformly before `rfft`.
@@ -973,7 +972,7 @@ $$i_\text{CM} = C_b \frac{dV_\text{CM}}{dt}$$
 
 ## 10.4 Diagnostic Self-Check Problems (with Answers)
 
-Test yourself before diving into `AED` or `EFE`:
+Test yourself before diving into `EFE`:
 
 1. **Thévenin with dependent source:** A transistor has $g_m = 50\,\text{mS}$, $r_o = 20\,\text{k}\Omega$, and emitter/source resistor $R_S = 1\,\text{k}\Omega$ (ignore $I_B$). Find $R_\text{out}$ at the collector/drain.
 2. **ADC settling:** A 12-bit SAR ADC samples a source of $R_\text{th} = 10\,\text{k}\Omega$ through a $C_s = 12\,\text{pF}$ sampling cap. What minimum acquisition time gives $\le \frac{1}{2}\text{LSB}$ settling error?
@@ -1002,7 +1001,7 @@ Test yourself before diving into `AED` or `EFE`:
 
 # Part XI — Worked Sample Numericals & Practice Exercises (No Simulation)
 
-All problems below are designed to be solved purely with paper, pencil, and a scientific calculator—no SPICE required. Every numerical maps directly to a concept in Parts I–IX and the `AED`/`EFE` courses.
+All problems below are designed to be solved purely with paper, pencil, and a scientific calculator—no SPICE required. Every numerical maps directly to a concept in Parts I–IX and the `EFE` course.
 
 ---
 
@@ -1053,7 +1052,7 @@ A $6\,\text{V}$ source feeds node $x$ through $2\,\Omega$. A $4\,\Omega$ resisto
 - $v(100\,\mu\text{s}) = 5 e^{-0.1/1.0} = 5(0.9048) = \mathbf{4.524\,\text{V}}$.
 - Droop $= 5 - 4.524 = \mathbf{0.476\,\text{V}}$ (**9.52%**; linear rule of thumb $T_p/\tau = 10\%$).
 
-**(b) Series RLC step (`AED L3–L4`):** $R = 10\,\Omega$, $L = 1\,\text{mH}$, $C = 1\,\mu\text{F}$, $1\,\text{V}$ step, output across $C$. Compute $f_0$, $\zeta$, $Q$, $f_d$, overshoot %, peak time $t_p$, and 2% settling time $t_s$.
+**(b) Series RLC step:** $R = 10\,\Omega$, $L = 1\,\text{mH}$, $C = 1\,\mu\text{F}$, $1\,\text{V}$ step, output across $C$. Compute $f_0$, $\zeta$, $Q$, $f_d$, overshoot %, peak time $t_p$, and 2% settling time $t_s$.
 
 - $\omega_0 = \dfrac{1}{\sqrt{10^{-3}\cdot 10^{-6}}} = 31{,}623\,\text{rad/s} \implies f_0 = \mathbf{5.033\,\text{kHz}}$.
 - $\alpha = \dfrac{R}{2L} = \dfrac{10}{2\times 10^{-3}} = 5000\,\text{Np/s}$.
@@ -1064,7 +1063,7 @@ A $6\,\text{V}$ source feeds node $x$ through $2\,\Omega$. A $4\,\Omega$ resisto
 
 ---
 
-### WN4 — Open-Circuit Time Constants (OCT) Bandwidth Estimate *(Part III / `AED L20`)*
+### WN4 — Open-Circuit Time Constants (OCT) Bandwidth Estimate *(Part III)*
 
 A common-emitter stage has $R_\text{sig} = 1\,\text{k}\Omega$, $r_\pi = 2.6\,\text{k}\Omega$, $g_m = 38.5\,\text{mS}$, $R_L = 2\,\text{k}\Omega$ ($r_o = \infty$), $C_\pi = 2\,\text{pF}$, and $C_\mu = 0.5\,\text{pF}$. Estimate $f_H$ and identify the dominant capacitor.
 
@@ -1148,7 +1147,7 @@ A common-emitter stage has $R_\text{sig} = 1\,\text{k}\Omega$, $r_\pi = 2.6\,\te
 
 ### WN9 — Sallen–Key Butterworth Filter & Coupled Inductors *(Part VI)*
 
-**(a) Sallen–Key LP design (`AED L33`):** Design a $1\,\text{kHz}$ equal-component Butterworth low-pass using $C = 10\,\text{nF}$ and $R_g = 10\,\text{k}\Omega$.
+**(a) Sallen–Key LP design:** Design a $1\,\text{kHz}$ equal-component Butterworth low-pass using $C = 10\,\text{nF}$ and $R_g = 10\,\text{k}\Omega$.
 
 - $R = \dfrac{1}{2\pi f_0 C} = \dfrac{1}{2\pi(1000)(10^{-8})} = \mathbf{15.92\,\text{k}\Omega}$ (nearest 1%: $15.8\,\text{k}\Omega$ or $16.0\,\text{k}\Omega$).
 - For Butterworth ($Q = 0.7071$): $K = 3 - \dfrac{1}{0.7071} = \mathbf{1.586}$.
@@ -1204,7 +1203,7 @@ With $R_L = 50\,\Omega$ ($I_\text{out} = V_2/50$), $V_1 = A V_2 + B(V_2/50) = (2
 
 ### WN12 — L-Match, Even/Odd Modes, NEXT & Barrier $dV/dt$ *(Parts VIII–IX)*
 
-1. **L-match (`AED L40`):** Match $R_\text{low} = 50\,\Omega$ to $R_\text{high} = 200\,\Omega$ at $100\,\text{MHz}$ using series $L$ (on the $50\,\Omega$ side) and shunt $C$ (on the $200\,\Omega$ side).
+1. **L-match:** Match $R_\text{low} = 50\,\Omega$ to $R_\text{high} = 200\,\Omega$ at $100\,\text{MHz}$ using series $L$ (on the $50\,\Omega$ side) and shunt $C$ (on the $200\,\Omega$ side).
    - $Q = \sqrt{200/50 - 1} = \sqrt{3} = \mathbf{1.732}$.
    - $X_s = Q R_\text{low} = 86.60\,\Omega \implies L = \dfrac{86.60}{2\pi\cdot 10^8} = \mathbf{137.8\,\text{nH}}$.
    - $X_p = R_\text{high}/Q = 115.47\,\Omega \implies C = \dfrac{1}{2\pi\cdot 10^8\cdot 115.47} = \mathbf{13.78\,\text{pF}}$.
@@ -1330,4 +1329,4 @@ Solve on paper before checking the answer key below. **`E1`–`E20`** build core
 
 ---
 
-*Primary textbooks referenced across `AED` and `EFE`: Razavi, Fundamentals of Microelectronics & RF Microelectronics; Sedra & Smith, Microelectronic Circuits; Hajimiri, EE 44 Circuits & Systems; Johnson & Graham, High-Speed Digital Design; Bogatin, Signal and Power Integrity — Simplified; Pozar, Microwave Engineering.*
+*Primary textbooks referenced across `EFE`: Razavi, Fundamentals of Microelectronics & RF Microelectronics; Sedra & Smith, Microelectronic Circuits; Hajimiri, EE 44 Circuits & Systems; Johnson & Graham, High-Speed Digital Design; Bogatin, Signal and Power Integrity — Simplified; Pozar, Microwave Engineering.*
