@@ -17,6 +17,19 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 This folder is the new embedded/PCB course. The target is an embedded hardware engineer who can design, lay out, bring up, and debug a mixed-signal MCU board with protected I/O, sensors, communications, and a motor or power stage—not an analog IC designer. The old analog slow-burn files remain in the sibling `../analog_electronics_design/` folder for reference; they are not the main path.
 
+## Prerequisites
+
+- **Just reading / browsing (`index.html`, `lessons/`, `figures/`, `graphs/`):** No extra tools required — open in any browser or Markdown viewer.
+- **Running simulations (`embedded_sim/`, `netlist/`):** `ngspice` (validated with ngspice 36 at 27 °C).
+- **Regenerating oscilloscope plots (`graphs/generate_scope_graphs.py`):** Python 3, `numpy`, `matplotlib`, and `ngspice` (see `graphs/README.md` for manual single-graph steps too).
+- **Editing / re-rendering `.asc` schematics (optional):** `aiSPICE` or `LTspice` (see `schematics/SCHEMATIC_CONVERSION.md`).
+
+Example install on Debian/Ubuntu:
+
+```bash
+sudo apt install ngspice python3-numpy python3-matplotlib
+```
+
 ## Files
 
 | File                                  | What it is                                                                                                                                                                                                                                       |
@@ -69,19 +82,6 @@ This folder is the new embedded/PCB course. The target is an embedded hardware e
 | `figures/`                            | 88 rendered schematic PNGs (Lessons 1–35), with `figures/README.md`.                                                                                                                                                                             |
 | `graphs/`                             | 146 dark oscilloscope plots (143 waveform PNGs + 3 operating-point bar charts) from 145 of the 146 `embedded_sim/` benches that emit `wrdata` (`lesson02_rc.cir` emits two plots; `lesson16_bridge_zero.cir` has no `wrdata`), with `graphs/generate_scope_graphs.py` and `graphs/README.md`.                                                                    |
 | `schematics/`                         | 88 editable aiSPICE `.asc` circuit sources corresponding to the rendered schematic PNGs, with `schematics/README.md` and `schematics/SCHEMATIC_CONVERSION.md`.                                                                                   |
-
-## Prerequisites
-
-- **Just reading / browsing (`index.html`, `lessons/`, `figures/`, `graphs/`):** No extra tools required — open in any browser or Markdown viewer.
-- **Running simulations (`embedded_sim/`, `netlist/`):** `ngspice` (validated with ngspice 36 at 27 °C).
-- **Regenerating oscilloscope plots (`graphs/generate_scope_graphs.py`):** Python 3, `numpy`, `matplotlib`, and `ngspice` (see `graphs/README.md` for manual single-graph steps too).
-- **Editing / re-rendering `.asc` schematics (optional):** `aiSPICE` or `LTspice` (see `schematics/SCHEMATIC_CONVERSION.md`).
-
-Example install on Debian/Ubuntu:
-
-```bash
-sudo apt install ngspice python3-numpy python3-matplotlib
-```
 
 ## Run the simulations
 
