@@ -16,7 +16,7 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-All netlists are written for **ngspice 36** and use the lesson or reference-track models described in the text. Run from this directory so the `wrdata` files land here. Lessons 21–35 are full seven-part lessons; their benches and expected values are below, and the compact reference-track benches remain at the end.
+All netlists are written for **ngspice 36** and use the lesson or reference-track models described in the text. Run from this directory so the `wrdata` files land here. `ngspice -b` writes `.txt` files only for decks with a `wrdata` line; it does not create a `.log` automatically. Redirect stdout/stderr when you want a log, for example `ngspice -b lesson01_led.cir > lesson01_led.log 2>&1`. Batch-mode exit code 1 is normal for `.control` decks; inspect the terminal output (or redirected `.log`) and the `.txt` data. Lessons 21–35 are full seven-part lessons; their benches and expected values are below, and the compact reference-track benches remain at the end.
 
 ## Lesson 1
 
@@ -27,8 +27,8 @@ ngspice -b lesson01_divider.cir
 
 Expected:
 
-- `lesson01_led.log`: LED voltage about 1.938 V, source current about −6.19 mA.
-- `lesson01_divider.log`: `out ≈ 3.17393 V` with the 3.3 MΩ leakage resistor.
+- Operating point printed by `lesson01_led.cir` (`lesson01_led_dc.txt` holds the DC sweep): LED voltage about 1.938 V, source current about −6.19 mA.
+- Operating point printed by `lesson01_divider.cir` (`lesson01_divider_dc.txt` holds the DC sweep): `out ≈ 3.17393 V` with the 3.3 MΩ leakage resistor.
 
 ## Lesson 2
 
@@ -311,7 +311,7 @@ ngspice -b lesson16_antialias_rc.cir
 Expected:
 
 - Bridge at $\Delta R=0.7\,\Omega$: 2.4975 mV differential, 0.4995 V at gain 200.
-- Zero-strain bridge: 0 V.
+- Zero-strain bridge: 0 V (`lesson16_bridge_zero.cir` has no `wrdata`; it prints `v(l)`, `v(r)`, and `v(out)` at the operating point and produces no `.txt` data file).
 - 2nd-order Butterworth: +1.01 dB at 1 kHz, −35.98 dB at 10 kHz, −47.98 dB at 20 kHz, −63.98 dB at 50 kHz.
 - 1st-order RC: −3.01 dB at 1 kHz, −20.03 dB at 10 kHz, −26.00 dB at 20 kHz, −33.99 dB at 50 kHz.
 
@@ -618,7 +618,7 @@ Expected:
 
 ## Reference track 21–33
 
-These benches support `../lessons/EMBEDDED_REFERENCE_21-33.md` (notes for 21–26 and 29–31). They use the same conventions: run from this directory, read the `.log`, and compare the data file. The models are teaching models, not vendor models.
+These benches support `../lessons/EMBEDDED_REFERENCE_21-33.md` (notes for 21–26 and 29–31). They use the same conventions: run from this directory, inspect the operating-point printout or a redirected `.log`, and compare the data file. The models are teaching models, not vendor models.
 
 | Bench | What it shows | Expected |
 |---|---|---|
@@ -628,8 +628,8 @@ These benches support `../lessons/EMBEDDED_REFERENCE_21-33.md` (notes for 21–2
 | `ref21_isolated_supply.cir` | Isolated module droop and post-regulator | Raw module 4.6303 V at 0.185 A and 4.2600 V at 0.37 A; LDO 3.29661 V and 3.29261 V; ripple 0.46 mV and 0 V |
 | `ref22_deadtime.cir` | Shoot-through with no dead time | 26.48 A first-edge peak, 73.72 A later peak (full waveform extrema; earlier 10.77/67.59 A were sampled points) |
 | `ref22_deadtime_300n.cir` | 300 ns dead time removes the shoot-through | 0.594 A first edge, 1.463 A later LC peak |
-| `ref24_shunt_95.cir` | Low-side shunt window at high duty | D=0.95: 2.203 µs low-side on-time, 22.639 V phase mean, 1.0 mV shunt valley |
-| `ref24_shunt_10.cir` | Low-side shunt window at low duty | D=0.10: 44.703 µs low-side on-time, 2.252 V phase mean, 0.1 mV shunt valley |
+| `ref24_shunt_95.cir` | Low-side shunt window at high duty | D=0.95: 2.200 µs low-side on-time, 22.641 V phase mean, 1.0 mV shunt valley |
+| `ref24_shunt_10.cir` | Low-side shunt window at low duty | D=0.10: 44.7 µs low-side on-time, 2.252 V phase mean, 0.1 mV shunt valley |
 | `ref29_trip.cir` | Comparator trip and RC blanking | Direct comparator: false trip at 10.005 µs from noise, real trip at 10.545 µs; 1 µs RC trip at 11.095 µs; filter noise peak 0.678 V, amplifier peak 1.5 V |
 | `ref30_rs485_bias.cir` | RS-485 bias versus termination | 680 Ω: 0.4017 V with one termination, 0.2103 V with two; 390 Ω: 0.6609 V with one, 0.3555 V with two |
 | `ref31_can_2term.cir` | Matched CAN termination at both ends | Far-end peak 1.162 V; 1.000 V at 80 ns |
@@ -641,7 +641,7 @@ These benches support `../lessons/EMBEDDED_REFERENCE_21-33.md` (notes for 21–2
 - `ref24_shunt_95.cir` and `ref24_shunt_10.cir` use the PWL carrier `PWL(0 0 25u 1 50u 0 75u 1 100u 0)`, not a `PULSE` sawtooth. A 25 µs/25 µs `PULSE` is a sawtooth, not a triangle; it moves the low-side window and the phase average. If you change the carrier, re-run both decks and update both the reference note and this table. They match the lesson24 decks except for the `wrdata` filename.
 - `ref29_trip.cir` uses a 10 mΩ shunt with gain 10 as a 0.1 V/A equivalent. The reference note uses a 5 mΩ shunt with an INA240A1 gain of 20 for the same 0.1 V/A. The bench demonstrates the mechanism; it is not a vendor model.
 - `ref21_leakage*.cir` are AC sweeps; `i(Cname)` can fail in AC plots, so use the series-sense convention already in the deck if you extend it.
-- Batch-mode exit code 1 is normal for `.control` decks. Inspect the log and the `.txt` data, not the exit code.
+- Batch-mode exit code 1 is normal for `.control` decks. Inspect the terminal output (or redirected `.log`) and the `.txt` data, not the exit code.
 
 ## Column layouts
 
@@ -660,7 +660,7 @@ ngspice 36 does not support `i(Iload)` for a current source or `i(Sswitch)` insi
 ## Notes
 
 - The netlists use simplified lesson models, not vendor models. Do not mix a hand calculation from one model with a simulation from another.
-- The `.log` files contain the operating-point printouts and any ngspice warnings. A warning about a singular matrix at DC is normal for an AC current-source crystal bench; if the AC sweep still produces data, the bench is valid.
+- The operating-point printouts and any ngspice warnings go to stdout/stderr; redirect them to a `.log` file if you want to keep them. A warning about a singular matrix at DC is normal for an AC current-source crystal bench; if the AC sweep still produces data, the bench is valid.
 - The reference values are checkpoints, not a substitute for your own run. If a number differs by a few percent, check the model, the units, and the `wrdata` column layout before blaming the circuit.
 - Lesson 10's ESD source is an ideal current ramp. It demonstrates the $L\,di/dt$ scaling and the TVS loop-inductance problem; it does not certify IEC immunity.
 - Lesson 11's current sign is negative when current flows into the source; use the magnitude and state the convention.
@@ -673,4 +673,4 @@ ngspice 36 does not support `i(Iload)` for a current source or `i(Sswitch)` insi
 - Lesson 18's gate-edge data files are large (about 5–12 MB). Use a fixed 0.1 ns step and extract the 10–90% times in Python.
 - Lesson 19's I²C rise time is 30–70%, not 10–90%. The SPI bench uses a lossless 50 Ω line with a 2 ns delay.
 - Lesson 20's switching-current mean must be time-weighted. Use `np.trapz` or a uniform resample; the edge breakpoints bias a simple `mean()`.
-- Lesson 35's five benches are behavioral teaching models: an ideal-diode OR with 40 mΩ switches (not a TPS2116 vendor model), an ideal USB-C source/branch, the Lesson 12 PNP LDO (not an AP2112K), ideal open-drain I²C drivers, and an ideal bounce switch. Use them for scale and failure modes, then measure the real parts. Batch-mode exit code 1 is normal for `.control` decks; inspect the `.log` and `.txt`.
+- Lesson 35's five benches are behavioral teaching models: an ideal-diode OR with 40 mΩ switches (not a TPS2116 vendor model), an ideal USB-C source/branch, the Lesson 12 PNP LDO (not an AP2112K), ideal open-drain I²C drivers, and an ideal bounce switch. Use them for scale and failure modes, then measure the real parts. Batch-mode exit code 1 is normal for `.control` decks; inspect the terminal output (or redirected `.log`) and the `.txt` data.

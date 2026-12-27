@@ -15,13 +15,13 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-This folder is the new embedded/PCB course. The target is an embedded hardware engineer who can design, lay out, bring up, and debug a mixed-signal MCU board with protected I/O, sensors, communications, and a motor or power stage—not an analog IC designer. The old analog slow-burn files remain in the parent folder for reference; they are not the main path.
+This folder is the new embedded/PCB course. The target is an embedded hardware engineer who can design, lay out, bring up, and debug a mixed-signal MCU board with protected I/O, sensors, communications, and a motor or power stage—not an analog IC designer. The old analog slow-burn files remain in the sibling `../analog_electronics_design/` folder for reference; they are not the main path.
 
 ## Files
 
 | File                                  | What it is                                                                                                                                                                                                                                       |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `index.html`                          | Standalone interactive circuit & simulation atlas webpage (35-lesson filterable index, 88 schematic plates with lightbox, checkpoints, Path A/B overview, and local links).                                                                      |
+| `index.html`                          | Standalone interactive circuit & simulation atlas webpage (35-lesson searchable/filterable index, 88 schematic plates with lightbox, checkpoints, Path A/B overview, and local links). Keyword search spans all lessons and clears stale track/path filters; track and path filters can then narrow the results.                                       |
 | `lessons/EMBEDDED_PLAN.md`            | Full course map through Lesson 35, plus the PCB playbook, safety rules, learning guide, §12 circuit-intuition training manual (with companion analog-course references), the Path A/Path B split, and the nine-lesson firmware/integration path. |
 | `lessons/EMBEDDED_LESSON1.md`         | The analog reality of a digital pin: Ohm's law, dividers, Thevenin, logic margins, LED and ADC examples.                                                                                                                                         |
 | `lessons/EMBEDDED_LESSON2.md`         | R, L, C, impedance, RC/RL, rise time, bandwidth, decoupling, ESL.                                                                                                                                                                                |
@@ -64,17 +64,17 @@ This folder is the new embedded/PCB course. The target is an embedded hardware e
 | `lessons/EMBEDDED_AUDIT.md`           | Lessons 1–20 practicality and sourcing audit: lifecycle status, Asia sources, substitutes, do-not-substitute table, counterfeit checks, and budget validation. Does not replace `netlist/BOM.md`.                                                |
 | `schematics/SCHEMATIC_CONVERSION.md`  | aiSPICE netlist-to-schematic-to-PNG conversion procedure and roundtrip verification notes.                                                                                                                                                       |
 | `lessons/NETWORK_AND_LINES_THEORY.md` | Network and transmission-line prerequisite reference.                                                                                                                                                                                            |
-| `embedded_sim/`                       | 146 validated ngspice netlists total: Lessons 1–35 plus the twelve reference-track benches. Each `.cir` writes data files and a `.log`; expected values are in `embedded_sim/README.md`.                                                         |
+| `embedded_sim/`                       | 146 validated ngspice netlists total: Lessons 1–35 plus the twelve reference-track benches. 145 emit `wrdata` `.txt` files (`lesson16_bridge_zero.cir` prints its operating point only); redirect stdout/stderr as in the loop below to save `.log` files. Expected values are in `embedded_sim/README.md`.                                                                         |
 | `netlist/`                            | 80 standalone `.cir` files extracted from the lesson netlist blocks, with `netlist/README.md` and `netlist/BOM.md`.                                                                                                                              |
 | `figures/`                            | 88 rendered schematic PNGs (Lessons 1–35), with `figures/README.md`.                                                                                                                                                                             |
-| `graphs/`                             | 146 dark oscilloscope waveform PNGs covering all simulation decks (Lessons 1–35 + 12 reference-track decks), with `graphs/generate_scope_graphs.py` and `graphs/README.md`.                                                                    |
+| `graphs/`                             | 146 dark oscilloscope plots (143 waveform PNGs + 3 operating-point bar charts) from 145 of the 146 `embedded_sim/` benches that emit `wrdata` (`lesson02_rc.cir` emits two plots; `lesson16_bridge_zero.cir` has no `wrdata`), with `graphs/generate_scope_graphs.py` and `graphs/README.md`.                                                                    |
 | `schematics/`                         | 88 editable aiSPICE `.asc` circuit sources corresponding to the rendered schematic PNGs, with `schematics/README.md` and `schematics/SCHEMATIC_CONVERSION.md`.                                                                                   |
 
 ## Prerequisites
 
 - **Just reading / browsing (`index.html`, `lessons/`, `figures/`, `graphs/`):** No extra tools required — open in any browser or Markdown viewer.
 - **Running simulations (`embedded_sim/`, `netlist/`):** `ngspice` (validated with ngspice 36 at 27 °C).
-- **Regenerating waveform graphs (`graphs/generate_scope_graphs.py`):** Python 3, `numpy`, `matplotlib`, and `ngspice` (see `graphs/README.md` for manual single-graph steps too).
+- **Regenerating oscilloscope plots (`graphs/generate_scope_graphs.py`):** Python 3, `numpy`, `matplotlib`, and `ngspice` (see `graphs/README.md` for manual single-graph steps too).
 - **Editing / re-rendering `.asc` schematics (optional):** `aiSPICE` or `LTspice` (see `schematics/SCHEMATIC_CONVERSION.md`).
 
 Example install on Debian/Ubuntu:
@@ -138,7 +138,7 @@ ngspice -b lesson35_oled_i2c.cir
 ngspice -b lesson35_encoder_debounce.cir
 ```
 
-Lessons 21–26 also include variant benches (`lesson21_cmti_*.cir`, `lesson21_leakage*.cir`, `lesson21_isolator_*.cir`, `lesson22_bootstrap.cir`, `lesson23_brake.cir`, `lesson23_coast.cir`, `lesson24_shunt_10.cir`, `lesson25_current_rise.cir`, `lesson26_encoder_open.cir`). Lessons 27–34 list all their benches above, including variants (hot loop with 2 nH vs 20 nH bus, precharge vs direct inrush, desat vs trip, 2-term vs 1-term CAN termination, 0.5 pF vs 10 pF USB ESD, choke vs plain Bob Smith, 5 nH vs 50 nH pigtail, DC link vs trip chain). Lesson 35 adds the five capstone benches above (power ORing, USB-C/D+, LDO/PTC, OLED I²C, encoder/button RC). Commands and expected values for every bench are in `embedded_sim/README.md`.
+Lessons 21–26 also include variant benches (`lesson21_cmti_*.cir`, `lesson21_leakage*.cir`, `lesson21_isolator_*.cir`, `lesson21_isolated_supply.cir`, `lesson21_flyback_ripple.cir`, `lesson22_bootstrap.cir`, `lesson22_deadtime.cir`, `lesson23_brake.cir`, `lesson23_coast.cir`, `lesson24_shunt_10.cir`, `lesson25_current_rise.cir`, `lesson26_encoder_open.cir`). Lessons 27–34 list all their benches above, including variants (hot loop with 2 nH vs 20 nH bus, precharge vs direct inrush, desat vs trip, 2-term vs 1-term CAN termination, 0.5 pF vs 10 pF USB ESD, choke vs plain Bob Smith, 5 nH vs 50 nH pigtail, DC link vs trip chain). Lesson 35 adds the five capstone benches above (power ORing, USB-C/D+, LDO/PTC, OLED I²C, encoder/button RC). Commands and expected values for every bench are in `embedded_sim/README.md`.
 
 Or run every netlist:
 
@@ -258,7 +258,7 @@ The reference-track benches use the same convention; their expected values are i
 
 ## Current status
 
-Lessons 1–35 are written and their netlists are validated with ngspice 36 at 27 °C. Lessons 1–20 complete the embedded board core (Block 2). Lessons 21–35 are full seven-part lessons covering isolation, gate drive, brushed DC, BLDC/PMSM, steppers, position feedback, power-stage layout, precharge/braking, trip logic, UART/RS-485/Modbus, CAN/CAN FD, USB/Ethernet/connectors, system integration, the isolated motor-drive capstone, and the USB-C STM32F411CEU6 handheld-controller capstone, each with working benches, rendered diagrams, editable schematics, and netlist copies. The compact reference notes in `lessons/EMBEDDED_REFERENCE_21-33.md` remain available as summaries.
+Lessons 1–35 are written and their netlists are validated with ngspice 36 at 27 °C. Lessons 1–20 complete the embedded board core (Block 2). Lessons 21–35 are full seven-part lessons covering isolation, gate drive, brushed DC, BLDC/PMSM, steppers, position feedback, power-stage layout, precharge/braking, trip logic, UART/RS-485/Modbus, CAN/CAN FD, USB/Ethernet/connectors, system integration, the isolated motor-drive capstone, and the USB-C STM32F411CEU6 handheld-controller capstone, each with working benches, rendered diagrams, editable schematics, and extracted netlist snapshots (`netlist/README.md` notes the nine extracted snapshots that differ from the canonical `embedded_sim/` decks). The compact reference notes in `lessons/EMBEDDED_REFERENCE_21-33.md` remain available as summaries.
 
 The delivered lesson batches in `lessons/EMBEDDED_PLAN.md` are:
 
@@ -282,9 +282,9 @@ Choose A for “make the firmware work on this board”; choose B for “design 
 
 ## Reference track 21–33
 
-Path A keeps Lessons 1–20 as the full seven-part core. `lessons/EMBEDDED_REFERENCE_21-33.md` holds the nine compact reference notes for **21, 22, 23, 24, 25, 26, 29, 30, 31**; the filename and track label are retained from the original Plan. Every lesson **21–35** also has a full seven-part lesson (`lessons/EMBEDDED_LESSON21.md`–`lessons/EMBEDDED_LESSON35.md`) with worked benches, rendered diagrams, editable schematics, and netlist copies. The closing section of `lessons/EMBEDDED_REFERENCE_21-33.md` explains when to use the full lesson instead of a note.
+Path A keeps Lessons 1–20 as the full seven-part core. `lessons/EMBEDDED_REFERENCE_21-33.md` holds the nine compact reference notes for **21, 22, 23, 24, 25, 26, 29, 30, 31**; the filename and track label are retained from the original Plan. Every lesson **21–35** also has a full seven-part lesson (`lessons/EMBEDDED_LESSON21.md`–`lessons/EMBEDDED_LESSON35.md`) with worked benches, rendered diagrams, editable schematics, and extracted netlist snapshots. The closing section of `lessons/EMBEDDED_REFERENCE_21-33.md` explains when to use the full lesson instead of a note.
 
-The reference track's twelve mechanism decks in six topic areas are in `embedded_sim/`: isolation (4), dead time (2), shunt window (2), trip blanking (1), RS-485 bias (1), and CAN termination (2). Full Lessons 21–35 add 48 validated lesson benches (25 for 21–26 and 23 for 27–35) with `.log`/`.txt` outputs. The values are checkpoints, not production guarantees.
+The reference track's twelve mechanism decks in six topic areas are in `embedded_sim/`: isolation (4), dead time (2), shunt window (2), trip blanking (1), RS-485 bias (1), and CAN termination (2). Full Lessons 21–35 add 48 validated lesson benches (25 for 21–26 and 23 for 27–35) that emit `.txt` data via `wrdata`; redirect stdout/stderr to save `.log` files. The values are checkpoints, not production guarantees.
 
 The 1–20 practicality and sourcing audit is in `lessons/EMBEDDED_AUDIT.md`; it does not replace `netlist/BOM.md`.
 

@@ -24,7 +24,7 @@ Extracted ngspice netlists from the embedded electronics lesson Markdown files.
 
 ## Contents
 
-80 complete, standalone ngspice netlists covering:
+80 standalone ngspice netlists covering:
 
 - **Lesson 1**: GPIO LED drive, 12 V divider with ADC leakage
 - **Lesson 2**: RC step/AC response, decoupling loop with ESL
@@ -91,10 +91,18 @@ for f in *.cir; do
 done
 ```
 
+`ngspice -b` does not create a `.log` file automatically; the loop's `> ... 2>&1` redirection creates it. Batch-mode exit code 1 is normal for `.control` decks; inspect the log (and the `.txt` output when the deck has a `wrdata` line).
+
 ## Notes
 
-- All 80 netlists were extracted from complete ```ngspice``` fenced blocks in the lesson Markdown files and match the corresponding `embedded_sim/` benches.
-- Each netlist includes `.control` blocks with analysis commands (`.op`, `.tran`, `.ac`, `.dc`) and `wrdata` directives.
+- All 80 netlists were extracted from complete ```ngspice``` fenced blocks in the lesson Markdown files. 71 are byte-identical to their `embedded_sim/` counterparts; 9 differ:
+  - **Comment-only formatting (4):** Lessons 11, 14, 16, and 17.
+  - **Lesson 12 PNP LDO:** the `netlist/` copy uses the lesson's placeholder `.model 2N3906 PNP(...)`, while `embedded_sim/lesson12_ldo_dc.cir` has the complete 2N3906 model.
+  - **Lesson 13 boost:** the `netlist/` copy has a `DFW` diode with `Cjo=100p` and lacks the `Rdamp`/`Cdamp` damping network present in `embedded_sim/lesson13_boost.cir`.
+  - **Lesson 18 gate:** the `netlist/` copy uses `tran 20n 2.5m`; `embedded_sim/lesson18_gate.cir` uses `tran 50n 4m`.
+  - **Lesson 1 divider and Lesson 3 trace (2):** the `netlist/` copies omit the `dc` sweep and `wrdata` line present in `embedded_sim/lesson01_divider.cir` and `embedded_sim/lesson03_trace.cir`, so they only print the operating point.
+- The canonical simulation decks and reference checkpoints are the `embedded_sim/` versions; `netlist/` is the extracted lesson-Markdown snapshot.
+- Each netlist includes a `.control ... .endc` block with at least one analysis command (`op`, `tran`, `ac`, or `dc`, written without a leading dot). 78 of the 80 files have a `wrdata` directive (producing 79 output files total); the Lesson 1 divider and Lesson 3 trace netlists have none.
 - Netlists with behavioral sources (`B1`, `B2`, etc.) require ngspice with behavioral source support.
 - Across Lessons 1–35 there are 88 rendered schematic PNGs in `../figures/` and 88 editable aiSPICE `.asc` sources in `../schematics/`; the `.asc` files passed element-level netlist roundtrip checks against their source decks.
 

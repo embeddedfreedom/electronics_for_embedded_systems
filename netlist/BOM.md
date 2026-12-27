@@ -190,7 +190,7 @@ Do not buy these for the nine-lesson path:
 - SMPS design parts: power inductors, Schottky diodes, low-ESR capacitor sets, XL4015.
 - Precision parts: REF3033, 0.1% resistors, 10 mΩ shunts, low-drift references.
 - 4-layer PCBs, controlled-impedance test boards, EMC chamber time.
-- The full 35-lesson BOM, including both capstone boards.
+- Parts for the full 35-lesson track, including both capstone boards.
 
 If a project later needs one of these, buy it then. The lessons and modules are still available.
 
@@ -277,6 +277,8 @@ Buy two or three spares of any critical IC or module. A fake part can waste a we
 | Wave 2 — integration board | $30 | $60 |
 | Shipping, customs, spares | 20–40% | 20–40% |
 | **Total** | **$100** | **$170** |
+
+The **Total** ($100–$170) is the parts subtotal for Wave 1 + Wave 2; it does not add the 20–40% shipping/customs/spares row. Plan on about $120–$240 landed.
 
 This excludes the lab you already own. It also excludes the later specialization parts.
 

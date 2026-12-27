@@ -17,10 +17,10 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
 **Prepared:** 2026-12-08
-**Scope:** the parts, modules, and instruments needed to build Lessons 1–20 of the embedded track, plus the firmware-boundary kit in `BOM.md`.
+**Scope:** the parts, modules, and instruments needed to build Lessons 1–20 of the embedded track, plus the firmware-boundary kit in `netlist/BOM.md`.
 **Status:** a learning-kit sourcing audit, not a production qualification.
 
-This file is deliberately separate from `BOM.md`. The BOM is the buying guide for the nine-lesson firmware path (1, 2, 3, 6, 11, 12, 14, 19, 20). This audit covers all twenty lessons, flags lifecycle and counterfeit risk, and records what must not be substituted. Do not rewrite the BOM from this file; if a BOM revision is wanted later, do it as a separate change.
+This file is deliberately separate from `netlist/BOM.md`. The BOM is the buying guide for the nine-lesson firmware path (1, 2, 3, 6, 11, 12, 14, 19, 20). This audit covers all twenty lessons, flags lifecycle and counterfeit risk, and records what must not be substituted. Do not rewrite the BOM from this file; if a BOM revision is wanted later, do it as a separate change.
 
 ---
 
@@ -28,9 +28,9 @@ This file is deliberately separate from `BOM.md`. The BOM is the buying guide fo
 
 ### 1.1 What was audited
 
-- Every part type needed by the Lesson 1–20 builds, and every real part named in the lesson text and in `BOM.md`. The `embedded_sim` benches use teaching models, not vendor parts, so they are not sourcing targets.
+- Every part type needed by the Lesson 1–20 builds, and every real part named in the lesson text and in `netlist/BOM.md`. The `embedded_sim` benches use teaching models, not vendor parts, so they are not sourcing targets.
 - The minimum build for each lesson: breadboard, perfboard, dev board, module, or simulation-only.
-- The two-wave kit and the “Later” list in `BOM.md`.
+- The two-wave kit and the “Later” list in `netlist/BOM.md`.
 - The practical substitutes that a buyer in Asia can actually get, rather than the exact Western part number.
 
 ### 1.2 Source channels checked
@@ -54,7 +54,7 @@ Prices and stock change. A distributor status can change without a visible notic
 - It is not an EMC, safety, isolation, thermal, or reliability sign-off.
 - It does not qualify a part for production. A production board needs the manufacturer’s datasheet, a PCN check, an authorized source, and a test plan.
 - It does not replace the bench checkpoints in `embedded_sim/README.md`. A part can be genuine and still be the wrong grade for the lesson.
-- It does not change `BOM.md`. Recommendations live here.
+- It does not change `netlist/BOM.md`. Recommendations live here.
 
 ### 1.4 Status key
 

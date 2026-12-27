@@ -14,7 +14,7 @@
 * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 *
 
-* Lesson 6: PDN impedance, 10 uF bulk + 100 nF ceramic
+* Lesson 8: PDN impedance, 10 uF bulk + 100 nF ceramic
 I1 0 p AC 1
 Rdc p 0 1G
 Cb p nb 10u

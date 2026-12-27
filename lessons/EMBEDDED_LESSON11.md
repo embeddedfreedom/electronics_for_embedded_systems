@@ -405,7 +405,7 @@ For a 24 V industrial input, a common chain is: 3 A fuse, 33 V TVS, reverse-pola
 
 ## 5. Analysis commands
 
-Run the benches from `EMBEDDED/embedded_sim/`:
+Run the benches from `../embedded_sim/`:
 
 ```bash
 ngspice -b lesson11_inrush.cir

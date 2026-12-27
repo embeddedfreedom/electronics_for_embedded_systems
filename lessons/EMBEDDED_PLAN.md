@@ -16,7 +16,7 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
-**Status:** Lessons 1–35 are written and validated. The current default remains **Path A** (section 11.0), with the nine reference notes for 21–26 and 29–31 written and the 1–20 sourcing audit and index updates complete. Lessons 21–35 have all been delivered as full seven-part lessons with working benches, rendered diagrams, editable schematics, and netlist copies. The full 21–35 map remains below as **Path B** and is complete. The analog slow-burn files (`LESSON1.md`, `LESSON1-17.md`, `LESSON18-25.md`, `LESSON26-33.md`) are kept as reference but are no longer the main path.
+**Status:** Lessons 1–35 are written and validated. The current default remains **Path A** (section 11.0), with the nine reference notes for 21–26 and 29–31 written and the 1–20 sourcing audit and index updates complete. Lessons 21–35 have all been delivered as full seven-part lessons with working benches, rendered diagrams, editable schematics, and extracted netlist snapshots. The full 21–35 map remains below as **Path B** and is complete. The companion analog-course files (`../../analog_electronics_design/`: `LESSON1-17.md`, `LESSON18-25.md`, `LESSON26-42.md`, and `STUDY_PLAN.md`) are kept as reference but are no longer the main path.
 
 **Scope:** the electronics an embedded/firmware engineer actually touches: the pin, the component, the trace, the connector, the isolation barrier, the power stage, and the motor. The goal is not analog IC design. The goal is to make you dangerous with a schematic, a datasheet, a stackup, a multimeter, an oscilloscope, and a soldering iron.
 
@@ -104,7 +104,7 @@ This block is delivered. It follows the order a real embedded board is built and
 
 ### Block 3 — Isolation, Power, and Motor Drive, Lessons 21–28
 
-Lessons 21–28 are delivered as full seven-part lessons with benches, figures, editable schematics, and netlist copies.
+Lessons 21–28 are delivered as full seven-part lessons with benches, figures, editable schematics, and extracted netlist snapshots.
 
 | # | Lesson | The question it answers |
 |---|---|---|
@@ -119,7 +119,7 @@ Lessons 21–28 are delivered as full seven-part lessons with benches, figures, 
 
 ### Block 4 — Industrial I/O and Communications, Lessons 29–33
 
-Lessons 29–33 are delivered as full seven-part lessons with benches, figures, editable schematics, and netlist copies.
+Lessons 29–33 are delivered as full seven-part lessons with benches, figures, editable schematics, and extracted netlist snapshots.
 
 | # | Lesson | The question it answers |
 |---|---|---|
@@ -258,7 +258,7 @@ Delivered batches:
 
 - **Lessons 1–10 — delivered.** Electricity, R/L/C, PCB copper/return, transmission lines/50 Ω, crystals, switches, op-amps/comparators, PDN, stubs/crosstalk, and EMC/ESD/safety/DFM.
 - **Lessons 11–20 — delivered.** Power input/protection, LDOs/references/capacitors, switched-mode supplies/magnetics, MCU minimum system, ADC contract, sensor front ends, current sensing, relays/gate drive, digital interfaces, and bring-up/debug/pre-compliance.
-- **Lessons 21–26 — delivered.** Galvanic isolation and isolated supplies, high-side/3-phase gate drive, brushed DC/H-bridges, BLDC/PMSM inverters, stepper drives, and encoder/Hall/resolver/position interfaces. Each has a full seven-part lesson, benches, figures, editable schematics, and netlist copies.
+- **Lessons 21–26 — delivered.** Galvanic isolation and isolated supplies, high-side/3-phase gate drive, brushed DC/H-bridges, BLDC/PMSM inverters, stepper drives, and encoder/Hall/resolver/position interfaces. Each has a full seven-part lesson, benches, figures, editable schematics, and extracted netlist snapshots.
 - **Lessons 27–28 — delivered.** Power-stage layout/thermal/current-sense routing, and precharge/braking/DC-link protection (full Path B depth).
 - **Lessons 29–33 — delivered.** Trip logic, UART/RS-485/Modbus, CAN/CAN FD, USB/Ethernet/connectors, and system integration (full Path B depth; reference-track notes 29–31 remain as summaries).
 - **Capstone — Lesson 34 — delivered.** Isolated MCU-based motor-drive interface or isolated DAQ.
@@ -270,7 +270,7 @@ Delivered batches:
 
 The goal is not to finish 35 lessons. The goal is to be able to design, bring up, and debug a board, and to explain why it works. Treat each lesson as a small project, not a chapter to read.
 
-If you come from firmware, you are not starting from zero. You already debug timing, state, and interfaces. The new skills are reading a schematic, estimating an analog number, and measuring without lying to yourself. You do not need prior circuit intuition. You need algebra, unit discipline, and the willingness to predict before you measure. Section 12 is a standalone, deliberate-practice manual for building that intuition; it maps every drill to these lessons and to the companion analog course in `../analog_electronics_design/`.
+If you come from firmware, you are not starting from zero. You already debug timing, state, and interfaces. The new skills are reading a schematic, estimating an analog number, and measuring without lying to yourself. You do not need prior circuit intuition. You need algebra, unit discipline, and the willingness to predict before you measure. Section 12 is a standalone, deliberate-practice manual for building that intuition; it maps every drill to these lessons and to the companion analog course in `../../analog_electronics_design/`.
 
 ### 10.1 The per-lesson loop
 
@@ -322,7 +322,7 @@ Do not skip Lesson 3 (return paths), Lesson 14 (MCU minimum system), or Lesson 2
 
 ### 10.5 Bench and notebook discipline
 
-- Run every `.cir` from `EMBEDDED/embedded_sim/` so the `wrdata` files land in that directory, not in the repository root.
+- Run every `.cir` from `embedded_sim/` so the `wrdata` files land in that directory, not in the repository root.
 - Keep a lab notebook, paper or Markdown: date, circuit, prediction, measurement, difference, next question. This is the artifact that turns practice into judgment.
 - Record the model and the parameter values with every number. A number without its model is not a result.
 - When you move to real hardware, start current-limited, verify the rails before the signals, and use a short scope ground. Section 7 applies.
@@ -393,7 +393,7 @@ The material can be used at two depths. Both share Lessons 1–20 as full lesson
 - Choose **B** when the job is “design the board, choose the power stage, lay it out, and own the thermal, EMC, and safety case.”
 - **Hybrid:** stay on A, then use the full lesson for a block when a real project hits it.
 
-**Status.** Lessons 1–35 are complete. Path A's nine reference notes (21–26, 29–31), twelve mechanism benches, 1–20 sourcing audit, and index updates are written. Lessons 21–35 are delivered as full seven-part lessons with working benches, figures, editable schematics, and netlist copies of their embedded lesson netlists; the reference notes remain available as summaries.
+**Status.** Lessons 1–35 are complete. Path A's nine reference notes (21–26, 29–31), twelve mechanism benches, 1–20 sourcing audit, and index updates are written. Lessons 21–35 are delivered as full seven-part lessons with working benches, figures, editable schematics, and extracted netlist snapshots; the reference notes remain available as summaries.
 
 ### 11.1 Why this is a scope decision, not a reduced standard
 
@@ -752,7 +752,7 @@ MDCS is proof you can do exactly this: it was firmware, interfaces, timing, and 
 
 ### 11.11 Path B — full design course — complete
 
-**Status:** complete — All 35 lessons delivered as full seven-part lessons with working benches, rendered diagrams, editable schematics, and netlist copies.
+**Status:** complete — All 35 lessons delivered as full seven-part lessons with working benches, rendered diagrams, editable schematics, and extracted netlist snapshots.
 
 #### Audience
 Embedded hardware designer — the person who designs the board, chooses the power stage, lays it out, and owns the thermal, EMC, and safety case. Path B is the original full course; Path A defers it, not cancels it.
@@ -823,7 +823,7 @@ All four lesson batches beyond Path A are complete:
 4. Lesson 35 capstone — delivered.
 
 #### Delivery status
-All 15 lessons (21–35) are delivered as full seven-part lessons with working benches, figures, editable schematics, and netlist copies. Reference-track notes 29–31 remain available as summaries alongside their full-lesson upgrades.
+All 15 lessons (21–35) are delivered as full seven-part lessons with working benches, figures, editable schematics, and extracted netlist snapshots. Reference-track notes 29–31 remain available as summaries alongside their full-lesson upgrades.
 
 #### Completion criteria (Path B)
 A Path B lesson is done when you can, without notes:
@@ -858,7 +858,7 @@ A block is done when you can draw its architecture and explain its interfaces an
 
 ## 12. Growing circuit intuition — a deliberate-practice manual
 
-This section is the instruction manual for developing circuit intuition. It is written for a BE/ECE graduate who already has the equations but wants the physical judgment of an experienced hardware engineer. It is generic enough to use on any schematic; every drill is also mapped to this course and to the companion analog course in [`../analog_electronics_design/`](../analog_electronics_design/README.md).
+This section is the instruction manual for developing circuit intuition. It is written for a BE/ECE graduate who already has the equations but wants the physical judgment of an experienced hardware engineer. It is generic enough to use on any schematic; every drill is also mapped to this course and to the companion analog course in [`../../analog_electronics_design/`](../../analog_electronics_design/README.md).
 
 One rule drives everything here:
 
@@ -1025,7 +1025,7 @@ Where: use each lesson's `## 7. Numericals to solve` section and the selected ch
 
 ### 12.4 Lesson-by-lesson intuition map
 
-Use this table to decide what *physical picture* to carry away from each block. The analog lesson numbers refer to the companion course in `../analog_electronics_design/`; the network reference is the local `NETWORK_AND_LINES_THEORY.md` (also mirrored in the analog folder).
+Use this table to decide what *physical picture* to carry away from each block. The analog lesson numbers refer to the companion course in `../../analog_electronics_design/`; the network reference is the local `NETWORK_AND_LINES_THEORY.md` (also mirrored in the analog folder).
 
 | Theme | Embedded lessons | Analog course / network reference | Mental picture to keep | Prediction / experiment to run |
 |---|---|---|---|---|
@@ -1078,7 +1078,7 @@ This program assumes three sessions of 60–90 minutes per week: one reading/der
 
 | Week | Intuition focus | Embedded lessons | Companion analog / network | Deliverable |
 |---:|---|---|---|---|
-| 0 | Setup and safety | Section 7; EFE 20 orientation | `../analog_electronics_design/STUDY_PLAN.md`; net §10 | Notebook, current-limited supply or battery pack, DMM, breadboard, ngspice run verified. |
+| 0 | Setup and safety | Section 7; EFE 20 orientation | `../../analog_electronics_design/STUDY_PLAN.md`; net §10 | Notebook, current-limited supply or battery pack, DMM, breadboard, ngspice run verified. |
 | 1 | DC, loading, return path | EFE 1, 3 | AED 1, 31; net §1–2, §9.5 | Measure a loaded divider and a 10 kΩ node with a DMM; redraw `lesson01_divider.cir` from memory. |
 | 2 | RC, impedance, time/frequency | EFE 2 | AED 1–4; net §3–4 | Breadboard RC step; predict and measure 10–90% rise; change C ×10 and explain. |
 | 3 | Diodes, clamps, switching | EFE 6, 18 | AED 5–8, 11 | Diode I–V / LED current; relay or MOSFET switch with and without flyback (simulate first). |
@@ -1141,15 +1141,15 @@ For every fault, answer five questions in writing: (1) What did I expect? (2) Wh
 
 ### 12.9 How to use the companion analog course
 
-The analog course in `../analog_electronics_design/` is the depth track behind the embedded course's analog blocks. Use it when an embedded lesson's approximation is not enough or when you want to understand *why* a transistor, op-amp, or feedback loop behaves the way it does. It is not a prerequisite to finish before Lesson 1, and you do not need all 42 analog lessons to be a good embedded hardware engineer.
+The analog course in `../../analog_electronics_design/` is the depth track behind the embedded course's analog blocks. Use it when an embedded lesson's approximation is not enough or when you want to understand *why* a transistor, op-amp, or feedback loop behaves the way it does. It is not a prerequisite to finish before Lesson 1, and you do not need all 42 analog lessons to be a good embedded hardware engineer.
 
 Files and tracks:
 
-- [`../analog_electronics_design/LESSON1-17.md`](../analog_electronics_design/LESSON1-17.md) — AED 1–17: RC/RL/RLC, second-order systems, diodes/rectifiers/clippers, BJT and MOSFET biasing, common-source and related stages, current mirrors, active loads.
-- [`../analog_electronics_design/LESSON18-25.md`](../analog_electronics_design/LESSON18-25.md) — AED 18–25: emitter follower, cascode, frequency response/Miller effect, differential pair, mismatch/CMRR, two-stage op-amp.
-- [`../analog_electronics_design/LESSON26-42.md`](../analog_electronics_design/LESSON26-42.md) — AED 26–42: folded-cascode OTA, output stages, stability, op-amp characterization/macromodel, amplifier applications, integrators/differentiators, active filters, comparators, PLL, feedback, oscillators, mixers, LNA, AM, superheterodyne.
-- [`../analog_electronics_design/STUDY_PLAN.md`](../analog_electronics_design/STUDY_PLAN.md) — lesson map, tracks, time estimates, and study order.
-- [`../analog_electronics_design/NETWORK_AND_LINES_THEORY.md`](../analog_electronics_design/NETWORK_AND_LINES_THEORY.md) — network/transmission-line reference and cross-course map; locally mirrored as `NETWORK_AND_LINES_THEORY.md`.
+- [`../../analog_electronics_design/LESSON1-17.md`](../../analog_electronics_design/LESSON1-17.md) — AED 1–17: RC/RL/RLC, second-order systems, diodes/rectifiers/clippers, BJT and MOSFET biasing, common-source and related stages, current mirrors, active loads.
+- [`../../analog_electronics_design/LESSON18-25.md`](../../analog_electronics_design/LESSON18-25.md) — AED 18–25: emitter follower, cascode, frequency response/Miller effect, differential pair, mismatch/CMRR, two-stage op-amp.
+- [`../../analog_electronics_design/LESSON26-42.md`](../../analog_electronics_design/LESSON26-42.md) — AED 26–42: folded-cascode OTA, output stages, stability, op-amp characterization/macromodel, amplifier applications, integrators/differentiators, active filters, comparators, PLL, feedback, oscillators, mixers, LNA, AM, superheterodyne.
+- [`../../analog_electronics_design/STUDY_PLAN.md`](../../analog_electronics_design/STUDY_PLAN.md) — lesson map, tracks, time estimates, and study order.
+- [`../../analog_electronics_design/NETWORK_AND_LINES_THEORY.md`](../../analog_electronics_design/NETWORK_AND_LINES_THEORY.md) — network/transmission-line reference and cross-course map; locally mirrored as `NETWORK_AND_LINES_THEORY.md`.
 
 Use this mapping when a specific embedded topic needs more depth:
 

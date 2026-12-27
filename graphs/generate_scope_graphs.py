@@ -27,9 +27,11 @@ Fixes all bugs from the earlier gnuplot scripts:
   2. Handles complex AC wrdata (freq, re, im) triples -> |H| magnitude.
   3. Preserves full variable names (no clipped 'v' from v(out) -> (out)).
   4. Never turns underscores into subscripts.
-  5. Detects tran / ac / dc even without a leading dot inside .control blocks.
+  5. Detects tran / ac / dc / op even without a leading dot inside .control blocks.
   6. Uses proper SI engineering units (EngFormatter), log-freq X for AC, and
      dual Y-axes when mixing voltages and currents (or dB and phase).
+  7. Skips GPL license boilerplate when locating the lesson title comment.
+  8. Renders `op` operating-point data as a labeled bar chart.
 """
 
 import argparse
@@ -115,6 +117,47 @@ def unit_axis_label(kind: str, is_complex_ac: bool):
     return "Value"
 
 
+LICENSE_COMMENT_RE = re.compile(
+    r"^(?:"
+    r"Copyright\s+\(C\)|"
+    r"This program is free software|"
+    r"it under the terms of|"
+    r"the Free Software Foundation|"
+    r"\(at your option\)|"
+    r"This program is distributed in the hope|"
+    r"but WITHOUT ANY WARRANTY|"
+    r"MERCHANTABILITY or FITNESS|"
+    r"GNU General Public License|"
+    r"You should have received a copy|"
+    r"along with this program|"
+    r"of MERCHANTABILITY"
+    r")",
+    re.I,
+)
+
+
+def extract_cir_title(lines):
+    """Return the lesson title comment, skipping leading copyright/GPL boilerplate."""
+    comments = []
+    for line in lines:
+        s = line.strip()
+        if not s:
+            continue
+        if s.startswith("*"):
+            cand = s.lstrip("*").strip()
+            if cand:
+                comments.append(cand)
+            continue
+        break
+    for cand in comments:
+        if re.match(r"^Lesson\s+\d+\b", cand, re.I):
+            return cand
+    for cand in comments:
+        if not LICENSE_COMMENT_RE.match(cand):
+            return cand
+    return comments[0] if comments else ""
+
+
 def parse_cir_metadata():
     """Return mapping: graphbase -> dict(cir, cir_abs, out_file, title, analysis, analysis_args, toks)."""
     wr_map = {}
@@ -128,22 +171,13 @@ def parse_cir_metadata():
             path = os.path.join(d, fn)
             with open(path, encoding="utf-8", errors="replace") as f:
                 lines = f.read().splitlines()
-            title = ""
-            for line in lines:
-                s = line.strip()
-                if s.startswith("*"):
-                    cand = s.lstrip("*").strip()
-                    if cand:
-                        title = cand
-                        break
-                elif s:
-                    break
+            title = extract_cir_title(lines)
             cur_analysis = ("unknown", "")
             for line in lines:
                 s = line.strip()
                 if not s or s.startswith("*"):
                     continue
-                m = re.match(r"^\.?\s*(tran|ac|dc)\b(.*)$", s, re.I)
+                m = re.match(r"^\.?\s*(tran|ac|dc|op)\b(.*)$", s, re.I)
                 if m:
                     cur_analysis = (m.group(1).lower(), m.group(2).strip())
                 if re.match(r"^wrdata\b", s, re.I):
@@ -194,6 +228,102 @@ def run_ngspice(cir_abs: str, work_dir: str):
     )
 
 
+def add_plot_titles_and_watermark(fig, base: str, meta: dict, is_complex_ac: bool = False):
+    clean_title = meta["title"]
+    if len(clean_title) > 78:
+        clean_title = clean_title[:75] + "..."
+    analysis_str = meta["analysis"].upper()
+    if meta["analysis_args"]:
+        analysis_str += f" {meta['analysis_args']}"
+    subtitle = f"{os.path.basename(meta['cir'])}  |  {analysis_str}"
+    if is_complex_ac:
+        subtitle += "  |  complex magnitude"
+
+    fig.text(0.06, 0.945, clean_title, color=TEXT_MAIN, fontsize=12.5, fontweight="bold",
+             family="monospace", parse_math=False)
+    fig.text(0.06, 0.908, subtitle, color=TEXT_MUTED, fontsize=8.4,
+             family="monospace", parse_math=False)
+    fig.text(0.94, 0.018, base, color="#526775", fontsize=7.5, ha="right",
+             family="monospace", parse_math=False)
+
+
+def render_op_plot(base: str, meta: dict, traces: list):
+    """Draw a single operating-point row as labeled bars instead of a line."""
+    values = np.array([float(tr["y"][-1]) for tr in traces], dtype=float)
+    labels = [tr["label"] for tr in traces]
+    idx = np.arange(len(values))
+
+    units = {tr["unit"] for tr in traces}
+    kinds = {tr["kind"] for tr in traces}
+    common_unit = next(iter(units)) if len(units) == 1 else ""
+    common_kind = next(iter(kinds)) if len(kinds) == 1 else "val"
+
+    fig, ax = plt.subplots(figsize=(10.24, 6.4), dpi=100)
+    fig.patch.set_facecolor(FIG_BG)
+    style_axis(ax)
+    ax.grid(False, axis="x")
+
+    colors = [CH_COLORS[i % len(CH_COLORS)] for i in range(len(values))]
+    bars = ax.bar(idx, values, width=0.58, color=colors, edgecolor=AX_BG,
+                  linewidth=0.8, zorder=3)
+    ax.axhline(0.0, color=SPINE_COL, linewidth=0.8, zorder=4)
+
+    finite = values[np.isfinite(values)]
+    if finite.size:
+        vmin = min(0.0, float(finite.min()))
+        vmax = max(0.0, float(finite.max()))
+    else:
+        vmin, vmax = 0.0, 1.0
+    span = vmax - vmin
+    if span <= 0:
+        span = max(abs(vmax), 1.0)
+    bottom = vmin - 0.12 * span if vmin < 0 else 0.0
+    top = vmax + 0.17 * span
+    ax.set_ylim(bottom, top)
+
+    for bar, val, tr in zip(bars, values, traces):
+        if not np.isfinite(val):
+            continue
+        if tr["unit"]:
+            val_txt = EngFormatter(unit=tr["unit"], places=3, sep=" ")(val)
+        else:
+            val_txt = f"{val:.4g}"
+        above = val >= 0
+        ax.text(
+            bar.get_x() + bar.get_width() / 2,
+            val + (0.025 * span if above else -0.025 * span),
+            val_txt,
+            ha="center",
+            va="bottom" if above else "top",
+            color=TEXT_MAIN,
+            fontsize=8.6 if len(values) <= 8 else 7.4,
+            family="monospace",
+            zorder=6,
+        )
+
+    ax.tick_params(axis="x", colors=TEXT_MUTED, length=0)
+    ax.set_xticks(idx)
+    rot = 20 if (len(labels) > 8 or max((len(l) for l in labels), default=0) > 10) else 0
+    ax.set_xticklabels(labels, color=TEXT_MAIN, fontsize=8.8, family="monospace",
+                       rotation=rot, ha="right" if rot else "center")
+    ax.set_xlim(-0.6, len(values) - 0.4)
+    ax.set_xlabel("Operating-point variable", color=TEXT_MAIN, fontsize=9.5,
+                  fontweight="bold", labelpad=8)
+
+    if common_unit in ("V", "A"):
+        ax.yaxis.set_major_formatter(EngFormatter(unit=common_unit, places=2, sep=" "))
+    ax.set_ylabel(unit_axis_label(common_kind, False), color=TEXT_MAIN,
+                  fontsize=9.5, fontweight="bold", labelpad=8)
+
+    add_plot_titles_and_watermark(fig, base, meta)
+    fig.subplots_adjust(left=0.12, right=0.955, top=0.825, bottom=0.16)
+
+    out_png = os.path.join(GRAPH_DIR, f"{base}.png")
+    fig.savefig(out_png, facecolor=FIG_BG, dpi=100)
+    plt.close(fig)
+    return True, "ok"
+
+
 def render_plot(base: str, meta: dict, data_path: str):
     arr = np.loadtxt(data_path)
     if arr.ndim == 1:
@@ -222,6 +352,8 @@ def render_plot(base: str, meta: dict, data_path: str):
         traces.append({"x": x, "y": y, "kind": kind, "unit": unit, "label": lbl})
 
     atype = meta["analysis"]
+    if atype == "op":
+        return render_op_plot(base, meta, traces)
     if atype == "tran":
         xlabel, xunit, use_logx = "Time", "s", False
     elif atype == "ac":
@@ -328,20 +460,7 @@ def render_plot(base: str, meta: dict, data_path: str):
     if xs_fin.size > 1 and xs_fin.max() > xs_fin.min():
         ax.set_xlim(xs_fin.min(), xs_fin.max())
 
-    clean_title = meta["title"]
-    if len(clean_title) > 78:
-        clean_title = clean_title[:75] + "..."
-    analysis_str = meta["analysis"].upper()
-    if meta["analysis_args"]:
-        analysis_str += f" {meta['analysis_args']}"
-    subtitle = f"{os.path.basename(meta['cir'])}  |  {analysis_str}"
-    if is_complex_ac:
-        subtitle += "  |  complex magnitude"
-
-    fig.text(0.06, 0.945, clean_title, color=TEXT_MAIN, fontsize=12.5, fontweight="bold",
-             family="monospace", parse_math=False)
-    fig.text(0.06, 0.908, subtitle, color=TEXT_MUTED, fontsize=8.4,
-             family="monospace", parse_math=False)
+    add_plot_titles_and_watermark(fig, base, meta, is_complex_ac)
 
     leg = ax.legend(
         handles, labels,
@@ -361,9 +480,6 @@ def render_plot(base: str, meta: dict, data_path: str):
     for txt in leg.get_texts():
         txt.set_color(TEXT_MAIN)
         txt.set_family("monospace")
-
-    fig.text(0.94, 0.018, base, color="#526775", fontsize=7.5, ha="right",
-             family="monospace", parse_math=False)
 
     top_margin = 0.795 if len(labels) > 4 else 0.825
     fig.subplots_adjust(left=0.095, right=0.905 if use_dual else 0.955, top=top_margin, bottom=0.115)

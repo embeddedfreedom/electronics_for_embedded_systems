@@ -22,7 +22,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 **How to use it.** Read the note when the board in front of you has the block. Do the numericals. Run the bench if you have ngspice. Do not buy the parts until a project needs them.
 
-**Bench convention.** `refNN_topic.cir` in `embedded_sim/`; run `ngspice -b refNN_topic.cir`; data in `refNN_topic.txt`; log in `refNN_topic.log`. The models are teaching models, not vendor models.
+**Bench convention.** `refNN_topic.cir` in `embedded_sim/`; run `ngspice -b refNN_topic.cir` from that directory; data in `refNN_topic.txt`; redirect stdout/stderr to save a log, e.g. `ngspice -b refNN_topic.cir > refNN_topic.log 2>&1` (`ngspice -b` does not create a `.log` automatically). The models are teaching models, not vendor models.
 
 **Sourcing.** See `EMBEDDED_AUDIT.md` for the 1–20 kit’s lifecycle, counterfeit, and substitute notes. The 21–33 choices are summarized in the part-selection table at the end of this file; prices and stock change, so verify lifecycle and availability before ordering.
 
@@ -1413,7 +1413,7 @@ If none of those is true, the note plus the datasheet plus the bench is the righ
 | `ref31_can_2term.cir` | Matched CAN termination | 1.162 V peak, 1.000 V at 80 ns |
 | `ref31_can_1term.cir` | One termination | 1.552 V peak, 1.336 V at 80 ns |
 
-The numbers are checkpoints, not guarantees. Run the bench, read the log, and compare the shape before comparing the last digit. Full Lessons 21–35 add validated benches with figures, editable schematics, and netlist copies; see `EMBEDDED_LESSON21.md` through `EMBEDDED_LESSON35.md` and `embedded_sim/README.md`.
+The numbers are checkpoints, not guarantees. Run the bench, inspect the operating-point printout (or a redirected `.log`), and compare the shape before comparing the last digit. Full Lessons 21–35 add validated benches with figures, editable schematics, and extracted netlist snapshots; see `EMBEDDED_LESSON21.md` through `EMBEDDED_LESSON35.md` and `embedded_sim/README.md`.
 
 ### A last word on scope
 
