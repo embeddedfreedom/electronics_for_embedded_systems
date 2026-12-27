@@ -58,6 +58,7 @@ Each lesson also gets **Traps to avoid** and an **Errata** box where the model o
 ## 3. Simulation stack
 
 - **ngspice 36** for DC, AC, transient, and simple behavioral models.
+- **References:** official [Ngspice tutorials](https://ngspice.sourceforge.io/tutorials.html) and [documentation](https://ngspice.sourceforge.io/docs.html) for control language, batch mode, and KiCad/Eeschema walkthroughs.
 - **Python 3 + numpy + matplotlib** for plots, rise times, FFTs, and parameter sweeps.
 - Models are deliberately simple lesson models: 2N3904/2N3906 BJTs, 2N7000/BSS138 MOSFETs, 1N4148/1N5819 diodes, a behavioral op-amp, a behavioral comparator, a lossless transmission line, and an RLC crystal.
 - Vendor models replace lesson models only when the lesson says so. Never mix a hand calculation from one model with a simulation from another.
@@ -318,6 +319,11 @@ Do not skip Lesson 3 (return paths), Lesson 14 (MCU minimum system), or Lesson 2
 - **Troubleshooting Analog Circuits** is for the bench, especially Lessons 18–20 and every bring-up.
 - **Bogatin** for PCB parasitics and return paths, **Williams** for EMC, **Maniktala** for converters, **Hughes** for motors.
 - **Datasheets and application notes** are the primary source for part-specific numbers. A lesson model is a teaching model; a datasheet is a contract.
+- **Ngspice tutorials and documentation** ([tutorials](https://ngspice.sourceforge.io/tutorials.html), [docs](https://ngspice.sourceforge.io/docs.html)) for control blocks, batch-mode behavior, and KiCad/Eeschema simulation walkthroughs.
+- **TI Precision Labs** ([video series](https://www.ti.com/en-us/design-development/educational-resources/video/series/precision-labs)) for op-amps/comparators (Lesson 7), ADC and sensor front ends (15–17), power (12–13), protection/ESD (10, 19), and gate-drive/motor interfaces (21–29).
+- **MIT OCW [6.002 Circuits and Electronics](https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/)** and **[6.622 Power Electronics](https://ocw.mit.edu/courses/6-622-power-electronics-spring-2023/)** for the theory behind Lessons 1–9 and the power stages in 12–13 and 21–28.
+- **Robert Feranec / FEDEVEL**, **Rick Hartley**, and **Eric Bogatin** ([YouTube channel](https://www.youtube.com/@RobertFeranec), [proper grounding talk](https://resources.altium.com/p/us-how-to-achieve-proper-grounding-rick-hartley-expert-live-training), [Bogatin's SI videos](https://www.colorado.edu/faculty/bogatin/youtube-videos)) for layout, return paths, stackups, SI/PI, and EMC in Lessons 3–4, 8–10, 27, and 33.
+- **Phil's Lab** ([YouTube channel](https://www.youtube.com/@PhilsLab)) for mixed-signal MCU, USB, and KiCad board-design videos relevant to Lessons 14, 19, 32, and the Lesson 35 capstone.
 - Keep `PCB_COMPONENT_MATH.md` open while doing the numericals. Add your own entries when a lesson gives you a better form.
 
 ### 10.5 Bench and notebook discipline

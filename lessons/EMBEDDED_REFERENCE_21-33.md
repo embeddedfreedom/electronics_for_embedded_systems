@@ -1419,6 +1419,17 @@ The numbers are checkpoints, not guarantees. Run the bench, inspect the operatin
 
 The goal of this track is not to make you a power-electronics designer. It is to make you the firmware engineer who can read the schematic, set the registers, recognize the failure mode, and ask the hardware engineer the right question. That is a real skill, and it is enough for the integration role. When the job changes to designing the board, the full lessons are there.
 
+### Further reading
+
+Free external resources that support this reference track:
+
+- [TI Precision Labs](https://www.ti.com/en-us/design-development/educational-resources/video/series/precision-labs) — comparator/op-amp, ADC, current-sense, power, and ESD modules for Lessons 21–29.
+- [MIT OCW 6.622 Power Electronics](https://ocw.mit.edu/courses/6-622-power-electronics-spring-2023/) — converter and power-stage theory for Lessons 21–28.
+- [Rick Hartley — How to Achieve Proper Grounding](https://resources.altium.com/p/us-how-to-achieve-proper-grounding-rick-hartley-expert-live-training) — return paths, plane splits, and EMI for Lessons 24, 27, and 33.
+- [Eric Bogatin's signal-integrity videos](https://www.colorado.edu/faculty/bogatin/youtube-videos) — transmission lines, crosstalk, and return paths for Lessons 26 and 30–31.
+- [Robert Feranec / FEDEVEL](https://www.youtube.com/@RobertFeranec) — practical board design, layout, and bring-up.
+- [Phil's Lab](https://www.youtube.com/@PhilsLab) — mixed-signal MCU, USB, power, and KiCad design videos for the integration and capstone work.
+
 
 
 

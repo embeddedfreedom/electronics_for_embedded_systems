@@ -291,3 +291,13 @@ The 1–20 practicality and sourcing audit is in `lessons/EMBEDDED_AUDIT.md`; it
 The firmware/integration path in section 11 is an additional study scope; it does not remove Lessons 21–35 from the course.
 
 The course map in `lessons/EMBEDDED_PLAN.md` is the authority; this file is the index.
+
+## External references and further study
+
+These free, externally hosted resources supplement the lessons and benches. Access terms can change; the in-repo lessons and benches remain the primary path.
+
+- **Simulation:** [Ngspice tutorials](https://ngspice.sourceforge.io/tutorials.html) and [Ngspice documentation](https://ngspice.sourceforge.io/docs.html) — official beginner and control-language tutorials, manual, and links to KiCad/Eeschema simulation walkthroughs.
+- **Analog, power, and protection depth:** [TI Precision Labs](https://www.ti.com/en-us/design-development/educational-resources/video/series/precision-labs) — op-amps, comparators, ADCs, current sensing, power, and ESD/protection modules.
+- **Circuit and power-electronics theory:** [MIT OCW 6.002 Circuits and Electronics](https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/) and [MIT OCW 6.622 Power Electronics](https://ocw.mit.edu/courses/6-622-power-electronics-spring-2023/).
+- **Layout, return paths, SI/PI, and EMC:** [Robert Feranec / FEDEVEL](https://www.youtube.com/@RobertFeranec), [Rick Hartley — How to Achieve Proper Grounding](https://resources.altium.com/p/us-how-to-achieve-proper-grounding-rick-hartley-expert-live-training), and [Eric Bogatin's signal-integrity videos](https://www.colorado.edu/faculty/bogatin/youtube-videos).
+- **Mixed-signal MCU, USB, and KiCad:** [Phil's Lab](https://www.youtube.com/@PhilsLab) — free STM32/mixed-signal hardware design and PCB videos.

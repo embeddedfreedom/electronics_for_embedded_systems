@@ -29,6 +29,7 @@ Rendered dark-oscilloscope plots for **146 generated outputs** in this folder. T
 - `numpy` and `matplotlib`
 - `ngspice` (validated with ngspice 36)
 - Optional: `gnuplot` only if you use the manual fallback below
+- Reference: [Ngspice tutorials](https://ngspice.sourceforge.io/tutorials.html) and [documentation](https://ngspice.sourceforge.io/docs.html) for control blocks and batch-mode behavior
 
 On Debian/Ubuntu:
 

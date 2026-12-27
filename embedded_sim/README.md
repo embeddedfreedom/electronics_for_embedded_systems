@@ -18,6 +18,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 All netlists are written for **ngspice 36** and use the lesson or reference-track models described in the text. Run from this directory so the `wrdata` files land here. `ngspice -b` writes `.txt` files only for decks with a `wrdata` line; it does not create a `.log` automatically. Redirect stdout/stderr when you want a log, for example `ngspice -b lesson01_led.cir > lesson01_led.log 2>&1`. Batch-mode exit code 1 is normal for `.control` decks; inspect the terminal output (or redirected `.log`) and the `.txt` data. Lessons 21–35 are full seven-part lessons; their benches and expected values are below, and the compact reference-track benches remain at the end.
 
+New to ngspice? The official [Ngspice tutorials](https://ngspice.sourceforge.io/tutorials.html) and [documentation](https://ngspice.sourceforge.io/docs.html) cover control blocks, batch mode, and KiCad/Eeschema walkthroughs.
+
 ## Lesson 1
 
 ```bash
